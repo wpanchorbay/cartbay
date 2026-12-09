@@ -96,9 +96,9 @@ Control how long CartBay keeps abandoned cart session data.
 
 Default: `30` days.
 
-Allowed range: `7` to `90` days.
+Allowed range: `7` to `90` days. A saved value outside this range is clamped to it when sessions are pruned.
 
-The daily `cartbay_prune_sessions` background job handles retention cleanup for expired sessions.
+The daily `cartbay_prune_sessions` background job handles retention cleanup for expired sessions. Sessions that were recovered are kept with their order and are not pruned.
 
 Use shorter retention when privacy policy or storage requirements demand it. Use longer retention when reporting and support analysis need more history.
 

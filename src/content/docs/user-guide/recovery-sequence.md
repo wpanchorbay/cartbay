@@ -154,6 +154,8 @@ Failed sends can be retried up to three attempts. Retry delay is `15 * attempts`
 
 Every recovery email includes a secure restore link. Restore links use the `cartbay_restore` query parameter and hashed token storage.
 
+Opening a restore link pre-fills the checkout billing email only for a guest who has no billing email yet. It never replaces the email of a logged-in customer or of a guest who already entered one, so a forwarded link cannot change another person's email.
+
 When clicked, CartBay validates the token, rebuilds the shopper's cart, stores checkout attribution in the WooCommerce session, and redirects the shopper to checkout. The restore **merges the saved items into the shopper's current cart** rather than replacing it, **clamps each quantity to what is currently in stock**, and reports a per-item outcome — so a cart is still restored even when some items are partly or fully out of stock, and a shopper who reopens the same link is not given doubled quantities.
 
 In CartBay Free the shopper enters the static coupon code from the email manually; automatically applying a unique per-session coupon on restore is part of [CartBay Pro](/cartbay/getting-started/license-activation/) <span class="cb-badge cb-badge--pro">Pro</span>.
@@ -162,7 +164,7 @@ In CartBay Free the shopper enters the static coupon code from the email manuall
 
 Recovery emails can include an unsubscribe link using the `cartbay_unsubscribe` query parameter.
 
-When clicked, CartBay stores a hashed suppression record, marks the session suppressed, cancels pending recovery email work, and prevents future recovery messages for that email.
+When clicked, CartBay stores a hashed suppression record, marks the session suppressed, cancels pending recovery email work, and prevents future recovery messages for that email. A session that is already recovered keeps its recovered status, so its record is not pruned.
 
 Each recovery email's unsubscribe link stays valid after later emails in the sequence are sent, so the link in Email 1 still works once Email 2 has gone out.
 
