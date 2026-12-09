@@ -74,7 +74,7 @@ Free options:
 | `cartbay_campaign_settings` | Recovery sequence enabled state, delay settings, and per-step coupon controls. |
 | `cartbay_wizard_complete` | First-run wizard completion flag. |
 | `cartbay_sequence_defaults_version` | Sequence default migration marker. |
-| `cartbay_db_version` | Schema/migration version marker. |
+| `cartbay_db_version` | Schema/migration version marker. Upgrade migrations run after WooCommerce has registered its order types, not earlier on the Action Scheduler boot. |
 | `cartbay_log_entries` | Bounded (~500) in-database CartBay log buffer (non-autoloaded). |
 
 Pro options: <span class="cb-badge cb-badge--pro">Pro</span>
@@ -112,9 +112,13 @@ Dynamic recovery coupons are a Pro feature. The **free** plugin does not generat
 
 When Pro is active, it creates a unique per-session `WC_Coupon` (`CARTBAY-<8 alnum>`, single-use, email-restricted, with an expiry). The generated coupon carries `_cartbay_generated` and `_cartbay_session_id` meta, and the session order stores `_cartbay_coupon_code` and `_cartbay_coupon_expires_at`.
 
+## Order queries
+
+Session lookups no longer use `meta_query`, so stores on legacy (non-HPOS) order storage do not log notices from CartBay.
+
 ## Retention
 
-Retention is controlled by `cartbay_settings['data_retention_days']`. The daily `cartbay_prune_sessions` action delegates cleanup to `SessionRepository::prune_expired()`.
+Retention is controlled by `cartbay_settings['data_retention_days']`. The daily `cartbay_prune_sessions` action delegates cleanup to `SessionRepository::prune_expired()`, which clamps `data_retention_days` to 7-90 days (default 30). Unsubscribing sets `wc-cartbay-suppress` only on captured or abandoned sessions; a recovered session keeps its status.
 
 :::caution
 Use WooCommerce CRUD APIs and CartBay services when extending storage. Do not query `wp_posts`, `wp_postmeta`, or HPOS tables directly.
