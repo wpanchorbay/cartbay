@@ -11,7 +11,7 @@ CartBay requires a modern WordPress installation.
 
 | Requirement | Recommendation |
 |---|---|
-| WordPress | WordPress version `6.9` or newer. |
+| WordPress | WordPress version `6.9` or newer. Tested up to WordPress `7.2`. |
 | Admin access | Administrator or a user who can manage WooCommerce settings. |
 | Permalinks | Normal WordPress permalink handling should be working for admin and frontend URLs. |
 
