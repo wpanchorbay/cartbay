@@ -20,7 +20,7 @@ An introduction to CartBay. The setup wizard helps you configure a 3-email recov
 Configure when carts are considered abandoned and how shoppers consent to recovery emails.
 
 * **Consent Text**: The text that appears beside the checkout consent checkbox. This tells shoppers that CartBay may save their email and cart to send recovery reminders.
-* **Consent Checkbox Default State**: Choose whether the checkout consent checkbox starts **unchecked** (recommended) or **checked**. CartBay only captures a shopper's email and cart while the box is checked, so leaving it unchecked keeps capture opt-in.
+* **Consent Checkbox Default State**: Choose whether the checkout consent checkbox starts **unchecked** (the default, recommended) or **checked**. The wizard never suggests checked; the field always opens as Unchecked until you change it. CartBay only captures a shopper's email and cart while the box is checked, so leaving it unchecked keeps capture opt-in.
 * **Abandonment Timeout**: The time (in minutes) CartBay waits after the shopper's last interaction with checkout before marking the cart as abandoned.
 * **Recovery Email Schedule**: Configure the delay intervals for the 3-email recovery sequence (e.g., minutes, hours, or days) after a cart becomes abandoned.
 
@@ -30,7 +30,7 @@ Configure when carts are considered abandoned and how shoppers consent to recove
 
 CartBay checks your environment for an active SMTP delivery service or an email logging plugin.
 * If an SMTP service is detected, your emails should deliver reliably.
-* If no SMTP service is detected, CartBay will warn you that recovery emails may land in spam and recommend installing an SMTP plugin.
+* If no SMTP service is detected, CartBay will warn you that recovery emails may land in spam and recommend installing an SMTP plugin. The warning appears once on this step.
 * **Test Email**: You can enter an email address and send a test email to verify that your site can successfully deliver emails.
 
 See [Email Delivery Setup](/cartbay/getting-started/email-delivery-setup/) for a step-by-step guide to choosing and configuring an SMTP or ESP-native plugin.
