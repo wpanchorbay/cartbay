@@ -100,7 +100,7 @@ Consent rules vary by region. Confirm the wording and default checkbox state wit
 
 `Consent Checkbox Default State` controls whether the checkout consent checkbox starts checked or unchecked. You can also set this in the [setup wizard](/cartbay/getting-started/setup-wizard/)'s Consent & Timing step.
 
-Default: unchecked (recommended). Leaving it unchecked keeps capture opt-in, which most privacy regimes expect.
+Default: unchecked (recommended). The default is always unchecked, whatever the store country; CartBay does not suggest checked. Leaving it unchecked keeps capture opt-in, which most privacy regimes expect.
 
 Options:
 
@@ -110,6 +110,8 @@ Options:
 | Unchecked | The checkbox is empty when checkout loads. | CartBay does not capture until the shopper actively checks it. |
 
 Shoppers can change the checkbox either way. CartBay only captures while consent is checked.
+
+The consent answer is not shown on the order confirmation page or in customer order emails. It stays on the order and in the admin order screen.
 
 If a shopper unchecks consent after a session was captured, CartBay treats that as consent withdrawal. It finds the active captured or abandoned session, cancels pending abandonment checks and recovery email jobs for that session, deletes the session order, and stops future recovery for that withdrawn capture.
 
