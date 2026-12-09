@@ -160,7 +160,11 @@ No. Restore and unsubscribe tokens are generated as opaque strings and stored as
 
 #### What happens when a shopper unsubscribes?
 
-CartBay creates a suppression record, marks the session suppressed, and cancels pending recovery email work.
+CartBay creates a suppression record, marks the session suppressed, and cancels pending recovery email work. A session that is already recovered keeps its status.
+
+#### Does CartBay support the WordPress personal data tools?
+
+Yes. CartBay registers a personal data exporter and eraser. Both include shoppers who unsubscribed. After an erase, CartBay keeps a one-way hash of the email address so the shopper stays unsubscribed, and the eraser reports this as a retained item. The suggested privacy policy text describes how recovered carts and unsubscribe records are kept.
 
 #### Can I delete CartBay data on uninstall?
 
