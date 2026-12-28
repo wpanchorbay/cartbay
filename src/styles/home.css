@@ -477,6 +477,59 @@ html[data-has-hero] body {
 	}
 }
 
+/* The section title is the grid's first card, so the seven steps fill two rows of four. */
+.sl-markdown-content .steps-titled {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+	counter-reset: step;
+}
+
+.sl-markdown-content .steps-titled > * {
+	margin: 0;
+}
+
+/* The section spacing sits on the grid, not on the heading inside its card. */
+[data-has-hero] .sl-markdown-content .steps-titled {
+	margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+[data-has-hero] .sl-markdown-content .steps-titled > .sl-heading-wrapper.level-h2 {
+	margin-top: 0;
+}
+
+/* The list's items join the outer grid, after the title card. */
+.sl-markdown-content .steps.steps-titled > ol {
+	display: contents;
+}
+
+/* No card around the title: it sits at the top left of the first place. */
+.sl-markdown-content .steps-titled > .sl-heading-wrapper {
+	align-self: start;
+	justify-self: start;
+}
+
+@media (min-width: 50rem) {
+	.sl-markdown-content .steps-titled {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	/* Three columns: the title takes two places, so nine places make three full rows. */
+	.sl-markdown-content .steps-titled > .sl-heading-wrapper {
+		grid-column: span 2;
+	}
+}
+
+@media (min-width: 64rem) {
+	.sl-markdown-content .steps-titled {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.sl-markdown-content .steps-titled > .sl-heading-wrapper {
+		grid-column: auto;
+	}
+}
+
 /* Questions: a soft accordion. */
 .sl-markdown-content details {
 	margin-top: 0.6rem;
@@ -659,6 +712,14 @@ html[data-has-hero] body {
 	.sl-markdown-content .steps > ol {
 		gap: 1.75rem;
 		margin-top: 2rem;
+	}
+
+	.sl-markdown-content .steps-titled {
+		gap: 1.75rem;
+	}
+
+	[data-has-hero] .sl-markdown-content .steps-titled {
+		margin-top: 4.5rem;
 	}
 
 	.sl-markdown-content .steps > ol > li {
