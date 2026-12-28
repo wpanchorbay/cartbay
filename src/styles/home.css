@@ -606,7 +606,7 @@ html[data-has-hero] body {
 
 /* A large, faint CartBay cart drives along the bottom of the band, behind the buttons. */
 .cta-cart {
-	--cart-width: clamp(7rem, 18vw, 11rem);
+	--cart-width: clamp(8rem, 22vw, 13.5rem);
 	position: absolute;
 	inset: auto 0 0;
 	overflow: hidden;
@@ -616,7 +616,8 @@ html[data-has-hero] body {
 }
 
 .cta-cart-run {
-	animation: cb-cart-drive 26s linear infinite;
+	position: relative;
+	animation: cb-cart-drive 19s linear infinite;
 }
 
 .cta-cart svg {
@@ -626,9 +627,16 @@ html[data-has-hero] body {
 	color: var(--sl-color-text-accent);
 }
 
+/* A second cart one band-width behind: it comes in on the left as the first leaves on the right. */
+.cta-cart svg + svg {
+	position: absolute;
+	bottom: 0;
+	left: -100%;
+}
+
 @keyframes cb-cart-drive {
 	from {
-		transform: translateX(calc(-1 * var(--cart-width)));
+		transform: translateX(0);
 	}
 
 	to {
