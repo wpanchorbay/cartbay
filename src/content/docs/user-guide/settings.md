@@ -108,6 +108,10 @@ Choose a shorter period if your privacy policy or storage limits require it. Cho
 
 Default: off.
 
+:::danger[Update before deleting]
+Before CartBay 1.1.7, deleting the plugin with this option on could permanently delete shop orders on stores without High-Performance Order Storage. Update to 1.1.7 or later, or leave the option off.
+:::
+
 When off:
 
 - Deleting the plugin keeps your CartBay settings and recovery data, ready for a reinstall.

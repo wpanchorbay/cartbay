@@ -176,7 +176,7 @@ Yes. CartBay registers a personal data exporter and eraser. Both include shopper
 
 #### Can I delete CartBay data on uninstall?
 
-Yes. Turn on `Delete Data on Uninstall` in Settings before you delete the plugin. Leave it off if you might reinstall CartBay later. Deleting CartBay Pro removes the coupons it generated and keeps coupons you created yourself.
+Yes. Update to CartBay 1.1.7 or later first: on stores without High-Performance Order Storage, earlier versions could delete shop orders. Then turn on `Delete Data on Uninstall` in Settings before you delete the plugin. Leave it off if you might reinstall CartBay later. Deleting CartBay Pro removes the coupons it generated and keeps coupons you created yourself.
 
 ## Troubleshooting
 

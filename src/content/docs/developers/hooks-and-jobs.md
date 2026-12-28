@@ -103,6 +103,7 @@ Known extension filters include:
 | `cartbay_email_logger_plugins` | Extend known email logger detection. |
 | `cartbay_mail_environment_status` | Override or enrich detected mail environment status. |
 | `cartbay_ordered_order_statuses` | Order statuses (without the `wc-` prefix) that count as "the shopper ordered" and stop recovery emails. Default `processing`, `completed`, `on-hold`. Added in 1.1.3. |
+| `cartbay_max_open_carts_per_email` | Most carts one email address can have open within 24 hours. Default `3`. Added in 1.1.7. |
 
 ## Free/Pro Extension Seams
 
