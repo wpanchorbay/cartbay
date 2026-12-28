@@ -1,6 +1,6 @@
 ---
 title: How to send only the first cart reminder
-description: Send one cart recovery email instead of three. Turn off reminders 2 and 3 in CartBay, then check what is still scheduled.
+description: Send one cart recovery email instead of three. Turn off reminders 2 and 3 in CartBay, then check that it worked.
 guide:
   added: 2026-12-28T15:00:00+06:00
   label: Send only the first reminder
@@ -10,21 +10,23 @@ guide:
 Untick **Send this reminder** under Email 2 and Email 3 on the Recovery Sequence screen, then save.
 Newly abandoned carts then get only the first email. Carts already waiting will not get email 2 or 3 either.
 
-**Free** · CartBay 1.1.6 or newer · Updated: 28 December 2026
+**Free** · CartBay 1.1.6 or newer · Updated: 29 December 2026
 
 ## Before you start
 
-- Check your CartBay version under `Plugins`. You need 1.1.6 or newer.
-- Updating alone does not switch any email off. But if **Enable sending** was already unticked, emails still waiting are now cancelled at their time instead of sent.
-- **Already turned Email 2 and 3 off under `WooCommerce > Settings > Emails`?** Then there is nothing to change. After the update, **Send this reminder** is already unticked for them, so go straight to [Check](#check).
+- **Already turned Email 2 and 3 off under `WooCommerce > Settings > Emails`?** Then you have nothing to change. Update CartBay, then go straight to [Check](#check). **Send this reminder** is already unticked for them.
+- You need CartBay 1.1.6 or newer. Your version is shown under `Plugins`.
+- If CartBay opens its setup wizard, finish the wizard first. Then start at step 1.
 - The **Send this reminder** box and the email's switch under `WooCommerce > Settings > Emails` are the same setting. Changing one changes the other, and the last one you save wins.
-- If CartBay opens its setup wizard when you go to its screens, finish the wizard first.
+- Updating does not switch any email off. If **Enable sending** was already unticked, CartBay now cancels waiting emails when their time comes, and does not send them.
 
 ## Steps
 
 ### 1. Open the Recovery Sequence screen
 
-Go to `WooCommerce > CartBay > Recovery Sequence`. Under **Send recovery emails**, leave **Enable sending** ticked. Under Email 1, leave **Send this reminder** ticked.
+In the WordPress menu, select `WooCommerce > CartBay`. CartBay opens inside WooCommerce settings, on the **Cart** tab. Select **Recovery Sequence** in the row of links under the tabs.
+
+Under **Send recovery emails**, leave **Enable sending** ticked. Under Email 1, leave **Send this reminder** ticked.
 
 <img src="/cartbay/assets/screenshots/how-to/first-reminder-only-1-open.png" alt="Recovery Sequence screen with Enable sending ticked and Send this reminder ticked under Email 1" data-lightbox="true" />
 
@@ -57,9 +59,13 @@ If you tick a box again before an email's time comes, that email is sent. A cart
 
 ## Check
 
-First, open `WooCommerce > CartBay > Templates`. The **Sending** column should show **On** for Recovery Email 1 and **Off** for Recovery Email 2 and 3.
+Open `WooCommerce > CartBay > Templates`. The **Sending** column should show **On** for Recovery Email 1 and **Off** for Recovery Email 2 and 3. This column does not show the main switch, so also check that **Enable sending** is ticked on the Recovery Sequence screen. If both are right, you are done.
 
-Then check what is scheduled:
+<img src="/cartbay/assets/screenshots/how-to/first-reminder-only-6-templates.png" alt="Templates screen with Sending set to On for Recovery Email 1 and Off for Recovery Email 2 and 3" data-lightbox="true" />
+
+### See the scheduled emails (optional)
+
+If you also want to see what is scheduled for each cart:
 
 1. Open `WooCommerce > Status > Scheduled Actions`.
 2. Select **Pending**.
