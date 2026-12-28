@@ -53,6 +53,7 @@ export default defineConfig({
         "./src/styles/home.css",
         "./src/styles/content-images.css",
         "./src/styles/badges.css",
+        "./src/styles/changelog.css",
       ],
       logo: {
         src: LOGO_SVG_PATH,

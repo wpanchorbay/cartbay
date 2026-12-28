@@ -1,0 +1,107 @@
+/**
+ * CartBay docs — changelog page: one timeline per plugin, a dot per release, a coloured label per kind of change.
+ */
+
+/* The switch above already names the plugin; the heading stays for the table of contents. */
+.cl-switching .cl-plan > .sl-heading-wrapper.level-h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sl-markdown-content .cl-plan {
+  margin-top: 2rem;
+  padding-inline-start: 2rem;
+  border-inline-start: 2px solid var(--sl-color-hairline);
+  margin-inline-start: 0.5rem;
+}
+
+.sl-markdown-content .cl-plan > .sl-heading-wrapper.level-h3 {
+  position: relative;
+  margin-top: 2.75rem;
+}
+
+.sl-markdown-content .cl-plan > .sl-heading-wrapper.level-h2 + .sl-heading-wrapper.level-h3 {
+  margin-top: 0;
+}
+
+/* The dot on the line, level with the version number. */
+.cl-plan > .sl-heading-wrapper.level-h3::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--sl-text-h3) * var(--sl-line-height-headings) / 2 - 0.4375rem);
+  inset-inline-start: calc(-2rem - 0.5rem);
+  width: 0.875rem;
+  height: 0.875rem;
+  box-sizing: border-box;
+  border: 3px solid var(--sl-color-gray-4);
+  border-radius: 50%;
+  background: var(--sl-color-bg);
+}
+
+.cl-plan > .sl-heading-wrapper.level-h2 + .sl-heading-wrapper.level-h3::before {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent);
+}
+
+.cl-plan > .sl-heading-wrapper.level-h2 + .sl-heading-wrapper.level-h3 h3::after {
+  content: "Latest" / "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-accent-high);
+  font-size: var(--sl-text-xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sl-markdown-content .cl-plan .sl-heading-wrapper.level-h4 {
+  margin-top: 1.25rem;
+}
+
+/* "Added", "Improved" and "Fixed" repeat in every release, so a link to one of them is no use. */
+.sl-markdown-content .cl-plan .sl-heading-wrapper.level-h4 > .sl-anchor-link {
+  display: none;
+}
+
+.cl-plan h4 {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cl-plan h4[id^="added"] {
+  background: var(--sl-color-green-low);
+  color: var(--sl-color-green-high);
+}
+
+.cl-plan h4[id^="improved"] {
+  background: var(--sl-color-blue-low);
+  color: var(--sl-color-blue-high);
+}
+
+.cl-plan h4[id^="fixed"] {
+  background: var(--sl-color-orange-low);
+  color: var(--sl-color-orange-high);
+}
+
+@media (max-width: 30rem) {
+  .sl-markdown-content .cl-plan {
+    padding-inline-start: 1.25rem;
+  }
+
+  .cl-plan > .sl-heading-wrapper.level-h3::before {
+    inset-inline-start: calc(-1.25rem - 0.5rem);
+  }
+}

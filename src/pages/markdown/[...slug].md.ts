@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import { expandGuideList } from "../../lib/guides";
 import { expandRoadmap } from "../../lib/roadmap";
 import { expandHowItWorks } from "../../lib/how-it-works";
+import { expandChangelog } from "../../lib/changelog";
 
 export const prerender = true;
 
@@ -58,7 +59,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const GET: APIRoute = async ({ props }) => {
   const entry = props.entry as DocsEntryWithFilePath;
-  const source = expandHowItWorks(expandRoadmap(await expandGuideList(await renderEntrySource(entry))));
+  const source = expandChangelog(expandHowItWorks(expandRoadmap(await expandGuideList(await renderEntrySource(entry)))));
 
   return new Response(`${source}\n`, {
     headers: {

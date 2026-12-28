@@ -1,0 +1,208 @@
+---
+// Free / Pro switch for the changelog. Without JavaScript it stays hidden and both lists show.
+const plans = [
+	{ plan: 'free', name: 'CartBay (Free)', note: 'Available on WordPress.org' },
+	{ plan: 'pro', name: 'CartBay Pro', note: 'Available on wpanchorbay.com' },
+];
+---
+
+<div class="cl-switch not-content" role="tablist" aria-label="Changelog for" hidden>
+	{
+		plans.map(({ plan, name, note }, index) => (
+			<button
+				type="button"
+				role="tab"
+				class="cl-tab"
+				id={`cl-tab-${plan}`}
+				data-plan={plan}
+				aria-controls={`cl-${plan}`}
+				aria-selected={index === 0 ? 'true' : 'false'}
+				tabindex={index === 0 ? 0 : -1}
+			>
+				<span class="cl-radio" aria-hidden="true" />
+				<span class="cl-name">{name}</span>
+				<span class="cl-note">{note}</span>
+				<span class="cl-version" />
+			</button>
+		))
+	}
+</div>
+
+<script>
+	const list = document.querySelector<HTMLElement>('.cl-switch');
+	const tabs = [...document.querySelectorAll<HTMLButtonElement>('.cl-tab')];
+	const plans = [...document.querySelectorAll<HTMLElement>('.cl-plan')];
+
+	if (list && tabs.length && plans.length) {
+		const show = (plan: string) => {
+			for (const tab of tabs) {
+				const active = tab.dataset.plan === plan;
+				tab.setAttribute('aria-selected', String(active));
+				tab.tabIndex = active ? 0 : -1;
+			}
+			for (const panel of plans) panel.hidden = panel.dataset.plan !== plan;
+		};
+
+		// A tab picked by hand goes into the address: a reload keeps it, and a link to a
+		// release in the other list changes the address again, so it still opens.
+		const pick = (plan: string) => {
+			show(plan);
+			const heading = plans.find((panel) => panel.dataset.plan === plan)?.querySelector('h2');
+			if (heading?.id) history.replaceState(history.state, '', `#${heading.id}`);
+		};
+
+		// A link to a release (table of contents, shared URL) opens the plugin it belongs to.
+		const followHash = () => {
+			const id = decodeURIComponent(location.hash.slice(1));
+			const target = id ? document.getElementById(id) : null;
+			const panel = target?.closest<HTMLElement>('.cl-plan');
+			if (!target || !panel?.dataset.plan) return;
+			show(panel.dataset.plan);
+			(target.tagName === 'H2' ? list : target).scrollIntoView();
+		};
+
+		for (const panel of plans) {
+			panel.setAttribute('role', 'tabpanel');
+			panel.setAttribute('aria-labelledby', `cl-tab-${panel.dataset.plan}`);
+			// The newest version is read from the first release heading, so it is never typed twice.
+			const newest = panel.querySelector('h3')?.textContent?.match(/\d+(\.\d+)+/)?.[0];
+			const slot = tabs.find((tab) => tab.dataset.plan === panel.dataset.plan)?.querySelector('.cl-version');
+			if (slot && newest) slot.textContent = `v${newest}`;
+		}
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener('click', () => pick(tab.dataset.plan!));
+			tab.addEventListener('keydown', (event) => {
+				const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+				if (!step) return;
+				event.preventDefault();
+				const next = tabs[(index + step + tabs.length) % tabs.length];
+				pick(next.dataset.plan!);
+				next.focus();
+			});
+		});
+
+		list.hidden = false;
+		document.documentElement.classList.add('cl-switching');
+		show(tabs[0].dataset.plan!);
+		window.addEventListener('hashchange', followHash);
+		followHash();
+	}
+</script>
+
+<style>
+	/* One full-width bar, two tiles told apart by colour alone: no borders. */
+	.cl-switch {
+		--cl-bar: var(--sl-color-gray-6);
+		--cl-active: var(--sl-color-accent-low);
+		--cl-hover: color-mix(in srgb, var(--sl-color-accent-low) 55%, var(--sl-color-gray-6));
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.375rem;
+		padding: 0.375rem;
+		border-radius: 1rem;
+		background: var(--cl-bar);
+	}
+	:global(:root[data-theme='light']) .cl-switch {
+		--cl-bar: #f8f3ff;
+		--cl-active: #f0e5ff;
+		--cl-hover: #e9d8ff;
+	}
+	.cl-switch[hidden] {
+		display: none;
+	}
+	.cl-tab {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-content: center;
+		align-items: center;
+		gap: 0.1rem 0.75rem;
+		padding: 0.6rem 0.9rem;
+		border: 0;
+		border-radius: 0.75rem;
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+	}
+	.cl-tab:hover {
+		background: var(--cl-hover);
+		color: var(--sl-color-white);
+	}
+	.cl-tab[aria-selected='true'] {
+		background: var(--cl-active);
+		color: var(--sl-color-white);
+	}
+	.cl-tab[aria-selected='true'] .cl-name {
+		color: var(--sl-color-accent-high);
+	}
+	/* A radio dot says which list is open, so the choice never rests on colour alone. */
+	.cl-radio {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		box-sizing: border-box;
+		width: 1rem;
+		height: 1rem;
+		border: 1.5px solid var(--sl-color-gray-3);
+		border-radius: 50%;
+		background: var(--sl-color-bg);
+	}
+	.cl-tab[aria-selected='true'] .cl-radio {
+		border: 0.3125rem solid var(--sl-color-text-accent);
+	}
+	.cl-name {
+		grid-column: 2;
+		font-weight: 700;
+		line-height: 1.3;
+	}
+	/* On the right, level with the middle of the name and the note. */
+	.cl-version {
+		grid-column: 3;
+		grid-row: 1 / span 2;
+		font-weight: 700;
+		padding: 0.05rem 0.45rem;
+		border-radius: 999px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-xs);
+	}
+	.cl-tab[aria-selected='true'] .cl-version {
+		color: var(--sl-color-accent-high);
+	}
+	.cl-version:empty {
+		display: none;
+	}
+	.cl-note {
+		grid-column: 2;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	/* A phone has no room beside "CartBay Pro": the dot and name go first, the rest below. */
+	@media (max-width: 30rem) {
+		.cl-switch {
+			gap: 0.25rem;
+			padding: 0.25rem;
+		}
+		.cl-tab {
+			display: flex;
+			flex-wrap: wrap;
+			align-content: center;
+			gap: 0.25rem 0.4rem;
+			padding-inline: 0.4rem;
+		}
+		.cl-radio {
+			flex: none;
+		}
+		/* The rest of the first line, so the version wraps under the dot. */
+		.cl-name {
+			flex: 0 0 calc(100% - 1.4rem);
+			font-size: var(--sl-text-sm);
+		}
+		/* Small enough for "Available on wpanchorbay.com" to stay on one line from 360px up. */
+		.cl-note {
+			flex: 0 0 100%;
+			font-size: clamp(0.5625rem, 2.55vw, var(--sl-text-xs));
+		}
+	}
+</style>

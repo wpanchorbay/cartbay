@@ -124,6 +124,41 @@ h1#_top {
 	}
 }
 
+/* Doc pages on phones: search, theme and menu sit close together at the top right. */
+@media (max-width: 49.999rem) {
+	html[data-has-sidebar] header.header .header {
+		gap: 0.25rem;
+	}
+	/* The menu button is fixed at the right edge: reserve just its width. */
+	html[data-has-sidebar] .page > header.header {
+		padding-inline-end: calc(var(--sl-nav-pad-x) + 2.25rem);
+	}
+	html[data-has-sidebar] header .header > div:has(site-search) {
+		margin-inline-start: auto;
+	}
+	html[data-has-sidebar] header .right-group {
+		display: flex;
+		align-items: center;
+	}
+	html[data-has-sidebar] header .social-icons {
+		display: none;
+	}
+	html[data-has-sidebar] starlight-menu-button button {
+		width: 2.25rem;
+		inset-inline-end: calc(var(--sl-nav-pad-x) - 0.25rem);
+	}
+	html[data-has-sidebar] header site-search button[data-open-modal] {
+		width: 2.25rem;
+	}
+}
+
+/* Narrow phones: make room so the logo is not clipped. */
+@media (max-width: 22.5rem) {
+	html[data-has-sidebar] header .docs-badge {
+		display: none;
+	}
+}
+
 /* The search box sits in the middle of the header, wider than Starlight's 22rem. Equal side columns keep it centred. */
 @media (min-width: 50rem) {
 	header.header .header {

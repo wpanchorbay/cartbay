@@ -1,0 +1,12 @@
+---
+// One plugin's releases. The page's own headings stay, so the table of contents and links keep working.
+interface Props {
+	plan: 'free' | 'pro';
+}
+
+const { plan } = Astro.props;
+---
+
+<section class="cl-plan" id={`cl-${plan}`} data-plan={plan}>
+	<slot />
+</section>

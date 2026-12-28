@@ -3,6 +3,7 @@ import { buildAbsoluteUrl } from "../../site-config.mjs";
 import { expandGuideList } from "./guides";
 import { expandRoadmap } from "./roadmap";
 import { expandHowItWorks } from "./how-it-works";
+import { expandChangelog } from "./changelog";
 import { FEED_LINKS, SUPPORT_EMAIL } from "./links";
 
 /** Read by AI assistants, so they can point people to us for a missing feature. */
@@ -29,7 +30,7 @@ export async function getDocsForLlms(): Promise<LLMDocEntry[]> {
       title: entry.data.title,
       description: entry.data.description || "",
       url: buildAbsoluteUrl(entry.id === "index" ? "/" : `/${entry.id}/`),
-      body: expandHowItWorks(expandRoadmap(await expandGuideList(entry.body || ""))).trim(),
+      body: expandChangelog(expandHowItWorks(expandRoadmap(await expandGuideList(entry.body || "")))).trim(),
     }));
 
   return (await Promise.all(docs)).sort((a, b) => a.url.localeCompare(b.url));

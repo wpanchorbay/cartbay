@@ -822,11 +822,26 @@ html[data-has-hero] body {
 
 /* The home page has no sidebar, so phones get no menu: keep the header icons and theme switch visible there. */
 @media (max-width: 49.999rem) {
+	/* Order: logo, icons and divider, search, theme. The group's items join the header row so search can sit inside it. */
+	html:not([data-has-sidebar]) header .header {
+		gap: 0.25rem;
+	}
 	html:not([data-has-sidebar]) header .right-group {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		justify-content: flex-end;
+		display: contents;
+	}
+	html:not([data-has-sidebar]) header .social-icons {
+		order: 1;
+		margin-inline-start: auto;
+		gap: 0.625rem;
+	}
+	html:not([data-has-sidebar]) header site-search button[data-open-modal] {
+		width: 2.25rem;
+	}
+	html:not([data-has-sidebar]) header .header > div:has(site-search) {
+		order: 2;
+	}
+	html:not([data-has-sidebar]) header starlight-theme-select {
+		order: 3;
 	}
 }
 
@@ -837,9 +852,6 @@ html[data-has-hero] body {
 	}
 }
 @media (max-width: 22.5rem) {
-	html:not([data-has-sidebar]) header .right-group {
-		gap: 0.25rem;
-	}
 	html:not([data-has-sidebar]) header a.custom-social-link {
 		display: none;
 	}
