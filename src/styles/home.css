@@ -348,9 +348,9 @@ html[data-has-hero] body {
 	margin-top: 0;
 }
 
-/* The button and row hover use the band's own tint elsewhere, so they step off it here. */
+/* On the tinted band the button is light blue, and the row hover uses the soft fill. */
 .sl-markdown-content .guide-split > .guide-all {
-	background: var(--sl-color-bg);
+	background: var(--wpa-tone-info-bg);
 }
 
 .sl-markdown-content .guide-split .guide-row:hover {
@@ -545,7 +545,7 @@ html[data-has-hero] body {
 	margin-top: clamp(3.5rem, 7vw, 5.5rem);
 	padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
 	border-radius: var(--wpa-r-xl, 18px);
-	background: var(--cb-soft-bg);
+	background: var(--cb-panel-bg);
 }
 
 .cta-band .actions {
@@ -555,10 +555,19 @@ html[data-has-hero] body {
 }
 
 .cta-band .actions .sl-link-button.minimal {
-	background: var(--sl-color-bg);
+	background: var(--cb-soft-bg);
 }
 
 .cta-band .actions .sl-link-button.minimal:hover {
+	background: var(--cb-soft-bg-hover);
+}
+
+/* In dark mode the panel already is the soft fill, so the button keeps the page surface. */
+:root[data-theme='dark'] .cta-band .actions .sl-link-button.minimal {
+	background: var(--sl-color-bg);
+}
+
+:root[data-theme='dark'] .cta-band .actions .sl-link-button.minimal:hover {
 	background: var(--sl-color-gray-6);
 }
 
