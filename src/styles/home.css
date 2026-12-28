@@ -607,11 +607,12 @@ html[data-has-hero] body {
 /* A large, faint CartBay cart drives along the bottom of the band, behind the buttons. */
 .cta-cart {
 	--cart-width: clamp(8rem, 22vw, 13.5rem);
+	--cart-fill: color-mix(in srgb, var(--sl-color-text-accent) 18%, transparent);
+	--cart-shine: rgb(255 255 255 / 0.95);
 	position: absolute;
 	inset: auto 0 0;
 	overflow: hidden;
 	pointer-events: none;
-	opacity: 0.18;
 	mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
 
@@ -620,15 +621,36 @@ html[data-has-hero] body {
 	animation: cb-cart-drive 14s linear infinite;
 }
 
-.cta-cart svg {
+:root[data-theme='dark'] .cta-cart {
+	--cart-shine: rgb(255 255 255 / 0.4);
+}
+
+/* The cart is drawn by a mask, so a soft shine can sweep across its shape. */
+.cta-cart-run span {
 	display: block;
 	width: var(--cart-width);
-	height: auto;
-	color: var(--sl-color-text-accent);
+	aspect-ratio: 70.1 / 52.5;
+	background-color: var(--cart-fill);
+	background-image: linear-gradient(105deg, transparent 38%, var(--cart-shine) 50%, transparent 62%);
+	background-repeat: no-repeat;
+	background-size: 300% 100%;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='25 34 70.1 52.5'%3E%3Cpath d='M36.4453 34L39.7354 41H91.5C92.1072 41.0014 92.704 41.1601 93.2314 41.4609C93.7588 41.7618 94.1995 42.1949 94.5098 42.7168C94.8198 43.2385 94.9895 43.8317 95.002 44.4385C95.0143 45.0455 94.8688 45.6456 94.5801 46.1797L82.0498 68.8955C80.8597 71.0652 78.5496 72.5 75.9248 72.5H49.8496L46.7002 78.2051L46.5947 78.625C46.5947 79.1149 46.9799 79.4998 47.4697 79.5H88L81 86.5H46C42.15 86.5 39 83.35 39 79.5C39 78.275 39.315 77.1196 39.875 76.1396L44.5996 67.5654L32 41H25V34H36.4453ZM73.917 46L64.917 61H76.6523C78.0574 61 79.3592 60.2624 80.082 59.0576L87.0078 47.5146C87.4077 46.8481 86.9277 46 86.1504 46H73.917Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	animation: cb-cart-shine 3.5s ease-in-out infinite;
+}
+
+@keyframes cb-cart-shine {
+	from {
+		background-position: 100% 0;
+	}
+
+	45%,
+	to {
+		background-position: 0 0;
+	}
 }
 
 /* A second cart one band-width behind: it comes in on the left as the first leaves on the right. */
-.cta-cart svg + svg {
+.cta-cart-run span + span {
 	position: absolute;
 	bottom: 0;
 	left: -100%;
