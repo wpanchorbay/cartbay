@@ -19,6 +19,13 @@ const rows = ROADMAP.filter((row) => row.status === stage);
 				</svg>
 			)
 		}
+		{
+			stage === 'next' && (
+				<svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+					<path d="M10 3 17.5 16.5h-15Z" />
+				</svg>
+			)
+		}
 	</span>
 	<slot />
 	<ul class="rm-cards not-content">
@@ -81,8 +88,16 @@ const rows = ROADMAP.filter((row) => row.status === stage);
 		border: 3px solid var(--sl-color-gray-4);
 		background: var(--sl-color-bg);
 	}
+	/* Next is a triangle, filled with the page colour so the line stops at its edges. */
 	.is-next .rm-node {
-		border-color: var(--sl-color-accent);
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: var(--sl-color-accent);
+		fill: var(--sl-color-bg);
+	}
+	.is-later .rm-node {
+		border-radius: 3px;
 	}
 	.is-shipped .rm-node {
 		border: 0;
