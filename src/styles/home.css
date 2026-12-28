@@ -350,7 +350,9 @@ html[data-has-hero] body {
 
 /* On the tinted band the button is light blue, and the row hover uses the soft fill. */
 .sl-markdown-content .guide-split > .guide-all {
-	background: var(--wpa-tone-info-bg);
+	background: color-mix(in srgb, var(--wpa-tone-info-bg) 82%, var(--wpa-tone-info-icon));
+	/* A touch deeper than the accent, so the label stays readable on the blue. */
+	color: color-mix(in srgb, var(--sl-color-text-accent) 85%, var(--sl-color-white));
 }
 
 .sl-markdown-content .guide-split .guide-row:hover {
