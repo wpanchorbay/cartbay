@@ -1,9 +1,9 @@
 ---
 title: Capture
-description: Configure checkout capture, consent text, consent defaults, and abandonment timing for CartBay recovery sessions.
+description: Set up checkout capture, the consent text and checkbox, and how long CartBay waits before a cart counts as abandoned.
 ---
 
-The Capture section controls how CartBay starts the abandoned-cart recovery lifecycle. It determines whether CartBay can collect consented checkout email and cart data, what consent text shoppers see, whether the checkbox starts checked or unchecked, and how long CartBay waits before treating an inactive cart as abandoned.
+The Capture section decides how cart recovery starts. Here you choose whether CartBay may save checkout emails and carts after consent, what consent text shoppers see, whether the checkbox starts checked, and how long CartBay waits before a quiet cart counts as abandoned.
 
 ## Where to Find It
 
@@ -14,7 +14,7 @@ Open `WooCommerce > CartBay > Capture` or `WooCommerce > Settings > Cart > Captu
 
 ## Purpose
 
-CartBay uses this section to decide when a checkout visitor becomes a recoverable cart session. Capture must work before CartBay can mark carts abandoned, send recovery emails, restore carts, or report recovery revenue.
+These settings decide when a checkout visitor becomes a cart you can recover. Capture has to work first. Without it, CartBay cannot mark carts abandoned, send emails, restore carts, or report recovered revenue.
 
 CartBay captures a recovery session when all of these are true:
 
@@ -28,7 +28,7 @@ Both classic checkout and WooCommerce Block Checkout use the same public endpoin
 
 ## Enable Capture
 
-`Enable Capture` turns checkout cart capture on or off for both supported checkout types.
+`Enable Capture` turns cart capture on or off for both checkout types.
 
 Default: enabled.
 
@@ -47,10 +47,10 @@ When disabled:
 - New consented capture requests are ignored by the REST route and service layer.
 - Existing sessions, already scheduled emails, restore links, reports, and logs remain available.
 
-Use this setting to pause new abandoned-cart tracking without deleting existing CartBay data.
+Turn it off to pause new tracking. Your existing CartBay data stays.
 
 :::note
-Disabling capture does not automatically cancel recovery emails that were already scheduled for existing abandoned sessions.
+Turning capture off does not cancel recovery emails that are already scheduled for abandoned sessions.
 :::
 
 ## Consent Text
@@ -70,9 +70,9 @@ Where it appears:
 
 Why it matters:
 
-- It explains why CartBay is saving the shopper's email and cart data.
-- It helps set shopper expectations before recovery emails are sent.
-- It should align with the store's privacy policy and marketing consent requirements.
+- It tells shoppers why CartBay saves their email and cart.
+- It lets them know that recovery emails may follow.
+- It should match your privacy policy and marketing consent rules.
 
 What happens when you change it:
 
@@ -90,17 +90,17 @@ Save my email to recover my cart if I leave.
 Email me a reminder if I do not finish checkout.
 ```
 
-Avoid vague copy such as `Keep me updated` because it does not clearly explain abandoned-cart recovery messaging.
+Avoid vague text such as `Keep me updated`. It does not say that you will email them about an unfinished cart.
 
 :::caution
-Consent rules vary by region. Confirm the wording and default checkbox state with the store owner's legal or privacy process before launch.
+Consent rules differ from region to region. Before launch, check your wording and the default checkbox state with your legal or privacy adviser.
 :::
 
 ## Consent Checkbox Default State
 
 `Consent Checkbox Default State` controls whether the checkout consent checkbox starts checked or unchecked. You can also set this in the [setup wizard](/cartbay/getting-started/setup-wizard/)'s Consent & Timing step.
 
-Default: unchecked (recommended). The default is always unchecked, whatever the store country; CartBay does not suggest checked. Leaving it unchecked keeps capture opt-in, which most privacy regimes expect.
+Default: unchecked. Keep it on **Unchecked**. A pre-ticked box is not valid consent under GDPR. CartBay starts every store on Unchecked, whatever its country, and capture stays opt-in until you change it.
 
 Options:
 
@@ -113,7 +113,9 @@ Shoppers can change the checkbox either way. CartBay only captures while consent
 
 The consent answer is not shown on the order confirmation page or in customer order emails. It stays on the order and in the admin order screen.
 
-If a shopper unchecks consent after a session was captured, CartBay treats that as consent withdrawal. It finds the active captured or abandoned session, cancels pending abandonment checks and recovery email jobs for that session, deletes the session order, and stops future recovery for that withdrawn capture.
+If a shopper unchecks the box after their cart was saved, CartBay treats it as withdrawing consent. It finds the active captured or abandoned session, cancels its pending abandonment checks and recovery emails, deletes the session order, and stops any further recovery for that cart.
+
+If the shopper unchecks the box while the cart is still being saved, CartBay deletes it once the save finishes. Requires CartBay 1.1.6 or later.
 
 ## Abandonment Timeout (minutes)
 
@@ -144,11 +146,11 @@ Example: if Abandonment Timeout is `30` minutes and Email 1 is scheduled `45` mi
 
 ## Classic Checkout Behavior
 
-On classic checkout, CartBay:
+On classic checkout, this is what CartBay does:
 
 - Inserts the consent checkbox near the billing email field.
 - Watches billing email changes.
-- Debounces capture requests to avoid posting on every keystroke.
+- Waits briefly between capture requests (debouncing), so it does not send one on every keystroke.
 - Stores `cartbay_session_id` in browser `sessionStorage` so later updates can target the same session.
 - Captures a prefilled billing email when consent is checked.
 - Skips initial prefilled-email capture for checkouts already tied to a restored CartBay session.
@@ -173,7 +175,7 @@ One shopper email can have multiple active CartBay sessions when the carts are m
 
 ## Rate Limiting
 
-The capture endpoint is public because checkout visitors are not necessarily logged in. CartBay protects it with validation and IP-based transient rate limiting.
+The capture endpoint is public, because checkout visitors may not be logged in. CartBay protects it by validating each request and limiting requests per IP address with a transient.
 
 Default public limit:
 
@@ -181,7 +183,9 @@ Default public limit:
 10 requests per 600 seconds per endpoint and IP address
 ```
 
-The transient key shape is `cartbay_rl_capture_{md5(REMOTE_ADDR)}`.
+Consent withdrawal has its own limit of 30 requests per 600 seconds, so capture requests cannot use up the allowance for removing a saved cart. The 600 seconds are counted from the first request.
+
+The transient key shapes are `cartbay_rl_capture_{md5(REMOTE_ADDR)}` and `cartbay_rl_withdraw_{md5(REMOTE_ADDR)}`.
 
 ## Troubleshooting Capture
 
@@ -191,13 +195,13 @@ The transient key shape is `cartbay_rl_capture_{md5(REMOTE_ADDR)}`.
 | Block Checkout consent missing | Confirm WooCommerce Blocks checkout is active and WooCommerce initialized the additional field. |
 | Sessions are not created | Confirm a valid email is entered, consent is checked, and the email is not suppressed. |
 | Sessions disappear | Confirm the shopper did not withdraw consent by unchecking the box. |
-| Capture is delayed | The frontend intentionally debounces capture requests. |
+| Capture is delayed | This is expected. The checkout waits briefly before it sends a capture request. |
 | Repeated `429` responses | The IP exceeded the public endpoint rate limit. |
 
 ## Best Practices
 
-- Configure Capture before editing recovery emails.
-- Use a short, privacy-reviewed consent sentence.
-- Choose the checkbox default based on the store's compliance requirements.
-- Start with a 30-minute abandonment timeout unless the store has a clear reason to change it.
-- Test both classic checkout and Block Checkout if the store supports both.
+- Set up Capture before you edit the recovery emails.
+- Keep your consent sentence short, and have it checked for privacy.
+- Keep the checkbox default on **Unchecked**. A pre-ticked box is not valid consent under GDPR.
+- Start with a 30-minute abandonment timeout unless you have a clear reason to change it.
+- If your store offers both classic and Block Checkout, test both.

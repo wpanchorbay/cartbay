@@ -1,9 +1,9 @@
 ---
 title: CartBay Overview
-description: Understand the CartBay Overview admin section, including reporting cards, session table, filters, exports, status guide, and period selector.
+description: Read your CartBay Overview, including the stat cards, sessions table, filters, exports, status guide, and period selector.
 ---
 
-The CartBay Overview section is the first reporting screen or home page for abandoned cart recovery activity. It summarizes capture, abandonment, restore, recovery, revenue, and session status data so store administrators can quickly see whether CartBay is tracking carts and recovering orders.
+CartBay Overview is the home page for your cart recovery reports. It shows capture, abandonment, restore, recovery, revenue, and session status data, so you can see quickly whether CartBay is tracking carts and winning orders back.
 
 ## Where to Find It
 
@@ -13,95 +13,101 @@ Open `WooCommerce > CartBay (> Overview)` or `WooCommerce > Settings > Cart (> O
 
 ## Purpose
 
-Use CartBay Overview to monitor whether checkout capture is working, how many carts become abandoned, how many sessions recover, how much abandoned value exists, and which individual sessions need review. It is a reporting and inspection page; campaign settings are changed in the other CartBay sections.
+Come here to check that capture is working, how many carts are abandoned and recovered, how much money is in abandoned carts, and which sessions need a closer look. This page only reports. You change your settings in the other CartBay sections.
 
 ## Filter by Days
 
-The period selector changes the reporting window for the overview stat cards and the Sessions table.
+The period selector sets the date range for the stat cards and the Sessions table.
 
 | Filter | Use it for |
 |---|---|
-| 7 Days | Short-term QA, launch monitoring, and recent campaign changes. |
-| 30 Days | Normal month-to-month performance review. This is the default view. |
-| 90 Days | Longer trend review and recovery performance over a quarter. |
+| 7 Days | Quick tests, launch week, and recent changes. |
+| 30 Days | Your normal monthly review. This is the default view. |
+| 90 Days | Longer trends and results over a quarter. |
 
-The selected period is passed through the `period` query parameter. If an unsupported value is supplied, CartBay falls back to 30 days.
+The period is set by the `period` query parameter. If the value is not supported, CartBay shows 30 days.
 
 :::note
-Overview stat cards use the selected reporting period. The Status Guide counts current sessions by status, which may not match the selected reporting window exactly.
+The stat cards use the period you selected. The Status Guide counts current sessions by status, so its numbers may not match the period exactly.
 :::
 
 ## Stat Cards
 
-CartBay Free shows the core recovery cards directly on the page: **Tracked Carts**, **Abandoned Carts**, **Recovered Carts**, **Abandoned Cart Value**, **Recovered Revenue**, and **Recovery Rate**.
+CartBay Free shows the main recovery cards on the page: **Tracked Carts**, **Abandoned Carts**, **Recovered Carts**, **Abandoned Cart Value**, **Recovered Revenue**, and **Recovery Rate**.
 
 :::note[CartBay Pro]
-The advanced cards below — **Link-Restored and Purchased**, **Restore Clicks**, **Click-to-Recovery Rate**, and **Failed Restores** — along with the `More` card/modal and the CSV **Exports**, are part of [CartBay Pro](/cartbay/getting-started/license-activation/). CartBay Free tracks the core recovery funnel; Pro adds this deeper reporting.
+With [CartBay Pro](/cartbay/getting-started/license-activation/), the page also shows these cards: **Restore-Link Clicks**, **Link-Restored Purchases**, **Click-to-Recovery Rate**, **Avg. Time to Recovery**, **Repeat Abandoners**, and **Best Recovery Email**. Pro also adds a CSV export of sessions.
 :::
 
 #### Tracked Carts
 
 Tracked Carts is the number of checkout sessions CartBay captured during the selected period.
 
-Use this card to confirm that checkout capture is working. If the value is zero after real checkout traffic, check whether Capture is enabled, the consent checkbox appears, and shoppers are entering valid email addresses.
+This card tells you if capture is working. If it shows zero after real checkout traffic, check that Capture is enabled, the consent checkbox appears, and shoppers are entering valid email addresses.
 
 #### Abandoned Carts
 
 Abandoned Carts is the number of tracked carts that passed the configured inactivity timeout during the selected period.
 
-This value depends on the [Capture](/cartbay/user-guide/capture/) section's `Abandonment Timeout` setting. A cart must first be captured before it can become abandoned.
+It depends on the `Abandonment Timeout` setting in [Capture](/cartbay/user-guide/capture/). A cart has to be captured before it can become abandoned.
 
 #### Recovered Carts
 
 Recovered Carts is the number of abandoned CartBay sessions that matched a later WooCommerce order during the selected period.
 
-CartBay can match recovered orders by restored session identity, restore token, CartBay coupon metadata, or billing email hash fallback.
+CartBay can match recovered orders by restored session identity, restore token, or billing email hash fallback.
 
-#### Link-Restored and Purchased <span class="cb-badge cb-badge--pro">Pro</span>
+#### Link-Restored Purchases <span class="cb-badge cb-badge--pro">Pro</span>
 
-Link-Restored and Purchased counts recovered carts where the shopper first clicked a CartBay restore link from a recovery email.
+Link-Restored Purchases counts recovered carts where the shopper first clicked a CartBay restore link from a recovery email.
 
-This helps separate recoveries that clearly came through a recovery email click from recoveries attributed by other matching signals.
+It separates the sales that clearly came from a click in a recovery email from sales that CartBay matched in other ways.
 
 #### Abandoned Cart Value
 
 Abandoned Cart Value is the total cart value for sessions that became abandoned during the selected period.
 
-This is potential recoverable value, not guaranteed lost revenue. It is useful for estimating opportunity size.
+This is money you might win back. It is not a sure loss. Use it to judge how big the opportunity is.
 
 #### Recovered Revenue
 
 Recovered Revenue is revenue from WooCommerce orders matched to recovered CartBay sessions during the selected period.
 
-Use this card to evaluate the monetary impact of CartBay recovery activity.
+This card shows how much money CartBay recovery brings in.
 
 #### Recovery Rate
 
 Recovery Rate is recovered carts divided by abandoned carts for the selected period.
 
-If this value is low, review recovery email delivery, template copy, offer strength, restore link behavior, and checkout friction.
+If it is low, check that emails arrive, that your email text and offer are strong enough, that restore links work, and that checkout is easy.
 
-#### Restore Clicks <span class="cb-badge cb-badge--pro">Pro</span>
+#### Restore-Link Clicks <span class="cb-badge cb-badge--pro">Pro</span>
 
-Restore Clicks counts clicks on CartBay restore links recorded during the selected period.
+Restore-Link Clicks counts sessions where the shopper clicked a CartBay restore link during the selected period.
 
-This measures engagement with recovery emails. High restore clicks with low purchases can indicate checkout, product availability, coupon, shipping, or payment friction.
+This shows how many shoppers act on your emails. Many clicks but few purchases can point to a problem with checkout, stock, coupons, shipping, or payment.
 
 #### Click-to-Recovery Rate <span class="cb-badge cb-badge--pro">Pro</span>
 
 Click-to-Recovery Rate is link-restored purchases divided by restore-link clicks for the selected period.
 
-This is not the same as overall recovery rate. It only measures how often restore-link clicks become recovered purchases.
+This is not your overall recovery rate. It only shows how often a restore-link click turns into a sale.
 
-#### Failed Restores <span class="cb-badge cb-badge--pro">Pro</span>
+#### Avg. Time to Recovery <span class="cb-badge cb-badge--pro">Pro</span>
 
-Failed Restores counts restore attempts that failed token, session, or cart validation during the selected period.
+Avg. Time to Recovery is the average time between a cart becoming abandoned and its recovery.
 
-Common causes include expired restore tokens, deleted sessions, unavailable products, invalid cart snapshots, or cart validation failures.
+#### Repeat Abandoners <span class="cb-badge cb-badge--pro">Pro</span>
+
+Repeat Abandoners counts shoppers who abandoned more than one cart during the selected period.
+
+#### Best Recovery Email <span class="cb-badge cb-badge--pro">Pro</span>
+
+Best Recovery Email shows which email in the sequence brought the most recovered revenue.
 
 ## Sessions Table
 
-The Sessions table lists CartBay recovery sessions for the selected reporting period. It helps administrators inspect individual carts behind the summary numbers.
+The Sessions table lists the recovery sessions in the selected period. It lets you look at the single carts behind the totals.
 
 | Column | Meaning |
 |---|---|
@@ -115,11 +121,11 @@ The Sessions table lists CartBay recovery sessions for the selected reporting pe
 
 ### Sorting
 
-Sortable columns include Session, Cart Total, Created, Last Activity, and Emails Sent. Click a sortable column header to change the sort order. Clicking the active sort column toggles between ascending and descending order.
+You can sort by Session, Cart Total, Created, Last Activity, and Emails Sent. Click a column header to sort by it. Click it again to switch between ascending and descending order.
 
 ### Searching
 
-Use the search box above the table to quickly find a specific session. You can search by the exact **Session ID** or a partial match on the captured **Email** address.
+Use the search box above the table to find a session. Search by the exact **Session ID**, or by part of the captured **Email** address.
 
 ### Status Filter
 
@@ -133,28 +139,31 @@ The status dropdown filters the Sessions table by lifecycle status.
 | Recovered | Sessions matched to later WooCommerce orders. |
 | Suppressed | Sessions excluded from recovery messaging. |
 
-Use the filter to focus on carts that need attention. For example, filter by `Abandoned` when reviewing carts currently eligible for recovery emails.
+Filter to focus on the carts that need attention. For example, choose `Abandoned` to see the carts that can get recovery emails now.
 
 ### Pagination
 
 The table shows 20 sessions per page. Pagination controls appear when the selected period and filters return more than one page of sessions.
 
-### Exports <span class="cb-badge cb-badge--pro">Pro</span>
+### Export Sessions <span class="cb-badge cb-badge--pro">Pro</span>
 
-The Overview section includes two export actions.
+Click **Export CSV (Pro)** to download your CartBay sessions. The file follows the status filter. The date period does not limit it.
 
-| Export | What it contains | Common use |
-|---|---|---|
-| Export Sessions CSV | Session rows matching the current period, status, and sort context. | Reporting, offline analysis, support review. |
-| Export Emails | Email data for sessions matching the current period and status context. | Auditing captured/recovery email activity. |
+| Column | Meaning |
+|---|---|
+| Session ID | CartBay session ID. |
+| Email | Captured email address. |
+| Status | Session status. |
+| Cart Total | Stored cart total. |
+| Recovered Revenue | Revenue matched to the session. |
 
 :::caution
-Exports can include customer email data. Share exported files only with trusted team members and delete them when they are no longer needed.
+Exports can include customer email addresses. Share them only with people on your team you trust, and delete the files when you no longer need them.
 :::
 
 ## Status Guide
 
-The Status Guide explains what each CartBay lifecycle status means and shows current session counts for each status.
+The Status Guide explains each CartBay status and shows how many sessions have it right now.
 
 | Status | Meaning |
 |---|---|
@@ -163,21 +172,21 @@ The Status Guide explains what each CartBay lifecycle status means and shows cur
 | Recovered | A later WooCommerce order matched this CartBay session. |
 | Suppressed | The shopper or email is excluded from recovery messaging. |
 
-Use the Status Guide when the Sessions table filter results do not match expectations. Remember that the guide shows current counts, while the overview cards above use the selected reporting period.
+If the table filter shows something you did not expect, check the Status Guide. Keep in mind that the guide shows current counts, while the cards above use the period you selected.
 
 ## Help Section
 
-The Help section is located at the bottom of the Overview page. It provides quick access to CartBay support and configuration resources:
+The Help section is at the bottom of the Overview page. It links to support and setup:
 
-- **Documentation**: A link to this documentation site.
-- **Support Email**: A direct contact link (`support@wpanchorbay.com`) for reaching out to the support team.
-- **Open Setup Wizard**: A button to re-open the CartBay Setup Wizard at any time to reconfigure the baseline settings.
+- Documentation: A link to this documentation site.
+- Support Email: A direct link (`support@wpanchorbay.com`) to the support team.
+- Open Setup Wizard: A button to open the CartBay Setup Wizard again and change your basic settings.
 
 ## Best Practices
 
-- Check the 7-day view after launch or configuration changes.
-- Use the 30-day view for normal reporting.
-- Use the 90-day view before making major campaign changes.
-- Investigate zero Tracked Carts before adjusting recovery emails.
-- Investigate high Failed Restores before increasing offers.
-- Treat exports as sensitive files because they may contain customer email addresses.
+- After launch or a settings change, check the 7-day view.
+- For your normal reports, use the 30-day view.
+- Before a big change to your emails or offers, look at the 90-day view.
+- If Tracked Carts is zero, find out why before you edit any email.
+- With CartBay Pro, if **Failed restores in period** on the Notifications page is high, find out why before you offer bigger discounts.
+- Treat exports as sensitive files, because they may contain customer email addresses.

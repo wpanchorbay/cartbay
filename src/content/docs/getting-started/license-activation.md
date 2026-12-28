@@ -1,21 +1,21 @@
 ---
 title: License Activation
-description: Activate a CartBay Pro license key, learn where to find it, and understand license checks and support options.
+description: Find your CartBay Pro license key, activate it, and see what the license statuses mean.
 ---
 
 :::note[CartBay Pro]
-License Activation applies to [CartBay Pro](/cartbay/getting-started/license-activation/) <span class="cb-badge cb-badge--pro">Pro</span> only. The free CartBay plugin needs **no license key** — it installs from WordPress.org and updates through WordPress normally. You only need a key if you have purchased and installed the Pro add-on.
+License Activation applies to [CartBay Pro](/cartbay/getting-started/license-activation/) <span class="cb-badge cb-badge--pro">Pro</span> only. The free CartBay plugin needs **no license key**. It installs from WordPress.org and updates through WordPress as usual. You only need a key if you have bought and installed the Pro add-on.
 :::
 
-CartBay Pro <span class="cb-badge cb-badge--pro">Pro</span> uses a WPAnchorBay license key for private updates and support checks. Activate the license after installing the Pro add-on and before relying on Pro update delivery.
+CartBay Pro <span class="cb-badge cb-badge--pro">Pro</span> uses a WPAnchorBay license key for private updates and support checks. Activate it right after you install the Pro add-on. You need it before Pro updates can arrive.
 
 ## Where to Find Your License Key
 
-Most users receive the license key in the purchase confirmation email after buying CartBay Pro.
+Most people get the key in the purchase confirmation email after buying CartBay Pro.
 
-You can also retrieve your CartBay Pro license key by logging in to your WPAnchorBay account dashboard at [wpanchorbay.com](https://wpanchorbay.com/).
+You can also find it in your WPAnchorBay account dashboard at [wpanchorbay.com](https://wpanchorbay.com/).
 
-If you cannot find your key or need account help, contact WPAnchorBay support at [support@wpanchorbay.com](mailto:support@wpanchorbay.com).
+Can't find your key, or need help with your account? Email [support@wpanchorbay.com](mailto:support@wpanchorbay.com).
 
 ## Where to Activate
 
@@ -32,7 +32,7 @@ Find the **License & Updates** area and use **Activate New Key**.
 2. Paste it into **Activate New Key**.
 3. Go to the bottom of the page and click **Save Changes**.
 <img src="/cartbay/assets/screenshots/save-changes.png" alt="Save Changes" style="border:none" data-lightbox="false" />
-4. Confirm the license status updates.
+4. Check that the license status updates.
 
 Expected key format:
 
@@ -40,14 +40,14 @@ Expected key format:
 WPAB-XXXXXXXXXXXX-XXXXXXXXXXXX
 ```
 
-Once activated, you will see the following license states - 
+After activation, you will see these license details: 
 
 | Label | Value | Description |
 --------|-------|--------------
-| **Status** | `Active` | Shows the most recent license state returned by CartBay licensing. |
-| **Current Key** | `XXXXXXXXXXXXXXXXXXXXXXXXXXXA4C1` | Only a masked version is shown here. The full key stays stored in the protected license option. |
-| **Activate New Key** | Input Box | In case of new license activation, reactivate or license update, this field will be used to enter the license key. Then use the `Save Changes` below of the page to save the license key. |
-| **Actions** | `Check Current License`, `Remove License` | Use these tools to verify the current license status or remove a stored key from this site. |
+| **Status** | `Active` | The latest license state returned by CartBay licensing. |
+| **Current Key** | `XXXXXXXXXXXXXXXXXXXXXXXXXXXA4C1` | You only see a masked version here. The full key stays stored in the protected license option. |
+| **Activate New Key** | Input Box | Enter a key here to activate, reactivate, or update your license. Then click `Save Changes` at the bottom of the page. |
+| **Actions** | `Check Current License`, `Remove License` | Check the current license status, or remove the stored key from this site. |
 
 
 
@@ -72,18 +72,18 @@ A real rejection from the license server (expired, invalid, inactive, not activa
 
 ### Check Current License
 
-Use `Check Current License` in Settings after renewal, domain changes, or support troubleshooting.
+Use `Check Current License` in Settings after you renew, change domains, or work on a problem with support.
 
 ### Remove License
 
-Use `Remove License` only when disconnecting the site from licensed update checks or replacing the key.
+Use `Remove License` only to disconnect the site from licensed update checks or to replace the key.
 
-Removing the local license does not stop capture, recovery emails, restore links, or analytics. It disconnects private updates and support checks until a new key is activated.
+Removing the license from your site does not stop capture, recovery emails, restore links, or analytics. It disconnects private updates and support checks until you activate a new key.
 
 ## License Server Outages
 
-If the license server is temporarily unreachable, CartBay will function normally. CartBay will automatically retry to connect to the server later for license status check and updates. 
+If CartBay can't reach the license server for a while, it keeps working as usual. It tries again later on its own to check the license status and get updates. 
 
 ## Need Help?
 
-Contact [support@wpanchorbay.com](mailto:support@wpanchorbay.com) for license, account, purchase, or activation support.
+Email [support@wpanchorbay.com](mailto:support@wpanchorbay.com) for help with your license, account, purchase, or activation.

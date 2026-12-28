@@ -1,31 +1,30 @@
 ---
 title: Settings
-description: Manage CartBay retention, uninstall cleanup, admin navigation, logs, test mode, mail environment warnings, and — with CartBay Pro — licensing and updates.
+description: Set data retention, uninstall cleanup, menu placement, logs, and test mode. With CartBay Pro, manage your license and updates here too.
 ---
 
-The Settings section contains CartBay's operational controls. It is where administrators manage retention, uninstall behavior, admin menu placement, logs, test mode, and mail-delivery warnings. With CartBay Pro, it also manages licensing and updates.
+Settings holds the controls for how CartBay runs on your site: how long it keeps data, what happens on uninstall, where the menu appears, logs, test mode, and mail delivery warnings. With CartBay Pro, you also manage your license and updates here.
 
 ## Where to Find It
 
-Open `WooCommerce > CartBay > Settings`. or
- `WooCommerce > Settings > Cart > Settings`.
+Open `WooCommerce > CartBay > Settings` or `WooCommerce > Settings > Cart > Settings`.
 
 ## Purpose
 
-Use Settings after the recovery workflow is configured to manage site-level behavior: data lifecycle, admin convenience, and troubleshooting. With CartBay Pro, it also manages update access.
+Come here once your recovery emails are set up, to decide how data is kept, make the admin handier, and find problems. With CartBay Pro, you also manage update access.
 
 ## License & Updates <span class="cb-badge cb-badge--pro">Pro</span>
-Manage the license used for private updates and support access.
+Manage the license that gives you private updates and support.
 
 :::note[CartBay Pro]
-Licensing and private updates apply to [CartBay Pro](/cartbay/getting-started/license-activation/) only. The free plugin has no License & Updates section — it installs and updates through WordPress.org and needs no license key. This section appears only when CartBay Pro is installed and active.
+Licensing and private updates apply to [CartBay Pro](/cartbay/getting-started/license-activation/) only. The free plugin has no License & Updates section. It installs and updates through WordPress.org and needs no license key. You see this section only when CartBay Pro is installed and active.
 :::
 
 <img src="/cartbay/assets/screenshots/cartbay-settings-top-license.png" alt="CartBay settings - License & Updates section" data-lightbox="true" />
 
 #### Status
 
-`Status` shows the most recent local license state returned by CartBay licensing.
+`Status` shows the latest license state saved on your site.
 
 Common statuses:
 
@@ -37,26 +36,26 @@ Common statuses:
 | Invalid | The stored key was rejected. |
 | Server Error | The license server was unreachable or gave no usable answer (a network error, an error response, an empty response, or a 429 or 5xx status). CartBay fails open: Pro stays active, nothing is cached as invalid, and Pro does not ask the server again for 15 minutes. |
 
-License checks do not interrupt checkout capture, recovery emails, or restore behavior if the license server is temporarily unavailable. A real rejection from the license server (expired, invalid, inactive, not activated, or activation limit reached) is cached for 12 hours, and Pro features stop.
+If the license server is down for a while, checkout capture, recovery emails, and restore links keep working. A real rejection from the license server (expired, invalid, inactive, not activated, or activation limit reached) is cached for 12 hours, and Pro features stop.
 
 #### Current Key
 
 `Current Key` shows only a masked version of the stored license key.
 
-CartBay stores the full key only in `cartbay_license_data`. The settings UI does not display the full key after activation.
+CartBay stores the full key only in `cartbay_license_data`. After activation, the settings screen does not show the full key.
 
 #### Expires and Plan
 
-When the license server returns expiry or plan data, CartBay shows:
+If the license server sends expiry or plan data, CartBay shows:
 
-- `Expires`: the current license term end date.
-- `Plan`: the product plan associated with the license.
+- `Expires`: the date your current license term ends.
+- `Plan`: the product plan for the license.
 
-These fields are informational and depend on license server response data. May not appear of life time licenses.
+These fields are for your information and depend on what the license server sends. They may not appear for lifetime licenses.
 
 #### Activate New Key
 
-`Activate New Key` lets an administrator activate or replace the stored WPAnchorBay license key.
+Use `Activate New Key` to activate a WPAnchorBay license key or replace the stored one.
 
 Expected format:
 
@@ -64,29 +63,29 @@ Expected format:
 WPAB-XXXXXXXXXXXX-XXXXXXXXXXXX
 ```
 
-Activation sends the key, product slug, and site domain to the WPAnchorBay license server through the local WordPress admin request. The browser does not call the license server directly.
+When you activate, your WordPress site sends the key, product slug, and site domain to the WPAnchorBay license server. Your browser does not contact the license server itself.
 
 #### License Actions
 
-CartBay licenses are provided after purchase. Most users receive the license key in the purchase confirmation email. Users can also retrieve their license by logging in to their WPAnchorBay account dashboard at `wpanchorbay.com`.
+You get your CartBay license after purchase. Most people receive the key in the purchase confirmation email. You can also find it in your WPAnchorBay account dashboard at `wpanchorbay.com`.
 
-If a user cannot find their license key or needs account help, contact WPAnchorBay support at `support@wpanchorbay.com`.
+Can't find your key, or need account help? Contact WPAnchorBay support at `support@wpanchorbay.com`.
 
 ##### Check Current License
 
-`Check Current License` requests a fresh license status check from the license server.
+`Check Current License` asks the license server for the current status.
 
-Use it after renewal, domain changes, or support troubleshooting.
+Use it after you renew, change domains, or work on a problem with support.
 
 #### Remove License
 
 `Remove License` removes the locally stored license key and cached license transient.
 
-Removing the local license disconnects this site from CartBay updates and support checks until a new key is activated. Recovery flows continue running.
+After you remove it, this site gets no CartBay updates or support checks until you activate a new key. Cart recovery keeps running.
 
 
 ## Data Retention
-Control how long CartBay keeps abandoned cart session data.
+Choose how long CartBay keeps data about abandoned carts.
 
 <img src="/cartbay/assets/screenshots/cartbay-settings-data-retention.png" alt="CartBay settings - Data Retention section" data-lightbox="true" />
 
@@ -98,9 +97,9 @@ Default: `30` days.
 
 Allowed range: `7` to `90` days. A saved value outside this range is clamped to it when sessions are pruned.
 
-The daily `cartbay_prune_sessions` background job handles retention cleanup for expired sessions. Sessions that were recovered are kept with their order and are not pruned.
+A daily background job, `cartbay_prune_sessions`, removes expired sessions. Recovered sessions stay with their order and are not pruned. One run removes up to 2,000 expired sessions; any left over are handled by later runs.
 
-Use shorter retention when privacy policy or storage requirements demand it. Use longer retention when reporting and support analysis need more history.
+Choose a shorter period if your privacy policy or storage limits require it. Choose a longer one if you need more history for reports or support.
 
 
 #### Delete Data on Uninstall
@@ -111,7 +110,7 @@ Default: off.
 
 When off:
 
-- Deleting the plugin preserves CartBay settings and recovery data for a future reinstall.
+- Deleting the plugin keeps your CartBay settings and recovery data, ready for a reinstall.
 
 When on:
 
@@ -120,7 +119,7 @@ When on:
 Deleting CartBay Pro removes its license data and the coupons it generated (coupons flagged `_cartbay_generated`, including trashed ones). Coupons you created yourself are kept.
 
 :::danger
-Enable this only when intentionally removing CartBay and its data permanently.
+Turn this on only if you want to remove CartBay and its data for good.
 :::
 
 
@@ -134,21 +133,21 @@ Enable this only when intentionally removing CartBay and its data permanently.
 
 Default: enabled.
 
-When enabled, `WooCommerce > CartBay` opens the CartBay settings area directly. When disabled, CartBay remains available through `WooCommerce > Settings > Cart`.
+When on, `WooCommerce > CartBay` opens the CartBay settings area directly. When off, you can still reach CartBay through `WooCommerce > Settings > Cart`.
 
 
 ## Debug & Testing
-Developer tools for QA, troubleshooting, and short-cycle testing.
+Developer tools for quality checks, troubleshooting, and quick tests.
 
 <img src="/cartbay/assets/screenshots/cartbay-settings-debug-and-testing.png" alt="CartBay settings - Debug & Testing section" data-lightbox="true" />
 
 #### Test Mode
 
-`Test Mode` enables QA-oriented behavior, such as the Templates `Trigger Test Flow` tool and dummy test sessions.
+`Test Mode` turns on testing tools, such as `Trigger Test Flow` in Templates and dummy test sessions.
 
 Default: off.
 
-Test Mode does not shorten the normal recovery schedule. Its purpose is to let you trigger a one-off test recovery email quickly for QA. Use it in staging or controlled production testing.
+Test Mode does not shorten your normal recovery schedule. It lets you send a single test recovery email quickly. Use it on a staging site, or for planned tests on your live store.
 
 Test Mode is required for the Templates section's `Trigger Test Flow` button.
 
@@ -156,7 +155,7 @@ Test Mode is required for the Templates section's `Trigger Test Flow` button.
 
 `WooCommerce Logs` opens the WooCommerce Status log viewer filtered to the `cartbay` log source.
 
-Use it to inspect checkout capture, Action Scheduler, restore, and recovery messages written through WooCommerce logging.
+Read it to see what CartBay logged about checkout capture, Action Scheduler, restores, and recovery.
 
 #### CartBay Logs
 
@@ -164,20 +163,20 @@ Use it to inspect checkout capture, Action Scheduler, restore, and recovery mess
 
 CartBay stores its sanitized log entries in the database, in the non-autoloaded option `cartbay_log_entries`, which is bounded to roughly the most recent 500 entries. The same messages are also written to the WooCommerce logger under the `cartbay` source, viewable at `WooCommerce > Status > Logs`.
 
-The Logs section supports filtering, pagination, a details modal, and copy controls for support workflows.
+In the Logs section you can filter, page through entries, open details, and copy entries to send to support.
 
 ## Miscellaneous
 
 #### Mail Environment Warnings
 
-CartBay passively detects known SMTP/mail delivery plugins and email logger plugins. If no delivery plugin is detected, the admin UI may warn that recovery emails may not reliably reach inboxes.
+CartBay looks for known SMTP, mail delivery, and email logger plugins. If it finds no delivery plugin, the admin screen may warn that recovery emails might not reach inboxes.
 
-Detection does not send a test email. Use the Templates test flow and SMTP/ESP logs for real delivery verification.
+This check does not send a test email. To check delivery, use **Send Test Email** on the [Notifications](/cartbay/user-guide/notifications/) page and make sure the email arrives in your inbox. Your SMTP or ESP logs show what happened to it.
 
 #### Best Practices
 
-- With CartBay Pro, keep the license active for private updates and support.
-- Use 30 days retention unless privacy or reporting requirements say otherwise.
-- Keep uninstall deletion disabled unless removing CartBay permanently.
-- Use Test Mode only for controlled QA.
-- Check both WooCommerce Logs and CartBay Logs when troubleshooting.
+- With CartBay Pro, keep your license active for private updates and support.
+- Keep data for 30 days, unless privacy or reporting rules say otherwise.
+- Leave uninstall deletion off, unless you are removing CartBay for good.
+- Use Test Mode only for planned testing.
+- When you look into a problem, check both WooCommerce Logs and CartBay Logs.

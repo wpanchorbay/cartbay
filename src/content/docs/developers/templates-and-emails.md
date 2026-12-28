@@ -1,9 +1,9 @@
 ---
 title: Templates & Emails
-description: Developer reference for CartBay WooCommerce email classes, templates, placeholders, notification lifecycle, and delivery integrations.
+description: CartBay's WooCommerce email classes, templates, placeholders, notification states, and delivery integrations.
 ---
 
-CartBay recovery emails are WooCommerce email classes. This lets CartBay use WooCommerce email settings, wrappers, preview behavior, and mail infrastructure.
+CartBay recovery emails are WooCommerce email classes, so they use WooCommerce's email settings, wrappers, previews, and mail system.
 
 ## Classes
 
@@ -28,7 +28,7 @@ WooCommerce email IDs:
 | `templates/emails/recovery-email-2.php` | Email 2. |
 | `templates/emails/recovery-email-3.php` | Email 3. |
 
-Templates include hidden preheader support, body content, restore button, plain restore link fallback, optional coupon text, additional content, and unsubscribe link.
+Each template has a hidden preheader, body text, a restore button, a plain restore link as a fallback, optional coupon text, additional content, and an unsubscribe link.
 
 ## Placeholder Pipeline
 
@@ -59,11 +59,13 @@ Lifecycle states:
 - `canceled`
 - `delivered` for explicit provider integrations
 
+A canceled record carries a `cancel_reason`: `status_changed`, `already_ordered`, `suppressed`, `unsubscribed`, `recovered`, `sequence_disabled`, or `email_disabled`. The last two were added in 1.1.6 and cancel only the step that is due; the others cancel every pending step of the session.
+
 Transient context keys use `cartbay_notification_ctx_{notification_id}` so mail hooks can resolve session and notification data.
 
 ## Provider Delivery Integration
 
-WordPress `wp_mail_succeeded` only confirms WordPress accepted the send. `cartbay_mark_notification_delivered` is a **reserved, optional** integration point — CartBay does not fire it itself. An ESP integration that can confirm true delivery may fire it to advance a notification to the `delivered` state:
+WordPress `wp_mail_succeeded` only confirms WordPress accepted the send. `cartbay_mark_notification_delivered` is a **reserved, optional** integration point. CartBay does not fire it itself. An ESP integration that can confirm true delivery may fire it to advance a notification to the `delivered` state:
 
 ```php
 do_action( 'cartbay_mark_notification_delivered', $notification_id );

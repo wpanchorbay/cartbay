@@ -1,9 +1,9 @@
 ---
 title: Build & QA
-description: Development setup, coding standards, build commands, static analysis, plugin check policy, i18n, and release verification for CartBay contributors.
+description: For CartBay contributors. Development setup, coding standards, build commands, Plugin Check rules, translations, and release checks.
 ---
 
-CartBay is a free WooCommerce plugin distributed on WordPress.org, with an optional CartBay Pro add-on. Contributions should preserve WooCommerce-native APIs, HPOS compatibility, and Action Scheduler usage, and must keep the free plugin passing `wp plugin check` cleanly for WordPress.org.
+CartBay is a free WooCommerce plugin on WordPress.org, with an optional CartBay Pro add-on. If you contribute, keep the WooCommerce-native APIs, HPOS compatibility, and Action Scheduler usage. The free plugin must also keep passing `wp plugin check` cleanly for WordPress.org.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ composer plugin-check
 
 The **free** plugin ships on WordPress.org and must pass `composer plugin-check` (`wp plugin check`) cleanly, with no ignored findings.
 
-The private updater and proprietary license metadata that plugin-check flags for WordPress.org apply only to the **CartBay Pro** add-on, which is distributed off-directory; those findings are scoped to Pro and do not apply to the free plugin. <span class="cb-badge cb-badge--pro">Pro</span>
+plugin-check flags private updaters and proprietary license metadata on WordPress.org. Only the **CartBay Pro** add-on has these, and it is distributed outside the directory. Those findings belong to Pro and do not apply to the free plugin. <span class="cb-badge cb-badge--pro">Pro</span>
 
 ## JavaScript Commands
 
@@ -50,7 +50,7 @@ Run `bun run build` when changing JS source. Run `bun run i18n:make-pot` after a
 
 ## High-Risk Areas
 
-Treat these as high-risk changes:
+Changes in these areas are high risk:
 
 - Checkout capture.
 - Restore/cart mutation.
@@ -65,9 +65,9 @@ Treat these as high-risk changes:
 - Block Checkout consent field renders and submits.
 - Consent withdrawal deletes active capture and cancels pending work.
 - Abandonment jobs mark inactive sessions abandoned.
-- All three email steps send in order.
+- Every email step that is turned on sends in order, and a step that is turned off is not sent.
 - Restore links rebuild cart and redirect to checkout.
 - Generated coupons validate only in the matching recovery flow. <span class="cb-badge cb-badge--pro">Pro</span>
 - Recovered orders are attributed correctly.
-- Unsubscribe suppresses future capture/recovery for the email.
+- Unsubscribe suppresses future capture/recovery for the email. A link in a test email only stops that test session.
 - Logs do not expose raw tokens or full license keys.

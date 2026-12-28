@@ -1,9 +1,9 @@
 ---
 title: Architecture
-description: Developer overview of CartBay's runtime architecture, core modules, data flow, services, and implementation constraints.
+description: How CartBay is built, including its modules, data flow, services, and design rules.
 ---
 
-CartBay is a namespaced WooCommerce plugin under `WPAnchorBay\CartBay\`. It uses WooCommerce order objects as recovery sessions, Action Scheduler for background work, WooCommerce email classes for recovery messages, and REST routes for checkout capture, admin analytics, and tests.
+CartBay is a WooCommerce plugin in the `WPAnchorBay\CartBay\` namespace. It stores recovery sessions as WooCommerce order objects, runs background work on Action Scheduler, sends messages through WooCommerce email classes, and uses REST routes for checkout capture, admin analytics, and tests.
 
 ## Runtime Boundaries
 
@@ -35,7 +35,7 @@ These are the modules of the **free** plugin (`app/`).
 
 ## CartBay Pro (separate add-on) <span class="cb-badge cb-badge--pro">Pro</span>
 
-CartBay Pro is a **separate plugin** (`cartbay-pro`, main file `cartbay-pro.php`), not an in-place unlock of the free plugin. It ships from wpanchorbay.com under license and is installed alongside the free plugin, which it declares via `Requires Plugins`.
+CartBay Pro is a **separate plugin** (`cartbay-pro`, main file `cartbay-pro.php`). It does not unlock the free plugin in place. You get it from wpanchorbay.com under license and install it next to the free plugin, which it names in `Requires Plugins`.
 
 | Boundary | Value |
 |---|---|
@@ -44,7 +44,7 @@ CartBay Pro is a **separate plugin** (`cartbay-pro`, main file `cartbay-pro.php`
 | Text domain | `cartbay` |
 | Requires | Free plugin installed and active |
 
-Pro attaches through the free plugin's hook seams (see [Hooks & Jobs](/cartbay/developers/hooks-and-jobs/)) and gates its features on license validity via `LicenseClient::is_valid()`. Gating is **fail-open**: an invalid, expired, or unreachable license never blocks the free plugin's core recovery flows. Pro's own modules include `License/*` (activation, status, checks), `Coupon/*` (dynamic per-session recovery coupons), and its own `Admin/*`, `Analytics/*`, and `Api/Routes/*` extensions.
+Pro connects through the free plugin's hooks (see [Hooks & Jobs](/cartbay/developers/hooks-and-jobs/)) and checks the license with `LicenseClient::is_valid()` before turning on its features. The check is **fail-open**: an invalid, expired, or unreachable license never blocks the free plugin's core recovery flows. Pro's own modules include `License/*` (activation, status, checks), `Coupon/*` (dynamic per-session recovery coupons), and its own `Admin/*`, `Analytics/*`, and `Api/Routes/*` extensions.
 
 ## Bootstrap Flow
 

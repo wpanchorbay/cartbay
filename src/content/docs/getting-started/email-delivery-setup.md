@@ -1,9 +1,9 @@
 ---
 title: Email Delivery Setup
-description: Configure reliable WordPress email delivery for CartBay using SMTP or ESP-native plugins, SPF, DKIM, DMARC, and delivery testing.
+description: Make sure CartBay's emails arrive. Set up an SMTP or ESP-native plugin, add SPF, DKIM, and DMARC, and test delivery.
 ---
 
-CartBay hands every recovery email to WordPress and WooCommerce for delivery — it does not send email itself. If sending is unreliable, the fix is your site's mail setup, not CartBay. This page walks through choosing a delivery plugin, setting it up, authenticating your domain, and confirming that delivery actually works.
+CartBay does not send email itself. It hands every recovery email to WordPress and WooCommerce. So if sending is unreliable, you need to fix your site's mail setup, not CartBay. This page shows you how to choose a delivery plugin, set it up, authenticate your domain, and check that emails really arrive.
 
 :::tip
 If you already have an SMTP plugin installed, you can skip this step.
@@ -11,25 +11,25 @@ If you already have an SMTP plugin installed, you can skip this step.
 
 ## 1. How CartBay Sends Email
 
-CartBay schedules and triggers recovery emails, but every send goes through `wp_mail()` — the same WordPress function WooCommerce uses for order confirmations, and the same function every other plugin on the site uses.
+CartBay schedules and triggers recovery emails, but every email goes through `wp_mail()`. WooCommerce uses this same WordPress function for order confirmations, and so does every other plugin on your site.
 
-By default, `wp_mail()` falls back to PHP's built-in `mail()` function. On most shared hosting, PHP `mail()` sends unauthenticated messages that receiving mail servers routinely spam-filter, throttle, or reject outright. This is not a CartBay-specific problem — it affects every transactional email a WordPress or WooCommerce site sends, including order emails and password resets.
+By default, `wp_mail()` falls back to PHP's built-in `mail()` function. On most shared hosting, PHP `mail()` sends unauthenticated messages. Receiving mail servers often mark them as spam, slow them down, or reject them. This is not only a CartBay problem. It affects every transactional email your WordPress or WooCommerce site sends, including order emails and password resets.
 
-The fix is the same one WooCommerce stores have always needed: connect WordPress to an authenticated mail transport instead of relying on PHP `mail()`.
+The fix is the one WooCommerce stores have always needed: connect WordPress to an authenticated mail service instead of relying on PHP `mail()`.
 
 
 ## 2. Two Ways to Get Reliable Delivery
 
 | Approach | How it works |
 |---|---|
-| SMTP plugin | Replaces PHP `mail()` with an authenticated SMTP or API connection to a mail relay. Enter a host, port, and credentials (or an API key) once, and every WordPress email — including CartBay's — routes through it. |
-| ESP-native plugin | A transactional email provider's own WordPress plugin (Mailgun, SendGrid, Postmark, Brevo, Amazon SES, and others each publish one). It connects directly to that provider's API instead of generic SMTP, and is usually simpler to set up if you have already chosen that provider. |
+| SMTP plugin | Replaces PHP `mail()` with an authenticated SMTP or API connection to a mail relay. You enter a host, port, and login details (or an API key) once. After that, every WordPress email, including CartBay's, goes through it. |
+| ESP-native plugin | A transactional email provider's own WordPress plugin (Mailgun, SendGrid, Postmark, Brevo, Amazon SES, and others each publish one). It connects straight to that provider's API instead of generic SMTP. If you have already chosen a provider, it is usually easier to set up. |
 
-Both approaches solve the same problem: give WordPress an authenticated way to hand off mail. Neither is inherently better — pick whichever matches a provider you already use or want to use.
+Both give WordPress an authenticated way to hand off mail, and neither is better by itself. Pick the one that fits the provider you use or want to use.
 
 ## 3. Compare Supported Delivery Plugins
 
-CartBay's built-in mail environment detector recognizes the plugins below and treats an active match as high-confidence evidence that reliable delivery is configured. This is the same detection shown in the [Setup Wizard](/cartbay/getting-started/setup-wizard/)'s Email Delivery step and on the [Notifications](/cartbay/user-guide/notifications/) page.
+CartBay can recognize the plugins below. If one is active, CartBay treats it as a strong sign that reliable delivery is set up. You see the result in the [Setup Wizard](/cartbay/getting-started/setup-wizard/)'s Email Delivery step and on the [Notifications](/cartbay/user-guide/notifications/) page.
 
 <!-- keep in sync with MailEnvironmentDetector::get_delivery_plugins() -->
 | Plugin | Type | WordPress.org |
@@ -49,41 +49,41 @@ CartBay's built-in mail environment detector recognizes the plugins below and tr
 | WP SES | ESP-native plugin (Amazon SES) | [wp-ses](https://wordpress.org/plugins/wp-ses/) |
 | SparkPost | ESP-native plugin | [sparkpost](https://wordpress.org/plugins/sparkpost/) |
 
-This list covers what CartBay can identify by name, not every plugin that works — any other SMTP plugin or transactional email service can deliver CartBay's recovery emails just as reliably.
+CartBay can only name the plugins on this list. Other SMTP plugins and transactional email services can deliver CartBay's recovery emails just as well.
 
 ## 4. Set Up an SMTP Plugin
 
-Setting up any SMTP plugin generally follows the same pattern:
+Most SMTP plugins are set up the same way:
 
 1. Install and activate the plugin.
-2. Choose a mailer or connection type inside the plugin (most support plain SMTP plus several providers' APIs).
-3. Enter the host, port, encryption, username, and password your mail provider or host gives you — or an API key, if the plugin connects that way.
-4. Send a test email from the plugin's own test tool, then confirm again with CartBay's **Send Test Email** (see below).
+2. Choose a mailer or connection type in the plugin (most support plain SMTP and several providers' APIs).
+3. Enter the host, port, encryption, username, and password from your mail provider or host. If the plugin connects with an API key, enter that instead.
+4. Send a test email with the plugin's own test tool, then check again with CartBay's **Send Test Email** (see below).
 
 ### WP Mail SMTP
 
-[WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/) is one of the most widely used SMTP plugins for WordPress. After activating it, run its setup wizard, choose a mailer, and enter the credentials or API key for your chosen provider. It includes its own delivery test tool in addition to CartBay's.
+[WP Mail SMTP](https://wordpress.org/plugins/wp-mail-smtp/) is one of the most widely used SMTP plugins for WordPress. Activate it, run its setup wizard, choose a mailer, and enter the login details or API key from your provider. It has its own delivery test tool, too.
 
 ### FluentSMTP
 
-[FluentSMTP](https://wordpress.org/plugins/fluent-smtp/) can manage multiple mail connections at once. Add a connection, choose your provider or plain SMTP, and enter the host, port, credentials, or API key. It also keeps its own delivery log.
+[FluentSMTP](https://wordpress.org/plugins/fluent-smtp/) can manage several mail connections at once. Add a connection, choose your provider or plain SMTP, and enter the host, port, login details, or API key. It also keeps its own delivery log.
 
 ### Post SMTP
 
-[Post SMTP](https://wordpress.org/plugins/post-smtp/) sets up an authenticated SMTP or OAuth connection for WordPress mail. Run its onboarding wizard, choose your provider, and authorize or enter credentials. Post SMTP keeps a delivery log you can cross-reference with CartBay's [Notifications](/cartbay/user-guide/notifications/) page.
+[Post SMTP](https://wordpress.org/plugins/post-smtp/) sets up an authenticated SMTP or OAuth connection for WordPress mail. Run its setup wizard, choose your provider, then authorize it or enter your login details. You can compare its delivery log with CartBay's [Notifications](/cartbay/user-guide/notifications/) page.
 
 ### Easy WP SMTP
 
-[Easy WP SMTP](https://wordpress.org/plugins/easy-wp-smtp/) provides a simplified setup wizard. Choose a mailer, enter your provider's credentials or API key, and send a test email from its own dashboard.
+[Easy WP SMTP](https://wordpress.org/plugins/easy-wp-smtp/) has a simple setup wizard. Choose a mailer, enter your provider's login details or API key, and send a test email from the plugin's dashboard.
 
 ## 5. Set Up an ESP-Native Plugin
 
-Setting up a provider's native plugin generally follows the same pattern:
+Most provider plugins are set up the same way:
 
 1. Sign up for the provider's transactional email service and verify your sending domain.
-2. Generate an API key or SMTP credentials from the provider's dashboard.
+2. Create an API key or SMTP login in the provider's dashboard.
 3. Install and activate the provider's official WordPress plugin.
-4. Enter the API key or credentials in the plugin's settings to connect it.
+4. Enter the API key or login in the plugin's settings to connect it.
 
 ### Brevo
 
@@ -91,7 +91,7 @@ Brevo (formerly Sendinblue) connects through its [WordPress plugin](https://word
 
 ### Mailgun
 
-[Mailgun](https://wordpress.org/plugins/mailgun/)'s official plugin connects WordPress directly to your Mailgun domain. Sign up, verify your sending domain, install the plugin, and enter your API key and domain.
+[Mailgun](https://wordpress.org/plugins/mailgun/)'s official plugin connects WordPress straight to your Mailgun domain. Sign up, verify your sending domain, install the plugin, and enter your API key and domain.
 
 ### SendGrid
 
@@ -103,13 +103,13 @@ Brevo (formerly Sendinblue) connects through its [WordPress plugin](https://word
 
 ### Amazon SES
 
-There is no single official Amazon SES plugin — connect through [WP Offload SES](https://wordpress.org/plugins/wp-offload-ses/) or [WP SES](https://wordpress.org/plugins/wp-ses/) instead. Both send WordPress mail through your Amazon SES account: create an AWS account, verify your sending domain in SES, request production sending access, generate IAM credentials, then install and connect one of these plugins using those credentials.
+Amazon SES has no single official plugin. Use [WP Offload SES](https://wordpress.org/plugins/wp-offload-ses/) or [WP SES](https://wordpress.org/plugins/wp-ses/). Both send WordPress mail through your Amazon SES account. Create an AWS account, verify your sending domain in SES, request production sending access, create IAM credentials, then install one of these plugins and connect it with them.
 
-Any other SMTP or ESP plugin not listed above works the same way: authenticate WordPress with the provider, then confirm delivery with a test email.
+Other SMTP or ESP plugins work the same way. Authenticate WordPress with the provider, then send a test email.
 
 ## 6. Configure SPF, DKIM, and DMARC
 
-Domain authentication records tell receiving mail servers that your outgoing mail is legitimate. They matter for inbox placement no matter which SMTP or ESP plugin you use.
+Domain authentication records tell receiving mail servers that your mail is real. They help your emails reach the inbox, whichever SMTP or ESP plugin you use.
 
 | Record | Purpose |
 |---|---|
@@ -117,15 +117,15 @@ Domain authentication records tell receiving mail servers that your outgoing mai
 | DKIM (DomainKeys Identified Mail) | Adds a cryptographic signature to outgoing messages, verified against a public key published in your DNS. Confirms the message was not altered in transit and really came from your domain. |
 | DMARC (Domain-based Message Authentication, Reporting and Conformance) | A DNS policy that tells receiving servers what to do when SPF or DKIM checks fail, and where to send failure reports. |
 
-Mailbox providers increasingly filter or reject unauthenticated mail straight to spam, so configuring all three materially improves whether recovery emails reach the inbox.
+Mailbox providers more and more often send unauthenticated mail to spam or reject it. Setting up all three makes it much more likely that your recovery emails reach the inbox.
 
-These are DNS records, so you add them at your domain's DNS provider — your registrar or hosting control panel, wherever you manage DNS for your store's domain. Your SMTP plugin or ESP dashboard will show the exact record values to add. Use the values your provider gives you rather than reusing values from a different service; they are provider-specific.
+These are DNS records. You add them wherever you manage DNS for your store's domain, usually your registrar or hosting control panel. Your SMTP plugin or ESP dashboard shows the exact values. Use the ones your provider gives you, not values from another service, because each provider has its own.
 
 ## 7. Verify Email Delivery Works
 
-CartBay includes a built-in **Send Test Email** tool that checks whether `wp_mail()` can actually deliver on this specific site, without needing an external tool.
+CartBay has a built-in **Send Test Email** tool. It checks whether `wp_mail()` can really deliver from your site, so you don't need an outside tool.
 
-Run it from either place:
+You can run it from two places:
 
 - The [Setup Wizard](/cartbay/getting-started/setup-wizard/)'s Email Delivery step, during first-run setup.
 - **WooCommerce > CartBay > Notifications**, in the Email Delivery Test section, any time afterward.
@@ -136,25 +136,25 @@ To use it:
 2. Click **Send Test Email**.
 3. Check the result message next to the button, and check the recipient inbox within a few minutes.
 
-If the test fails, CartBay captures the real underlying error WordPress raised (for example, `SMTP Error: Could not authenticate.`) and shows it in the result message instead of a generic failure notice. Use that specific reason to fix the actual problem — wrong credentials, an unreachable host, a blocked port, or an unverified domain — instead of guessing. See [Notifications](/cartbay/user-guide/notifications/) for the full detection and test-email reference.
+If the test fails, the result message shows the actual error from WordPress (for example, `SMTP Error: Could not authenticate.`), not a general failure notice. The error tells you what to fix, such as wrong login details, an unreachable host, a blocked port, or an unverified domain. [Notifications](/cartbay/user-guide/notifications/) explains detection and the test email in full.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Test email fails with an authentication error | Wrong SMTP username/password or API key. | Re-enter the credentials in your SMTP or ESP plugin, then send the test again. |
-| Test email fails with a connection or timeout error | Host, port, or encryption setting is wrong, or your host blocks outbound mail ports. | Confirm the settings against your provider's documentation, or ask your host whether outbound SMTP is blocked. |
-| Test email succeeds, but recovery emails never arrive | Recovery sequence disabled, Action Scheduler delayed, or the session was canceled. | Check [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) and [Notifications](/cartbay/user-guide/notifications/). |
-| Emails arrive in spam | Missing or misaligned SPF, DKIM, or DMARC. | Verify your sending domain and DNS records with your SMTP or ESP provider. |
-| "No SMTP plugin detected" warning persists | The detector does not recognize the active plugin, or none is installed. | Install one of the plugins in the comparison table above, or confirm your existing plugin is active. |
-| Works on staging, fails on production (or vice versa) | Mail configuration, credentials, or outbound port access differs between environments. | Configure and test the delivery plugin separately in each environment. |
+| Test email fails with an authentication error | Wrong SMTP username/password or API key. | Enter the login details again in your SMTP or ESP plugin, then send the test again. |
+| Test email fails with a connection or timeout error | Host, port, or encryption setting is wrong, or your host blocks outbound mail ports. | Check the settings against your provider's documentation, or ask your host whether outbound SMTP is blocked. |
+| Test email succeeds, but recovery emails never arrive | Recovery sending or that reminder is turned off, Action Scheduler is delayed, or the session was canceled. | Check [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) and [Notifications](/cartbay/user-guide/notifications/). |
+| Emails arrive in spam | SPF, DKIM, or DMARC is missing or doesn't match. | Verify your sending domain and DNS records with your SMTP or ESP provider. |
+| "No SMTP plugin detected" warning persists | CartBay does not recognize the active plugin, or none is installed. | Install one of the plugins in the table above, or check that your plugin is active. |
+| Works on staging, fails on production (or vice versa) | The two sites have different mail settings, login details, or outbound port access. | Set up and test the delivery plugin on each site. |
 
 ---
 
 ## Best Practices
 
-- Set up an SMTP or ESP-native plugin on every environment that sends real recovery email, not just production.
-- Configure SPF, DKIM, and DMARC for the domain your recovery emails send from.
-- Run CartBay's **Send Test Email** after any hosting, DNS, or delivery plugin change.
-- Monitor [Notifications](/cartbay/user-guide/notifications/) for failed and retry-queued emails, not just totals sent.
-- Keep SMTP credentials and API keys out of version control, and rotate them if ever exposed.
+- Set up an SMTP or ESP-native plugin on every site that sends real recovery emails, not only your live store.
+- Add SPF, DKIM, and DMARC for the domain your recovery emails come from.
+- Run CartBay's **Send Test Email** after you change hosting, DNS, or your delivery plugin.
+- Check [Notifications](/cartbay/user-guide/notifications/) for failed and retry-queued emails, not only the total sent.
+- Keep SMTP passwords and API keys out of version control. If one is ever exposed, replace it.

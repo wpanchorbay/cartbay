@@ -1,21 +1,21 @@
 ---
 title: Installation
-description: Install and activate CartBay from WordPress.org, and optionally add the licensed CartBay Pro add-on.
+description: Install CartBay from WordPress.org, and add the licensed CartBay Pro add-on if you want it.
 ---
 
-CartBay ships as two pieces: the **free CartBay plugin** on WordPress.org, which is the complete recovery workflow and needs no license key, and the optional **CartBay Pro** <span class="cb-badge cb-badge--pro">Pro</span> add-on, a separate licensed plugin from WPAnchorBay that installs alongside the free plugin.
+CartBay comes in two parts. The **free CartBay plugin** on WordPress.org has the complete recovery workflow and needs no license key. **CartBay Pro** <span class="cb-badge cb-badge--pro">Pro</span> is an optional add-on: a separate licensed plugin from WPAnchorBay that installs next to the free one.
 
-Install the free plugin first. Add CartBay Pro afterwards only if you want the Pro features.
+Install the free plugin first. Add CartBay Pro later only if you want the Pro features.
 
 ## Before You Install
 
-Confirm the store meets the [Requirements](/cartbay/getting-started/requirements/), especially WooCommerce, PHP, checkout, and email delivery requirements.
+Check that your store meets the [Requirements](/cartbay/getting-started/requirements/), especially for WooCommerce, PHP, checkout, and email delivery.
 
 ## Install CartBay (Free)
 
-The fastest way is to search for CartBay directly in your WordPress admin: go to **Plugins > Add New**, search for **CartBay**, then click **Install Now** and **Activate**. No license key is required.
+The fastest way is from your WordPress admin. Go to **Plugins > Add New**, search for **CartBay**, then click **Install Now** and **Activate**. You don't need a license key.
 
-You can also install by uploading the ZIP downloaded from the [WordPress.org plugin page](https://wordpress.org/plugins/cartbay-abandoned-cart-recovery-for-woocommerce/). To install by upload, follow these steps:
+You can also download the ZIP from the [WordPress.org plugin page](https://wordpress.org/plugins/cartbay-abandoned-cart-recovery-for-woocommerce/) and upload it:
 
 <img src="/cartbay/assets/screenshots/install/1-install-plugin-page.png" alt="Install Plugin Page - CartBay" data-lightbox="true" />
 
@@ -43,19 +43,17 @@ If WooCommerce is not active, CartBay shows an admin notice and does not initial
 
 ## After Activation
 
-After plugin activation, CartBay creates its default options, registers recovery session statuses, seeds default recovery email content, and schedules recurring Action Scheduler jobs.
+When you activate the plugin, CartBay creates its default options and recovery session statuses, adds default text for the recovery emails, and schedules its recurring Action Scheduler jobs.
 
-You can go to the CartBay dashboard by clicking on the **Overview** link on the CartBay row of the plugins list.
+To open the CartBay dashboard, click **Overview** on the CartBay row in the plugins list.
 
 <img src="/cartbay/assets/screenshots/install/5-installed-plugin-page.png" alt="Installed Plugin Page - CartBay" data-lightbox="true" />
 
-**CartBay appears in:**
+You can open CartBay in several ways:
 
-There  are several ways to access CartBay:
-
-- **WordPress Admin Settings:** `WooCommerce > Settings > Cart`
-- **WordPress Admin Direct:** `WooCommerce > CartBay`
-- **From Plugins  Page:** `Plugins > CartBay > Overview`
+- WordPress Admin Settings: `WooCommerce > Settings > Cart`
+- WordPress Admin Direct: `WooCommerce > CartBay`
+- From Plugins Page: `Plugins > CartBay > Overview`
 
 <img src="/cartbay/assets/screenshots/install/6-access-plugin-page.png" alt="CartBay Access Guide - CartBay" data-lightbox="true" />
 
@@ -63,15 +61,15 @@ There  are several ways to access CartBay:
 
 **Verify Installation:**
 
-- Confirm `WooCommerce > CartBay` and/or `WooCommerce > Settings > Cart` opens.
-- Confirm the CartBay settings tab appears under `WooCommerce > Settings > Cart`.
-- Confirm no WooCommerce-missing notice appears.
+- Check that `WooCommerce > CartBay` and/or `WooCommerce > Settings > Cart` opens.
+- Check that the CartBay settings tab appears under `WooCommerce > Settings > Cart`.
+- Check that there is no notice saying WooCommerce is missing.
 - Continue to [Setup Wizard](/cartbay/getting-started/setup-wizard/).
 
 
 ## Install CartBay Pro <span class="cb-badge cb-badge--pro">Pro</span>
 
-CartBay Pro is an optional, separately licensed add-on. It does **not** replace or unlock the free plugin in place — it installs alongside it and requires the free CartBay plugin, version `1.1.1` or later, to be installed and active first.
+CartBay Pro is an optional add-on with its own license. It does **not** replace the free plugin or unlock it in place. It installs next to it. You need the free CartBay plugin, version `1.1.1` or later, installed and active first.
 
 1. Purchase CartBay Pro from [WPAnchorBay](https://wpanchorbay.com/plugins/cartbay-abandoned-cart-recovery-for-woocommerce/).
 2. Download the **CartBay Pro** add-on ZIP from your WPAnchorBay account dashboard (this is a different file from the free WordPress.org plugin).
@@ -80,6 +78,6 @@ CartBay Pro is an optional, separately licensed add-on. It does **not** replace 
 
 ## Updating CartBay
 
-The free CartBay plugin updates through WordPress like any other WordPress.org plugin — no license key is required.
+The free CartBay plugin updates through WordPress like any other WordPress.org plugin. You don't need a license key.
 
-[CartBay Pro](/cartbay/getting-started/license-activation/) <span class="cb-badge cb-badge--pro">Pro</span> receives private updates through the WPAnchorBay license server. Activate a valid Pro license key to receive continuous Pro updates.
+[CartBay Pro](/cartbay/getting-started/license-activation/) <span class="cb-badge cb-badge--pro">Pro</span> gets private updates from the WPAnchorBay license server. Activate a valid Pro license key to keep receiving them.

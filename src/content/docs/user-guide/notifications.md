@@ -1,9 +1,9 @@
 ---
 title: Notifications
-description: Monitor CartBay recovery email queueing, attempts, sends, retries, failures, cancellations, details, and period-based email metrics.
+description: Check how many recovery emails are waiting, sent, or failed, and test your email delivery.
 ---
 
-The Notifications section shows the lifecycle of CartBay recovery emails. It helps administrators confirm that emails were queued, attempted, accepted by WordPress/WooCommerce mail, retried after failures, canceled when no longer needed, and connected to restore or recovery activity.
+Notifications shows how your CartBay recovery emails are doing: how many are waiting, sent, or failed, and whether your store can send email.
 
 ## Where to Find It
 
@@ -13,128 +13,107 @@ Open `WooCommerce > CartBay > Notifications` or `WooCommerce > Settings > Cart >
 
 ## Purpose
 
-CartBay creates one notification record for each scheduled recovery email. These records are stored on the CartBay session and updated as the email moves through the queue, send attempt, success, failure, retry, cancellation, restore click, and recovery lifecycle.
+CartBay creates one notification record for each scheduled recovery email. A reminder that is [turned off](/cartbay/user-guide/recovery-sequence/#turn-a-single-reminder-off) when a cart is abandoned gets no record. The records are stored on the CartBay session. CartBay updates them as the email is queued, tried, sent, failed, retried, or canceled, and when a shopper clicks the restore link or buys.
 
-Use this page when verifying email delivery, diagnosing failed recovery emails, or understanding why future emails were canceled.
+Open this page to check that emails are going out and to test your mail setup.
 
 ## Filter by Days
 
-The period selector changes the notification reporting window.
+The period selector sets the date range for this page.
 
 | Filter | Use it for |
 |---|---|
-| 7 Days | Recent launch checks, template tests, or delivery debugging. |
-| 30 Days | Standard email performance review. |
-| 90 Days | Longer-term sequence and delivery trend review. |
+| 7 Days | Launch checks, template tests, or delivery problems. |
+| 30 Days | Your regular email review. |
+| 90 Days | Longer trends in the sequence and delivery. |
 
-The selected period affects the metric cards and notification rows shown on the page.
+It applies to the cards and, with CartBay Pro, to the performance table and the delivery CSV export.
 
 ## Stat Cards
 
-CartBay Free shows the core delivery-health cards — **Pending Queue**, **Emails Sent**, **Emails Failed**, and **Acceptance Rate** — plus the email delivery test.
+CartBay Free shows the main delivery cards (**Pending Queue**, **Emails Sent**, **Emails Failed**, and **Email Acceptance Rate**) and the email delivery test.
 
 :::note[CartBay Pro]
-The **Best Email Step** and **More** cards, the per-step recovery performance table, the notification rows table (status filter, per-notification **Details** modal), and CSV export are part of [CartBay Pro](/cartbay/getting-started/license-activation/). CartBay Free records each recovery email's core state (queued, sent, failed, retried, canceled); Pro adds the detailed per-notification lifecycle log and step-level analytics.
+With [CartBay Pro](/cartbay/getting-started/license-activation/), this page also shows a recovery email performance table, a count of failed restores, and a delivery CSV export.
 :::
 
 ### Pending Queue
 
-Pending Queue shows recovery emails that have not been tried yet, waiting for their first send attempt. An email whose send failed and is waiting to be retried is counted under Emails Failed, not here.
+Pending Queue shows recovery emails that are waiting for their first send attempt. An email that failed and is waiting for a retry is counted under Emails Failed, not here.
 
-If this number stays high, check whether Action Scheduler is processing jobs.
+If you turn a reminder, or all recovery sending, off, emails already queued stay here until they fall due and are then canceled.
+
+If this number stays high, check that Action Scheduler is processing jobs.
 
 ### Emails Sent
 
 Emails Sent shows recovery emails accepted by WordPress/WooCommerce mail or marked delivered by an integration.
 
-`Sent` does not necessarily mean the shopper's inbox accepted the email. It means WordPress/WooCommerce accepted the send.
+`Sent` means WordPress/WooCommerce accepted the send. It does not mean the email reached the shopper's inbox.
 
 ### Emails Failed
 
-Emails Failed shows recovery emails tied to sessions in the selected period whose send is currently failed, including those waiting to be retried. A failed send is counted here straight away, without waiting for the retries to run out.
+Emails Failed shows recovery emails, for sessions in the selected period, that have currently failed to send. This includes those waiting for a retry. A failed send is counted here right away, before the retries run out.
 
-Review failed rows with the Details action to find the last recorded error.
+To find the cause, run the **Email Delivery Test** on this page and check [CartBay Logs](/cartbay/user-guide/settings/#cartbay-logs). With CartBay Pro, the delivery CSV export also shows the last error for each email.
 
-### Acceptance Rate
+### Email Acceptance Rate
 
-Acceptance Rate compares sent or delivered emails against attempted sends.
+Email Acceptance Rate compares sent or delivered emails with attempted sends.
 
-A low acceptance rate usually points to WordPress mail configuration, SMTP, or provider issues.
+A low rate usually points to a problem with your WordPress mail settings, SMTP, or mail provider.
 
-### Best Email Step <span class="cb-badge cb-badge--pro">Pro</span>
+## Recovery Email Performance <span class="cb-badge cb-badge--pro">Pro</span>
 
-Best Email Step identifies the sequence step with the strongest tracked recovery performance in the selected period.
-
-Use it to understand whether Email 1, Email 2, or Email 3 is driving the most recovery value.
-
-### More <span class="cb-badge cb-badge--pro">Pro</span>
-
-The `More` card opens a modal with additional status-level counts for queued, attempted, sent, delivered, failed, retry-queued, and canceled notifications.
-
-## Status Filter <span class="cb-badge cb-badge--pro">Pro</span>
-
-The status dropdown filters notification rows by lifecycle status.
-
-| Status | Meaning |
-|---|---|
-| Queued | A notification record exists and is waiting for its send job. |
-| Attempted | CartBay began a send attempt. |
-| Sent | WordPress/WooCommerce accepted the message for sending. |
-| Delivered | Reserved for explicit provider-confirmed delivery integrations. |
-| Retry queued | A failed attempt will be retried. |
-| Failed | CartBay could not send after the allowed attempts or a failure was recorded. |
-| Canceled | The notification was canceled because it was no longer needed. |
-
-## Search
-
-The search box can match notification rows by recipient, session ID, notification ID, email type, or trigger source.
-
-Use search when a customer or support ticket references a specific email, session, or notification ID.
-
-## Notifications Table <span class="cb-badge cb-badge--pro">Pro</span>
-
-The table shows:
+With a valid CartBay Pro license, a **Recovery Email Performance (Pro)** table appears under the cards. It compares your recovery emails for the selected period.
 
 | Column | Meaning |
 |---|---|
-| Session | CartBay session ID tied to the notification. |
-| Status | Current notification lifecycle state. |
-| Recipient Email | Captured email address for the recovery message. |
-| Email | Recovery email type and notification ID. |
-| Scheduled | Scheduled send time. |
-| Actions | Opens the notification Details modal. |
+| Email | Email 1, 2, or 3 in the sequence. |
+| Recoveries | Carts recovered at that step. |
+| Recovered Revenue | Order value recovered at that step. |
 
-### Pagination
+Below the table, **Failed restores in period** counts valid restore links that restored no items. Expired, invalid, and rate-limited links are not counted.
 
-The table displays 20 notifications per page by default. Pagination controls appear when the selected period and filters return more than one page of notifications. You can also adjust the number of items shown per page using the page size selector (options include 20, 50, 100, and 200).
+## Export Delivery CSV <span class="cb-badge cb-badge--pro">Pro</span>
 
-## Details Modal <span class="cb-badge cb-badge--pro">Pro</span>
+Click **Export delivery CSV (Pro)** to download one row for each recovery email. The file covers abandoned and recovered carts that were abandoned in the selected period.
 
-The Details action opens a modal with deeper lifecycle data.
+| Column | Meaning |
+|---|---|
+| Session ID | CartBay session the email belongs to. |
+| Email | Shopper email address. |
+| Recovery email | Which recovery email it is. |
+| Delivery status | See the table below. |
+| Attempts | Number of send attempts. |
+| Queued at | When the email was queued (UTC). |
+| Sent at | When the email was sent (UTC). |
+| Last error | The last recorded send error. |
 
-It includes:
+| Delivery status | Meaning |
+|---|---|
+| `queued` | Waiting for its send job. |
+| `attempted` | CartBay began a send attempt. |
+| `sent` | WordPress/WooCommerce accepted the message for sending. |
+| `delivered` | Reserved for integrations that confirm delivery with the mail provider. |
+| `retry_queued` | A failed attempt will be retried. |
+| `failed` | CartBay could not send it. |
+| `canceled` | No longer needed, or its reminder or all recovery sending was off when it fell due. |
 
-- Status.
-- Recipient.
-- Session ID.
-- Email type.
-- Notification ID.
-- Trigger source.
-- Scheduled time.
-- Lifecycle timestamps.
-- Attempt and retry counts.
-- Restore click and recovered order linkage.
-- Last recorded error.
+:::caution
+The file includes customer email addresses. Share it only with people you trust, and delete it when you no longer need it.
+:::
 
 ## How Notifications Interact With Recovery
 
-- Abandonment schedules recovery email jobs.
+- Abandonment schedules a recovery email job for each reminder that is turned on.
 - Each recovery job creates or updates notification tracking.
 - `wp_mail_succeeded` marks mail as sent when WordPress accepts it.
 - `wp_mail_failed` records failure details and can trigger retry behavior.
 - Restore clicks can link back to the related notification.
 - Recovered sessions cancel future pending notifications.
 - Unsubscribed sessions cancel pending notifications.
+- An email that falls due while its reminder or all recovery sending is off is canceled. Other steps are left as they are.
 
 ## Troubleshooting
 
@@ -143,58 +122,58 @@ It includes:
 | Many queued notifications | Action Scheduler is not running promptly. | Check WooCommerce scheduled actions and server cron. |
 | Many failed notifications | WordPress mail is failing. | Configure SMTP or transactional email and check WooCommerce logs. |
 | Sent but no inbox delivery | WordPress accepted the email, but the provider may have rejected, delayed, or spam-foldered it. | Check SMTP or ESP logs. |
-| Notifications canceled | Session recovered, shopper unsubscribed, or pending work was canceled. | Open Details to confirm context. |
-| No notifications after abandonment | Recovery sequence may be disabled. | Check [Recovery Sequence](/cartbay/user-guide/recovery-sequence/). |
+| Notifications canceled | Session recovered, shopper unsubscribed or already ordered, or the reminder or all recovery sending was off. | Check the session, the [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) switches and the CartBay logs. |
+| No notifications after abandonment | Recovery sending or every reminder may be off. | Check [Recovery Sequence](/cartbay/user-guide/recovery-sequence/). |
 
 ## Email Delivery Test
 
-The Email Delivery Test section at the bottom of the Notifications page lets you verify that your WordPress email system can send mail before relying on recovery email delivery.
+At the bottom of the Notifications page, the Email Delivery Test lets you check that WordPress can send mail before you depend on recovery emails.
 
 ### Delivery Service Detection
 
-CartBay automatically detects which SMTP or transactional email plugin is active by scanning installed plugins and registered mail hooks. Known delivery plugins are identified with high confidence; any plugin hooking `phpmailer_init` or `pre_wp_mail` is detected with medium confidence.
+CartBay looks for the active SMTP or transactional email plugin. It checks for known delivery plugins first, then for plugins whose details mention mail delivery. Last, it checks the mail hooks for a callback, not from WordPress or WooCommerce, whose name points to a delivery service.
 
 | Detection | Detail column shows |
 |---|---|
 | High confidence | Known plugin name (e.g. WP Mail SMTP, FluentSMTP, Brevo, Mailgun, Post SMTP) |
-| Medium confidence | Callback class or function name hooked to `phpmailer_init` / `pre_wp_mail` |
-| Low confidence | Callback on `wp_mail` that contains delivery keywords |
+| Medium confidence | Plugin name, or "A mail delivery plugin is handling delivery." for a match on `phpmailer_init` / `pre_wp_mail` |
+| Low confidence | "A mail delivery plugin is handling delivery." for a match on `wp_mail` |
 
 ### Mail Configuration Details
 
-A table below the status notice shows the resolved mail configuration:
+Below the status notice, a table shows the mail settings in use:
 
 | Field | Source |
 |---|---|
 | **From email** | Your **WooCommerce store sender** address (`WooCommerce > Settings > Emails`). Falls back to the site admin email if unset. |
 | **From name** | Your **WooCommerce store sender** name (`WooCommerce > Settings > Emails`). Falls back to the site title if unset. |
 | **Delivery service** | The detected plugin or integration name. Only shown when a service is found. |
+| **Detected via** | The callback CartBay matched. Only shown when a mail hook gave the match. |
 
-Recovery emails are sent with your WooCommerce store sender details — the same From name and address as your other WooCommerce emails. Change them under `WooCommerce > Settings > Emails`. If your SMTP plugin overrides the from address at delivery, the overridden value is what actually reaches the inbox.
+Recovery emails use your WooCommerce store sender details, the same From name and address as your other WooCommerce emails. Change them under `WooCommerce > Settings > Emails`. If your SMTP plugin replaces the from address when sending, shoppers see the replaced one.
 
 ### Sending a Test Email
 
-1. Enter the recipient email address (defaults to your admin email).
+1. Enter the recipient email address (filled in with your own user email).
 2. Click **Send Test Email**.
 3. A status message appears next to the button. Check the recipient inbox within a few minutes.
 
-The test email uses `wp_mail()` — the standard WordPress mail function — and is sent from the same WooCommerce store sender as real recovery emails, so what you receive reflects the actual From name and address shoppers see. This means it works with **any** SMTP plugin (WP Mail SMTP, Post SMTP, FluentSMTP, Brevo, Mailgun, SendGrid, etc.). If the send fails, CartBay captures the real error WordPress raised on the `wp_mail_failed` hook and appends it to the result message — for example, "Failed to send test email. SMTP Error: Could not authenticate." — instead of only a generic failure notice.
-
+The test email uses `wp_mail()`, the standard WordPress mail function. It comes from the same WooCommerce store sender as real recovery emails, so you see the From name and address shoppers see. It works with **any** SMTP plugin (WP Mail SMTP, Post SMTP, FluentSMTP, Brevo, Mailgun, SendGrid, etc.). If the send fails, CartBay takes the real error from the `wp_mail_failed` hook and adds it to the result message, for example "Failed to send test email. SMTP Error: Could not authenticate."
 ### When the Test Fails
 
 | Symptom | Likely cause | Action |
 |---|---|---|
-| "Failed to send test email." followed by a specific reason (e.g. `SMTP Error: Could not authenticate.`) | `wp_mail()` returned `false`, and WordPress reported the underlying PHPMailer/SMTP error. | Fix the reported problem first — usually bad credentials, an unreachable host, or a blocked port — then confirm your SMTP plugin is configured correctly. |
+| "Failed to send test email." followed by a specific reason (e.g. `SMTP Error: Could not authenticate.`) | `wp_mail()` returned `false`, and WordPress reported the underlying PHPMailer/SMTP error. | Fix the reported problem first (usually bad login details, an unreachable host, or a blocked port), then check that your SMTP plugin is set up correctly. |
 | "Failed to send test email." with no further detail | `wp_mail()` returned `false` without a captured reason. | Check that your SMTP plugin is configured with valid credentials and the WordPress site can reach the SMTP server. |
 | Status message reports success, but the email is not received | The SMTP provider may have rejected, spam-foldered, or delayed the message. | Check the SMTP plugin's log, your provider's dashboard, or the recipient spam folder. |
 
-See [Email Delivery Setup](/cartbay/getting-started/email-delivery-setup/) for a full walkthrough of choosing and configuring an SMTP or ESP-native plugin.
+[Email Delivery Setup](/cartbay/getting-started/email-delivery-setup/) walks you through choosing and setting up an SMTP or ESP-native plugin.
 
 ---
 
 ## Best Practices
 
-- Check Notifications after changing sequence timing.
-- Investigate failed and retry-queued emails before changing templates.
-- Use provider logs for bounce, spam, and inbox placement analysis.
-- Treat provider-confirmed `delivered` as unavailable unless a delivery integration explicitly marks it.
+- Check Notifications after you change the sequence timing.
+- Sort out failed and retry-queued emails before you change templates.
+- Use your provider's logs to check bounces, spam, and inbox placement.
+- Don't expect a provider-confirmed `delivered` status unless a delivery integration marks it.

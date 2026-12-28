@@ -1,9 +1,9 @@
 ---
 title: Hooks & Jobs
-description: WordPress hooks, WooCommerce hooks, Action Scheduler jobs, filters, and extension points used by CartBay.
+description: The WordPress and WooCommerce hooks, Action Scheduler jobs, filters, and extension points that CartBay uses.
 ---
 
-CartBay is event-driven. Most behavior is registered from `Core/Plugin.php` and executed through WordPress, WooCommerce, and Action Scheduler hooks.
+CartBay is event-driven. `Core/Plugin.php` registers most of its behavior, which then runs on WordPress, WooCommerce, and Action Scheduler hooks.
 
 ## Core Hooks
 
@@ -25,6 +25,7 @@ CartBay is event-driven. Most behavior is registered from `Core/Plugin.php` and 
 | `woocommerce_blocks_enqueue_checkout_block_scripts_after` | Enqueue Block Checkout capture asset. |
 | `woocommerce_init` | Register Block Checkout additional consent field. |
 | `woocommerce_get_default_value_for_cartbay/marketing-consent` | Return configured default checkbox state. |
+| `template_redirect` | Untick a consent box that WooCommerce remembered as ticked, unless the store pre-ticks it. |
 | `woocommerce_checkout_get_value` | Prefill restored checkout email. |
 | `wp` | Display frontend notices after restore. |
 
@@ -33,8 +34,9 @@ CartBay is event-driven. Most behavior is registered from `Core/Plugin.php` and 
 | Hook | Purpose |
 |---|---|
 | `woocommerce_payment_complete` | Attempt recovery matching after payment completion. |
-| `woocommerce_order_status_changed` | Attempt matching when order becomes processing/completed. |
-| `woocommerce_checkout_create_order` | Attach CartBay attribution identity to the new order. |
+| `woocommerce_order_status_changed` | Attempt matching when an order moves to an ordered status (by default processing, completed or on-hold) from a status other than processing or completed. Only processing and completed orders are recorded as recovered. |
+| `woocommerce_checkout_create_order` | Attach CartBay attribution identity to the new order (classic checkout). |
+| `woocommerce_store_api_checkout_update_order_from_request` | Attach the same identity on Block Checkout. Added in 1.1.6. |
 | `woocommerce_coupon_is_valid` | Validate CartBay-generated coupons against restored identity. |
 
 ## Email Hooks
@@ -46,6 +48,26 @@ CartBay is event-driven. Most behavior is registered from `Core/Plugin.php` and 
 | `wp_mail_succeeded` | Mark notifications sent when WordPress accepts mail. |
 | `cartbay_mark_notification_delivered` | Optional provider integration hook for confirmed delivery. |
 
+## Reminder Switches
+
+Each recovery email respects WooCommerce's enabled setting. Added in 1.1.6.
+
+In the names below, `{n}` is the email number, `1` to `3`. The `step` value in event data and log lines starts at `0`, so `step` `0` is Email 1.
+
+- **At scheduling:** CartBay reads only the stored option `woocommerce_cartbay_recovery_{n}_settings['enabled']`. A step stored as `no` gets no job and no notification record. A filter cannot turn it back on.
+- **At send time:** CartBay calls the email's `is_enabled()`, so WooCommerce's `woocommerce_email_enabled_cartbay_recovery_{n}` filter applies, with the session order as the email object. A `false` result cancels that step.
+
+When a send is skipped, `cartbay_session_event` fires with the event `email_skipped` and a `reason` in its data:
+
+| Reason | Meaning |
+|---|---|
+| `status_changed` | The session is no longer abandoned. |
+| `already_ordered` | The shopper has placed an order. |
+| `suppressed` | The email address is suppressed. Test flow sessions are exempt. |
+| `duplicate_step` | That step was already sent. |
+| `sequence_disabled` | Recovery sending is off. Test flow sessions are exempt. |
+| `email_disabled` | That reminder is off. |
+
 ## Action Scheduler Jobs
 
 Recurring jobs in group `cartbay` (free):
@@ -55,6 +77,8 @@ Recurring jobs in group `cartbay` (free):
 | `cartbay_detect_abandonment` | Every 5 minutes | Fallback scanner for inactive captured sessions. |
 | `cartbay_refresh_analytics` | Hourly | Refresh analytics cache. |
 | `cartbay_prune_sessions` | Daily | Prune expired sessions. |
+
+Since 1.1.6 these three are queued as unique actions. The update to 1.1.6 clears them and queues each one once, which removes any duplicate copy.
 
 Pro adds one recurring job: <span class="cb-badge cb-badge--pro">Pro</span>
 
@@ -82,7 +106,7 @@ Known extension filters include:
 
 ## Free/Pro Extension Seams
 
-The free plugin exposes a set of stable filters and actions that add-ons — including CartBay Pro — hook to extend behavior without modifying core services. These are the seams Pro consumes.
+The free plugin offers stable filters and actions. Add-ons, including CartBay Pro, use them to extend it without changing its core services. These are the ones Pro uses.
 
 Filters:
 
@@ -112,7 +136,7 @@ Actions:
 
 ## Extension Guidance
 
-- Prefer adding hooks around service boundaries instead of bypassing services.
+- Prefer adding hooks around service boundaries to bypassing the services.
 - Keep recovery job callbacks idempotent.
 - Do not schedule duplicate Action Scheduler actions; check existing actions first.
 - Keep all order access HPOS-safe through WooCommerce CRUD.

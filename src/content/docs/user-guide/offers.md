@@ -1,9 +1,9 @@
 ---
 title: Offers
-description: Set the static recovery coupon code CartBay Free adds to recovery emails, with setup checks and safe send-time handling, and learn how CartBay Pro generates unique per-session coupons with validation and expiry.
+description: Set the coupon code CartBay Free adds to recovery emails, and see how CartBay Pro makes a unique coupon for each cart.
 ---
 
-The Offers section controls the coupon CartBay adds to recovery emails when a recovery step includes one. In CartBay Free, Offers holds a single **static coupon code** that references an existing WooCommerce coupon. CartBay Pro replaces it with unique, per-session generated coupons.
+Offers sets the coupon CartBay adds to a recovery email, when that step includes one. In CartBay Free, this is a single **static coupon code** that points to a WooCommerce coupon you already have. CartBay Pro replaces it with a unique coupon for each session.
 
 ## Where to Find It
 
@@ -13,46 +13,46 @@ Open `WooCommerce > CartBay > Offers`.
 
 ## Purpose
 
-Offers defines the incentive used by coupon-enabled recovery emails. The [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) decides which email steps include a coupon; Offers decides which coupon code those steps insert.
+Two settings work together. The [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) decides which emails include a coupon. Offers decides which code they include.
 
 ## Static Coupon Code
 
 In CartBay Free, Offers is a single **static coupon code** field, stored in `cartbay_settings[static_coupon_code]`.
 
 - Enter the code of an **existing WooCommerce coupon** you have already created under `Marketing > Coupons`.
-- When a recovery step has `Include a recovery coupon` enabled, CartBay inserts this code into that email as plain text through the `{coupon_code}` placeholder.
-- CartBay Free does **not** generate, modify, restrict, or expire the coupon. Its discount type, amount, usage limits, and expiry date are whatever you configured on the WooCommerce coupon itself.
-- The same static code is used for every coupon-enabled step and every recovery session, and shoppers enter it manually at checkout.
+- If a step has `Include a recovery coupon` turned on, CartBay puts this code into that email as plain text, using the `{coupon_code}` placeholder.
+- CartBay Free does **not** create, change, restrict, or expire the coupon. The discount type, amount, usage limits, and expiry date are the ones you set on the WooCommerce coupon.
+- Every coupon-enabled email and every session gets the same code. Shoppers type it in at checkout.
 
 :::tip
-Create the WooCommerce coupon first (`Marketing > Coupons`), then paste its exact code into Offers. CartBay checks the code and warns you on the settings screen when it can't be used, and leaves an unusable code out of recovery emails rather than sending one that fails at checkout (see below).
+Create the WooCommerce coupon first (`Marketing > Coupons`), then paste its exact code into Offers. If the code can't be used, CartBay warns you on the settings screen. It also leaves that code out of recovery emails, so shoppers don't get one that fails at checkout (see below).
 :::
 
 ## Coupon Setup Checks
 
-CartBay reviews your recovery coupon configuration and shows a notice on the CartBay settings screens when something needs your attention:
+CartBay checks your coupon setup and shows a notice on the CartBay settings screens when something needs your attention:
 
-- A recovery email has **Include a recovery coupon** enabled, but no coupon code is set in Offers. The notice names the email step(s) so you know where to add one.
+- A recovery email has **Include a recovery coupon** enabled, but no coupon code is set in Offers. The notice names the email step(s) so you know where to add one. Reminders that are turned off are ignored.
 - The configured code has **no matching WooCommerce coupon** (it was never created, or the coupon is a draft or in the trash).
 - The coupon has **expired**.
 - The coupon has **reached its usage limit**.
-- The coupon is **restricted to specific email addresses**. Abandoned-cart shoppers rarely match, so it will usually fail — use an unrestricted coupon for recovery emails.
+- The coupon is **restricted to specific email addresses**. Shoppers who left a cart rarely match, so it will usually fail. Use a coupon with no email restriction for recovery emails.
 
-A coupon with cart restrictions (a minimum spend, or specific products or categories) shows an informational note instead: WooCommerce enforces those at checkout, so some shoppers may not qualify.
+A coupon with cart restrictions (a minimum spend, or specific products or categories) gets an information note instead. WooCommerce applies those rules at checkout, so some shoppers may not qualify.
 
 ## Safe Send-Time Handling
 
-If the configured coupon is missing or clearly unusable at the moment an email is sent — no matching coupon, expired, or out of uses — CartBay **leaves it out of that recovery email** instead of sending a code that would fail at checkout. The email still goes out; it just omits the broken discount, and the omission is recorded in the session's event history.
+When an email is about to be sent, CartBay checks the coupon again. If it is missing or clearly unusable (no matching coupon, expired, or out of uses), CartBay **leaves it out of that recovery email**. The email still goes out without the discount, and the session's event history records this.
 
-This matters most later in a sequence: a coupon that was valid when you set it up can expire or run out of uses before the final email is sent, and this check catches that automatically.
+This matters most for later emails. A coupon that worked when you set it up can expire or run out before the final email.
 
 ## Dynamic Recovery Coupons <span class="cb-badge cb-badge--pro">Pro</span>
 
 :::note[CartBay Pro]
-Automatic, per-session coupon generation is part of [CartBay Pro](/cartbay/getting-started/license-activation/). CartBay Free uses the single static code described above; Pro replaces it with a unique coupon generated for each recovery session.
+Automatic coupons for each session are part of [CartBay Pro](/cartbay/getting-started/license-activation/). CartBay Free uses the single static code described above. Pro replaces it with a unique coupon for each recovery session.
 :::
 
-With CartBay Pro, coupon-enabled recovery steps generate a unique coupon per session instead of inserting the static code.
+With CartBay Pro, a coupon-enabled step creates a unique coupon for the session instead of using the static code.
 
 Generated coupon behavior:
 
@@ -64,37 +64,15 @@ Generated coupon behavior:
 - Session meta stores `_cartbay_coupon_code` and `_cartbay_coupon_expires_at`; the coupon stores its CartBay session and generated-coupon context.
 - The `{coupon_code}` and `{coupon_expiry}` placeholders resolve to the generated coupon and its expiry.
 
-The shipped version of CartBay Pro generates fixed-cart coupons worth `10` in store currency with a `7`-day expiry. These generation defaults are fixed — there is no coupon type, amount, or expiry configuration screen.
+The current CartBay Pro creates fixed cart coupons worth `10` in your store currency, with a `7`-day expiry. You can't change these values. There is no screen for the coupon type, amount, or expiry.
 
 ### Coupon Validation <span class="cb-badge cb-badge--pro">Pro</span>
 
-CartBay Pro validates each generated coupon against the restored session identity and the restored/checkout email, so a recovery coupon cannot be used outside its matching recovery flow. CartBay Pro also avoids applying recovery coupons when the cart contains WooCommerce Subscription products or subscription variations.
-
-### Coupon History <span class="cb-badge cb-badge--pro">Pro</span>
-
-CartBay Pro adds a read-only Coupon History view, opened with the `View coupon history and details` button, showing generated coupons with recovery context.
-
-Summary cards:
-
-- Generated.
-- Active.
-- Used.
-- Expired.
-
-Table data:
-
-- Masked coupon code.
-- CartBay session.
-- Discount.
-- Usage.
-- Expiry.
-- Status.
-
-The `More` action expands row-level details such as full code, generated email, email restrictions, restore click timestamp, recovered order, and session recovery events.
+CartBay Pro checks each generated coupon against the restored session and the restored or checkout email, so the coupon only works in its own recovery. CartBay Pro also does not apply recovery coupons when the cart has WooCommerce Subscription products or subscription variations.
 
 ## Best Practices
 
-- In CartBay Free, create the WooCommerce coupon first and keep its own usage limits and expiry conservative, since the same static code is shared across every recovery email.
-- Use coupons later in the sequence unless the store has a proven first-email discount strategy.
-- Avoid percentage or high-value discounts on low-margin products.
-- With CartBay Pro, review Coupon History before changing your discount strategy.
+- In CartBay Free, every recovery email shares one code. Create the WooCommerce coupon first and set careful usage limits and expiry.
+- Offer coupons in later emails, unless you already know a first-email discount works for you.
+- Avoid percentage or large discounts on products with low margins.
+- With CartBay Pro, check the generated coupons under **Marketing > Coupons** before you change how you discount.

@@ -1,6 +1,6 @@
 ---
 title: REST API
-description: REST route inventory for CartBay capture, analytics, tests, licensing, and query-arg recovery endpoints.
+description: CartBay's REST routes for capture, analytics, tests, and licensing, plus the restore and unsubscribe query arguments.
 ---
 
 All REST routes register under the namespace `cartbay/v1`.
@@ -15,7 +15,7 @@ Purpose: create, update, or delete a consented checkout capture.
 
 Permission: public.
 
-Protection: `RateLimiter::check('capture')` before capture work.
+Protection: rate limiting before capture work. Requests with `consent` true use `RateLimiter::check('capture')` (10 per 600 seconds). Consent withdrawals use a separate `withdraw` bucket (30 per 600 seconds). Over the limit, the route returns `429` with code `rate_limited`.
 
 Arguments:
 
@@ -25,7 +25,8 @@ Arguments:
 | `consent` | boolean | `true` captures; `false` withdraws and deletes active capture. |
 | `cart` | object/array | Restore-safe client cart fallback. |
 | `source` | string | `classic` or `block`. |
-| `session_id` | string | Optional existing CartBay session ID. |
+| `session_id` | integer | Existing CartBay session ID. Optional when capturing, required to withdraw consent. |
+| `capture_token` | string | Token returned when the session was created. Send it with `session_id` to update that session; without a valid token, a capture creates a new session instead. Both are required to withdraw consent; if either is missing, the route returns `403`. |
 
 ## Admin Analytics
 
@@ -58,16 +59,18 @@ All require `manage_woocommerce`.
 | `POST` | `/wp-json/cartbay/v1/test/trigger` | Requires Test Mode; creates a dummy abandoned session and near-term email job. |
 | `POST` | `/wp-json/cartbay/v1/test/email` | Sends a basic test email or recovery email preview by step. |
 
+`/test/trigger` returns a `400` error with code `cartbay_reminder_disabled`, and creates no order, when Email 1 is turned off. Added in 1.1.6.
+
 ## Query-Arg Recovery Endpoints
 
-Restore and unsubscribe are intentionally not REST routes.
+Restore and unsubscribe are not REST routes, on purpose.
 
 | Query arg | Handler | Purpose |
 |---|---|---|
 | `?cartbay_restore={token}` | `template_redirect` | Restore cart and redirect to checkout. |
-| `?cartbay_unsubscribe={token}` | `init` | Suppress email and cancel future work. |
+| `?cartbay_unsubscribe={token}` | `init` | Suppress email and cancel future work. A test session is stopped without suppressing the address. |
 
 ## Integration Notes
 
-- Public capture protection is rate limiting, nonce origin checks, a server-side cart requirement, and a per-session token — not authentication.
-- Admin routes must use real WordPress capabilities; nonce checks are not authorization.
+- The public capture route is protected by rate limiting, nonce origin checks, a server-side cart requirement, and a per-session token. None of these is authentication.
+- Admin routes must use real WordPress capabilities. A nonce check does not authorize anyone.
