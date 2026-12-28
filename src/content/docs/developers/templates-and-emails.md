@@ -57,19 +57,15 @@ Lifecycle states:
 - `failed`
 - `retry_queued`
 - `canceled`
-- `delivered` for explicit provider integrations
+- `delivered` (reserved; not set in this version)
 
 A canceled record carries a `cancel_reason`: `status_changed`, `already_ordered`, `suppressed`, `unsubscribed`, `recovered`, `sequence_disabled`, or `email_disabled`. The last two were added in 1.1.6 and cancel only the step that is due; the others cancel every pending step of the session.
 
 Transient context keys use `cartbay_notification_ctx_{notification_id}` so mail hooks can resolve session and notification data.
 
-## Provider Delivery Integration
+## Delivery Confirmation
 
-WordPress `wp_mail_succeeded` only confirms WordPress accepted the send. `cartbay_mark_notification_delivered` is a **reserved, optional** integration point. CartBay does not fire it itself. An ESP integration that can confirm true delivery may fire it to advance a notification to the `delivered` state:
-
-```php
-do_action( 'cartbay_mark_notification_delivered', $notification_id );
-```
+WordPress `wp_mail_succeeded` only confirms WordPress accepted the send. CartBay does not confirm delivery with the mail provider.
 
 Integrations should avoid logging raw emails, raw tokens, or full license keys.
 

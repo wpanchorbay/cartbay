@@ -38,7 +38,7 @@ Before you look into one feature, check that:
 | Block Checkout field is missing | WooCommerce additional field registration did not run. | Confirm WooCommerce Blocks checkout is active and check CartBay logs. |
 | No sessions are created | Invalid email, unchecked consent, suppressed email, disabled capture, or rate limit. | Enter a valid email, check consent, inspect CartBay and WooCommerce logs, and reduce repeated test requests. |
 | Session disappears after capture | Shopper withdrew consent. | This is expected. CartBay deletes the active session and pending jobs. |
-| `429` capture responses | The public capture endpoint hit its rate limit. | Wait up to 10 minutes from the first request in the window, then test again. |
+| `429` capture responses | The public capture endpoint hit its rate limit. | Wait up to 10 minutes from the first request in the window, then test again. For `too_many_open_carts`, one email address already has 3 open carts from the last 24 hours: test with another address. |
 
 ## Recovery Sequence Problems
 

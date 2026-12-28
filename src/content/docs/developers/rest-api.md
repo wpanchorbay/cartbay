@@ -15,7 +15,7 @@ Purpose: create, update, or delete a consented checkout capture.
 
 Permission: public.
 
-Protection: rate limiting before capture work. Requests with `consent` true use `RateLimiter::check('capture')` (10 per 600 seconds). Consent withdrawals use a separate `withdraw` bucket (30 per 600 seconds). Over the limit, the route returns `429` with code `rate_limited`.
+Protection: rate limiting before capture work. Requests with `consent` true use `RateLimiter::check('capture')` (10 per 600 seconds). Consent withdrawals use a separate `withdraw` bucket (30 per 600 seconds). Over the limit, the route returns `429` with code `rate_limited`. One email address can also have at most 3 open carts from the last 24 hours; over that, the route returns `429` with code `too_many_open_carts`.
 
 Arguments:
 

@@ -47,7 +47,7 @@ If this number stays high, check that Action Scheduler is processing jobs.
 
 ### Emails Sent
 
-Emails Sent shows recovery emails accepted by WordPress/WooCommerce mail or marked delivered by an integration.
+Emails Sent shows recovery emails accepted by WordPress/WooCommerce mail.
 
 `Sent` means WordPress/WooCommerce accepted the send. It does not mean the email reached the shopper's inbox.
 
@@ -59,7 +59,7 @@ To find the cause, run the **Email Delivery Test** on this page and check [CartB
 
 ### Email Acceptance Rate
 
-Email Acceptance Rate compares sent or delivered emails with attempted sends.
+Email Acceptance Rate compares sent emails with attempted sends.
 
 A low rate usually points to a problem with your WordPress mail settings, SMTP, or mail provider.
 
@@ -95,7 +95,7 @@ Click **Export delivery CSV (Pro)** to download one row for each recovery email.
 | `queued` | Waiting for its send job. |
 | `attempted` | CartBay began a send attempt. |
 | `sent` | WordPress/WooCommerce accepted the message for sending. |
-| `delivered` | Reserved for integrations that confirm delivery with the mail provider. |
+| `delivered` | Reserved. CartBay does not set it in this version. |
 | `retry_queued` | A failed attempt will be retried. |
 | `failed` | CartBay could not send it. |
 | `canceled` | No longer needed, or its reminder or all recovery sending was off when it fell due. |
@@ -176,4 +176,4 @@ The test email uses `wp_mail()`, the standard WordPress mail function. It comes 
 - Check Notifications after you change the sequence timing.
 - Sort out failed and retry-queued emails before you change templates.
 - Use your provider's logs to check bounces, spam, and inbox placement.
-- Don't expect a provider-confirmed `delivered` status unless a delivery integration marks it.
+- CartBay does not confirm delivery with your mail provider. Check the provider's own logs for that.

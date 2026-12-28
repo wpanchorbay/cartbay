@@ -169,7 +169,7 @@ On Block Checkout, CartBay:
 
 ## Stored Session Behavior
 
-Each captured cart is stored as a WooCommerce order-backed session with status `wc-cartbay-captured`. CartBay stores email hash, consent metadata, source, cart total, currency, cart snapshot, cart fingerprint, item count, timestamps, and event history.
+Each captured cart is stored as a WooCommerce order-backed session with status `wc-cartbay-captured`. CartBay stores the shopper's email address, consent metadata, source, cart total, currency, cart snapshot, cart fingerprint, item count, and timestamps.
 
 One shopper email can have multiple active CartBay sessions when the carts are materially different. Cart identity is based on the CartBay session ID and cart fingerprint, not email alone.
 
@@ -185,6 +185,8 @@ Default public limit:
 
 Consent withdrawal has its own limit of 30 requests per 600 seconds, so capture requests cannot use up the allowance for removing a saved cart. The 600 seconds are counted from the first request.
 
+One email address can also have at most 3 open carts from the last 24 hours. Over that, a new capture returns `429` with code `too_many_open_carts`. The `cartbay_max_open_carts_per_email` filter changes the limit, and `0` removes it.
+
 The transient key shapes are `cartbay_rl_capture_{md5(REMOTE_ADDR)}` and `cartbay_rl_withdraw_{md5(REMOTE_ADDR)}`.
 
 ## Troubleshooting Capture
@@ -196,7 +198,7 @@ The transient key shapes are `cartbay_rl_capture_{md5(REMOTE_ADDR)}` and `cartba
 | Sessions are not created | Confirm a valid email is entered, consent is checked, and the email is not suppressed. |
 | Sessions disappear | Confirm the shopper did not withdraw consent by unchecking the box. |
 | Capture is delayed | This is expected. The checkout waits briefly before it sends a capture request. |
-| Repeated `429` responses | The IP exceeded the public endpoint rate limit. |
+| Repeated `429` responses | The IP exceeded the public endpoint rate limit, or the email address already has 3 open carts from the last 24 hours. |
 
 ## Best Practices
 

@@ -37,7 +37,6 @@ CartBay is event-driven. `Core/Plugin.php` registers most of its behavior, which
 | `woocommerce_order_status_changed` | Attempt matching when an order moves to an ordered status (by default processing, completed or on-hold) from a status other than processing or completed. Only processing and completed orders are recorded as recovered. |
 | `woocommerce_checkout_create_order` | Attach CartBay attribution identity to the new order (classic checkout). |
 | `woocommerce_store_api_checkout_update_order_from_request` | Attach the same identity on Block Checkout. Added in 1.1.6. |
-| `woocommerce_coupon_is_valid` | Validate CartBay-generated coupons against restored identity. |
 
 ## Email Hooks
 
@@ -46,7 +45,6 @@ CartBay is event-driven. `Core/Plugin.php` registers most of its behavior, which
 | `woocommerce_email_classes` | Register CartBay recovery email classes. |
 | `wp_mail_failed` | Mark notification failures and retry when applicable. |
 | `wp_mail_succeeded` | Mark notifications sent when WordPress accepts mail. |
-| `cartbay_mark_notification_delivered` | Optional provider integration hook for confirmed delivery. |
 
 ## Reminder Switches
 

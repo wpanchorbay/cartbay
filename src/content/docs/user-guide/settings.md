@@ -151,7 +151,7 @@ Developer tools for quality checks, troubleshooting, and quick tests.
 
 Default: off.
 
-Test Mode does not shorten your normal recovery schedule. It lets you send a single test recovery email quickly. Use it on a staging site, or for planned tests on your live store.
+Test Mode does not shorten your normal recovery schedule, even though the text on this screen mentions shortened email delays. It lets you send a single test recovery email quickly. Use it on a staging site, or for planned tests on your live store.
 
 Test Mode is required for the Templates section's `Trigger Test Flow` button.
 

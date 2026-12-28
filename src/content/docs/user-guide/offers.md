@@ -42,7 +42,7 @@ A coupon with cart restrictions (a minimum spend, or specific products or catego
 
 ## Safe Send-Time Handling
 
-When an email is about to be sent, CartBay checks the coupon again. If it is missing or clearly unusable (no matching coupon, expired, or out of uses), CartBay **leaves it out of that recovery email**. The email still goes out without the discount, and the session's event history records this.
+When an email is about to be sent, CartBay checks the coupon again. If it is missing or clearly unusable (no matching coupon, expired, or out of uses), CartBay **leaves it out of that recovery email**. The email still goes out without the discount.
 
 This matters most for later emails. A coupon that worked when you set it up can expire or run out before the final email.
 
@@ -68,7 +68,7 @@ The current CartBay Pro creates fixed cart coupons worth `10` in your store curr
 
 ### Coupon Validation <span class="cb-badge cb-badge--pro">Pro</span>
 
-CartBay Pro checks each generated coupon against the restored session and the restored or checkout email, so the coupon only works in its own recovery. CartBay Pro also does not apply recovery coupons when the cart has WooCommerce Subscription products or subscription variations.
+Each generated coupon is a WooCommerce coupon with a single use, an expiry date, and the captured email address as its only allowed email. WooCommerce enforces these limits at checkout. CartBay Pro also does not apply recovery coupons when the cart has WooCommerce Subscription products or subscription variations.
 
 ## Best Practices
 

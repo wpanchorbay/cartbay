@@ -136,7 +136,7 @@ Only in CartBay Pro. It creates a unique coupon per session for emails that have
 
 #### Can shoppers share recovery coupons? <span class="cb-badge cb-badge--pro">Pro</span>
 
-CartBay Pro coupons are limited to the recovery session and the captured email, and CartBay checks each use against the restored session.
+Each CartBay Pro coupon can be used once, expires, and is restricted to the captured email address. WooCommerce enforces these limits at checkout.
 
 #### Are coupons applied to subscription products? <span class="cb-badge cb-badge--pro">Pro</span>
 

@@ -45,7 +45,7 @@ If WooCommerce is not active, CartBay shows an admin notice and does not initial
 
 When you activate the plugin, CartBay creates its default options and recovery session statuses, adds default text for the recovery emails, and schedules its recurring Action Scheduler jobs.
 
-To open the CartBay dashboard, click **Overview** on the CartBay row in the plugins list.
+To open the CartBay dashboard, click **Manage** on the CartBay row in the plugins list.
 
 <img src="/cartbay/assets/screenshots/install/5-installed-plugin-page.png" alt="Installed Plugin Page - CartBay" data-lightbox="true" />
 

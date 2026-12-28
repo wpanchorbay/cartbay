@@ -5,6 +5,7 @@ import { expandGuideList } from "../../lib/guides";
 import { expandRoadmap } from "../../lib/roadmap";
 import { expandHowItWorks } from "../../lib/how-it-works";
 import { expandChangelog } from "../../lib/changelog";
+import { stripMdx } from "../../lib/strip-mdx";
 
 export const prerender = true;
 
@@ -59,7 +60,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const GET: APIRoute = async ({ props }) => {
   const entry = props.entry as DocsEntryWithFilePath;
-  const source = expandChangelog(expandHowItWorks(expandRoadmap(await expandGuideList(await renderEntrySource(entry)))));
+  const source = stripMdx(expandChangelog(expandHowItWorks(expandRoadmap(await expandGuideList(await renderEntrySource(entry))))));
 
   return new Response(`${source}\n`, {
     headers: {

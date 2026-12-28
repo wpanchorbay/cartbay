@@ -148,7 +148,7 @@ When disabled:
 - Coupon placeholders should not be used in that step's email copy.
 
 :::note[CartBay Pro]
-CartBay Free inserts a single static coupon code. A **unique per-session coupon** <span class="cb-badge cb-badge--pro">Pro</span> is part of [CartBay Pro](/cartbay/getting-started/license-activation/). It is a one-time `CARTBAY-` code that is single-use, limited to the shopper's email, and has an expiry date. CartBay checks it against the restored session and checkout email, and applies it automatically when the cart is restored. With Pro, both `{coupon_code}` and `{coupon_expiry}` show that coupon's details. See [Offers](/cartbay/user-guide/offers/) for the full behavior.
+CartBay Free inserts a single static coupon code. A **unique per-session coupon** <span class="cb-badge cb-badge--pro">Pro</span> is part of [CartBay Pro](/cartbay/getting-started/license-activation/). It is a one-time `CARTBAY-` code that is single-use, limited to the shopper's email, and has an expiry date. It is applied automatically when the cart is restored. With Pro, both `{coupon_code}` and `{coupon_expiry}` show that coupon's details. See [Offers](/cartbay/user-guide/offers/) for the full behavior.
 :::
 
 :::tip
