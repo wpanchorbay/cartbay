@@ -596,11 +596,39 @@ html[data-has-hero] body {
 /* Closing call-to-action band. */
 .cta-band {
 	display: flex;
-	justify-content: center;
+	flex-direction: column;
+	gap: 1.75rem;
 	margin-top: clamp(3.5rem, 7vw, 5.5rem);
 	padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
 	border-radius: var(--wpa-r-xl, 18px);
 	background: var(--cb-panel-bg);
+}
+
+/* The CartBay cart drives across the band, left to right, without stopping. */
+.cta-cart {
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.cta-cart-run {
+	animation: cb-cart-drive 9s linear infinite;
+}
+
+.cta-cart svg {
+	display: block;
+	width: 3.5rem;
+	height: auto;
+	color: var(--sl-color-text-accent);
+}
+
+@keyframes cb-cart-drive {
+	from {
+		transform: translateX(-3.5rem);
+	}
+
+	to {
+		transform: translateX(100%);
+	}
 }
 
 .cta-band .actions {
