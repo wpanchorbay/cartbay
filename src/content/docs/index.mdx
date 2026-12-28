@@ -1,10 +1,13 @@
 ---
 title: CartBay Documentation
-description: Learn how to configure, operate, extend, and automate CartBay abandoned cart recovery for WooCommerce.
+description: How to set up, run, and extend CartBay, the abandoned cart recovery plugin for WooCommerce.
 template: splash
 prev: false
 next: false
 head:
+  # Replaces the default "<page> | <site>" title, which repeated the site name here.
+  - tag: title
+    content: CartBay Documentation
   # OpenGraph metadata
   # FEED_LINKS.canonical — cannot use JS expressions in YAML frontmatter
   - tag: meta
@@ -22,24 +25,7 @@ head:
   - tag: meta
     attrs:
       property: og:description
-      content: End-user and developer documentation for CartBay abandoned cart recovery for WooCommerce.
-  # FEED_LINKS.ogImage — cannot use JS expressions in YAML frontmatter
-  - tag: meta
-    attrs:
-      property: og:image
-      content: https://docs.wpanchorbay.com/cartbay/assets/WPAnchorBay-Documentation-OG.png
-  - tag: meta
-    attrs:
-      property: og:image:alt
-      content: CartBay Documentation – WPAnchorBay
-  - tag: meta
-    attrs:
-      property: og:image:width
-      content: "1200"
-  - tag: meta
-    attrs:
-      property: og:image:height
-      content: "630"
+      content: Guides for store owners and developers using CartBay abandoned cart recovery for WooCommerce.
   # Twitter / X Card metadata
   - tag: meta
     attrs:
@@ -52,18 +38,10 @@ head:
   - tag: meta
     attrs:
       name: twitter:description
-      content: Learn how to recover abandoned WooCommerce carts with capture, recovery emails, coupons, analytics, and safe automation.
-  # FEED_LINKS.ogImage — cannot use JS expressions in YAML frontmatter
-  - tag: meta
-    attrs:
-      name: twitter:image
-      content: https://docs.wpanchorbay.com/cartbay/assets/WPAnchorBay-Documentation-OG.png
-  - tag: meta
-    attrs:
-      name: twitter:image:alt
-      content: CartBay Documentation – WPAnchorBay
+      content: Win back abandoned WooCommerce carts with checkout capture, recovery emails, coupons, and analytics.
 hero:
-  tagline: Recover abandoned WooCommerce checkout revenue with consented capture, a three-email sequence, restore links, coupons, and analytics.
+  title: '<span class="hero-name">CartBay</span> <span class="hero-doc">Documentation</span>'
+  tagline: Win back sales from abandoned checkouts. Save carts with consent, send up to three emails, and bring shoppers back.
   image:
     alt: CartBay by WPAnchorBay
     file: ../../../public/assets/cartbay-icon.svg
@@ -71,7 +49,7 @@ hero:
     - text: Getting Started
       # PAGE_LINKS.introduction — cannot use JS expressions in YAML frontmatter
       link: /cartbay/getting-started/introduction/
-      icon: right-arrow
+      icon: right-caret
       variant: primary
     - text: Get CartBay
       # EXTERNAL_LINKS.githubRepo — cannot use JS expressions in YAML frontmatter
@@ -80,58 +58,96 @@ hero:
       variant: minimal
 ---
 
-import { CardGrid } from '@astrojs/starlight/components';
+import { LinkButton } from '@astrojs/starlight/components';
 import Card from '../../components/starlight/Card.astro';
-import WPAnchorBayFooter from '../../components/WPAnchorBayFooter.astro';
+import AskAi from '../../components/AskAi.astro';
+import PlaylistCard from '../../components/PlaylistCard.astro';
+import GuideList from '../../components/GuideList.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+
+<AskAi />
+
+<div class="intro-grid">
+<div>
 
 ## What It Does
 
-CartBay helps WooCommerce stores recover abandoned checkout revenue. It captures opted-in checkout visitors, tracks abandoned carts, sends a focused three-email recovery sequence, restores carts through secure links, offers optional recovery coupons, and reports recovered revenue inside the WordPress admin.
+<div class="about">
 
-CartBay's core recovery workflow is **free** and available on [WordPress.org](https://wordpress.org/plugins/cartbay-abandoned-cart-recovery-for-woocommerce/) — no license key required. [CartBay Pro](/cartbay/getting-started/license-activation/) is a separate licensed add-on that layers on advanced analytics, CSV export, dynamic per-session coupons, and licensed private updates.
+CartBay helps you win back sales from shoppers who leave your WooCommerce checkout. If a shopper opts in, CartBay saves their cart, notices when it is abandoned, and sends up to three recovery emails. A secure link brings the cart back, and you can add a coupon. You see the recovered revenue in your WordPress admin.
+
+The core recovery workflow is **free** on [WordPress.org](https://wordpress.org/plugins/cartbay-abandoned-cart-recovery-for-woocommerce/), with no license key. [CartBay Pro](/cartbay/getting-started/license-activation/) is a separate licensed add-on. It adds advanced analytics, CSV export, dynamic per-session coupons, and licensed private updates.
+
+</div>
+
+</div>
+
+<PlaylistCard />
+
+</div>
 
 ## How CartBay Works
 
 
-<img src="/cartbay/assets/how-cartbay-works.png" alt="How CartBay Works?" style="border: none;" data-lightbox="true" />
+<HowItWorks />
 
-CartBay captures a customer's email from the checkout page when they enter it (classic and block checkouts are both supported). If the customer leaves without completing the purchase, CartBay marks the session as **abandoned** after a configurable timeout. A sequence of up to three recovery emails is then sent automatically, each with customizable timing and optional discount coupons. Every email includes a unique restore link that, when clicked, reloads the customer's cart and redirects them to checkout. Analytics track the full funnel — tracked, abandoned, recovered, and revenue — so you can measure recovery performance at a glance.
+While the consent box is checked, CartBay saves the customer's email and cart once they enter a valid email, on both classic and block checkouts. If they leave without buying, CartBay marks the session as **abandoned** after a timeout you choose. It then sends up to three recovery emails on its own. You set when each one goes out and whether it has a discount coupon. Every email includes a unique restore link. Clicking it reloads the cart and opens checkout. Analytics show tracked, abandoned, recovered, and revenue, so you can see how well recovery works.
 
 ## Core Capabilities
 
-- Consent-based checkout capture for classic checkout and WooCommerce Block Checkout.
-- WooCommerce-native abandoned cart sessions stored through order objects.
-- Action Scheduler-powered abandonment detection and email scheduling.
-- Three recovery email steps with editable WooCommerce email templates.
-- Secure restore and unsubscribe links using hashed tokens.
-- Optional recovery coupons: insert a static coupon code in the free plugin, or generate unique per-session coupons with validation safeguards in CartBay Pro <span class="cb-badge cb-badge--pro">Pro</span>.
+- Checkout capture with consent, on classic checkout and WooCommerce Block Checkout.
+- Abandoned cart sessions stored as WooCommerce orders.
+- Abandonment detection and email scheduling through Action Scheduler.
+- Three recovery emails with WooCommerce email templates you can edit.
+- Secure restore and unsubscribe links that use hashed tokens.
+- Optional coupons. The free plugin inserts a static coupon code. CartBay Pro <span class="cb-badge cb-badge--pro">Pro</span> creates unique coupons for each session and validates them.
 - Overview analytics for tracked carts, abandoned carts, recoveries, revenue, and recovery rate.
-- Advanced analytics — restore clicks, click-to-recovery rate, and failed restores — with CSV export. <span class="cb-badge cb-badge--pro">Pro</span>
-- Notification tracking for queued, attempted, sent, failed, retry-queued, delivered, and canceled recovery emails.
+- Advanced analytics (restore clicks, click-to-recovery rate, and failed restores) with CSV export. <span class="cb-badge cb-badge--pro">Pro</span>
+- Tracking for queued, attempted, sent, failed, retry-queued, delivered, and canceled recovery emails.
 
 ## Main Workflows
 
-1. Install the free CartBay plugin from WordPress.org and activate it — no license key required.
-2. Configure checkout capture, consent text, and abandonment timeout.
-3. Set the three-email recovery sequence timing.
-4. Customize recovery email templates in WooCommerce email settings.
-5. Configure recovery coupons in Offers if your sequence uses incentives.
-6. Verify email delivery with Test Mode and the test flow.
-7. Monitor CartBay Overview and Notifications after launch.
+<div class="steps">
+
+1. Install the free CartBay plugin from WordPress.org and activate it. No license key is needed.
+2. Set up checkout capture, the consent text, and the abandonment timeout.
+3. Set the timing of the recovery emails and turn off any reminder you don't want.
+4. Edit the recovery emails in the WooCommerce email settings.
+5. If you offer a discount, set up the coupon in Offers.
+6. Check email delivery with Test Mode and the test flow.
+7. After launch, watch CartBay Overview and Notifications.
+
+</div>
+
+<div class="guide-split">
+<div>
+
+## How-to Guides
+
+Short, step-by-step answers to common tasks.
+
+</div>
+
+<GuideList limit={4} />
+
+</div>
 
 ## Start From
 
-<CardGrid stagger>
+<div class="card-grid">
 	<Card title="Getting Started" icon="sprout" href="/cartbay/getting-started/introduction/">
-		Learn what CartBay does, confirm requirements, install the free plugin, and launch your first recovery sequence.
+		See what CartBay does, check the requirements, install the free plugin, and send your first recovery emails.
 	</Card>
 	<Card title="User Guide" icon="book-user" href="/cartbay/user-guide/overview/">
-		Configure CartBay admin sections for capture, recovery sequence, notifications, templates, offers, settings, and troubleshooting.
+		Set up capture, the recovery sequence, notifications, templates, offers, and settings, and fix problems.
 	</Card>
 	<Card title="Developers" icon="file-braces-corner" href="/cartbay/developers/architecture/">
-		Review CartBay architecture, storage, REST routes, hooks, background jobs, templates, emails, build, and QA references.
+		Look up the architecture, storage, REST routes, hooks, background jobs, templates, emails, build, and QA.
 	</Card>
-</CardGrid>
+	<Card title="Roadmap" icon="map" href="/cartbay/roadmap/">
+		See what CartBay does today and what we plan to build next.
+	</Card>
+</div>
 
 ## Quick Links
 
@@ -150,20 +166,18 @@ CartBay captures a customer's email from the checkout page when they enter it (c
 
 ## Who This Is For
 
-- Store owners who want to recover more WooCommerce checkout revenue.
-- Store administrators who need to configure capture, emails, coupons, and reporting.
-- Support teams who need to diagnose email delivery, restore links, coupons, or recovery attribution.
-- Developers who need architecture, storage, REST API, hooks, templates, and QA details.
+- Store owners who want to win back more sales at checkout.
+- Store administrators who set up capture, emails, coupons, and reports.
+- Support teams who look into email delivery, restore links, coupons, or how recoveries are counted.
+- Developers who need details on architecture, storage, the REST API, hooks, templates, and QA.
 
 ## How to Navigate This Documentation
 
-Start with Getting Started if you are installing CartBay for the first time. Use the User Guide when configuring a specific CartBay admin section. Use Developers for architecture, integration, and extension details. Use Others for FAQ, discovery endpoints, and documentation metadata.
+New to CartBay? Start with Getting Started. When you set up one admin section, open the User Guide. For architecture, integrations, and extensions, go to Developers. Others has the FAQ, discovery endpoints, and documentation metadata.
 
-<p style="text-align:center;margin:4rem 0 2rem;">
-	<a class="license-center-button-outlined" href="/cartbay/getting-started/introduction/">Getting Started</a>
-  <br />
-  <br />
-	<a class="license-center-button" href="https://wpanchorbay.com/plugins/cartbay/">Get CartBay</a>
-</p>
-
-<WPAnchorBayFooter />
+<div class="cta-band not-content">
+	<div class="actions">
+		<LinkButton href="/cartbay/getting-started/introduction/" variant="primary" icon="right-caret">Getting Started</LinkButton>
+		<LinkButton href="https://wpanchorbay.com/plugins/cartbay/" variant="minimal">Get CartBay</LinkButton>
+	</div>
+</div>

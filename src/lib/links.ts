@@ -20,6 +20,7 @@ import {
   BASE_PATH,
   ICON_HREF,
   OG_IMAGE_HREF,
+  OG_IMAGE_PATH,
   REPO_URL,
   WPANCHORBAY_URL,
   WPANCHORBAY_PROJECT_LANDING_URL,
@@ -29,6 +30,9 @@ import {
 // ---------------------------------------------------------------------------
 // External (third-party) URLs
 // ---------------------------------------------------------------------------
+
+/** Where store owners ask for a feature CartBay does not have yet. */
+export const SUPPORT_EMAIL = "support@wpanchorbay.com";
 
 export const EXTERNAL_LINKS = {
   /** WPAnchorBay main website */
@@ -115,6 +119,9 @@ export const ASSET_LINKS = {
   /** Site favicon and navbar logo icon (SVG) */
   icon: ICON_HREF,
 
+  /** CartBay mark (SVG) */
+  cartbayIcon: `${BASE_PATH}/assets/cartbay-icon.svg`,
+
   /** OpenGraph share image (PNG) */
   ogImage: OG_IMAGE_HREF,
 } as const;
@@ -128,7 +135,7 @@ export const FEED_LINKS = {
   canonical: buildAbsoluteUrl("/"),
 
   /** Absolute URL of the OpenGraph share image */
-  ogImage: buildAbsoluteUrl("/assets/WPAnchorBay-Documentation-OG.png"),
+  ogImage: buildAbsoluteUrl(OG_IMAGE_PATH),
 
   /** XML sitemap index */
   sitemap: buildAbsoluteUrl("/sitemap-index.xml"),

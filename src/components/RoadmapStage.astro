@@ -1,0 +1,132 @@
+---
+// One stage of the roadmap timeline: the heading comes from the page, then a card for each row in that stage.
+import { ROADMAP, type Status } from '../lib/roadmap';
+
+interface Props {
+	stage: Status;
+}
+
+const { stage } = Astro.props;
+const rows = ROADMAP.filter((row) => row.status === stage);
+---
+
+<section class:list={['rm-block', `is-${stage}`]}>
+	<span class="rm-node not-content" aria-hidden="true">
+		{
+			stage === 'shipped' && (
+				<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20 6 9 17l-5-5" />
+				</svg>
+			)
+		}
+	</span>
+	<slot />
+	<ul class="rm-cards not-content">
+		{
+			rows.map((row) => (
+				<li class="rm-card">
+					<span class="rm-name">
+						{row.name}
+						{row.pro && <span class="cb-badge cb-badge--pro">Pro</span>}
+					</span>
+					<span class="rm-desc">{row.text}</span>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	/* A line runs down the left of the stages: solid for what works now, dashed for what is planned. */
+	.rm-block {
+		--rm-node: 1.25rem;
+		/* The middle of the heading's first line, where the marker sits. */
+		--rm-mid: calc(var(--sl-text-h2) * var(--sl-line-height-headings) / 2);
+		position: relative;
+		margin: 0;
+		padding: 0 0 2.5rem 2.25rem;
+	}
+	.rm-block:first-of-type {
+		margin-top: 2.25rem;
+	}
+	.rm-block:last-of-type {
+		padding-bottom: 0.5rem;
+	}
+	/* From this marker down to the next one. */
+	.rm-block::before {
+		content: '';
+		position: absolute;
+		top: var(--rm-mid);
+		bottom: calc(-1 * var(--rm-mid));
+		left: calc(var(--rm-node) / 2 - 1px);
+		border-left: 2px dashed var(--sl-color-gray-5);
+	}
+	.rm-block.is-shipped::before {
+		border-left: 2px solid var(--sl-color-green);
+	}
+	.rm-block:last-of-type::before {
+		bottom: 0;
+	}
+	.rm-node {
+		position: absolute;
+		left: 0;
+		top: calc(var(--rm-mid) - var(--rm-node) / 2);
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		width: var(--rm-node);
+		height: var(--rm-node);
+		border-radius: 50%;
+		border: 3px solid var(--sl-color-gray-4);
+		background: var(--sl-color-bg);
+	}
+	.is-next .rm-node {
+		border-color: var(--sl-color-accent);
+	}
+	.is-shipped .rm-node {
+		border: 0;
+		background: var(--sl-color-green);
+		color: var(--sl-color-bg);
+	}
+	.rm-cards {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		gap: 0.75rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+	}
+	.rm-card {
+		display: grid;
+		align-content: start;
+		gap: 0.3rem;
+		margin: 0;
+		padding: 0.85rem 1rem;
+		border-radius: var(--wpa-r-md, 8px);
+		/* A paler shade of the Latest tint, so what works today still stands out. */
+		background: color-mix(in srgb, var(--cb-soft-bg) 50%, transparent);
+	}
+	.is-shipped .rm-card {
+		background: var(--cb-soft-bg);
+	}
+	.rm-name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--sl-color-white);
+	}
+	.rm-desc {
+		font-size: var(--sl-text-sm);
+		line-height: 1.55;
+		color: var(--sl-color-gray-3);
+	}
+	@media (max-width: 30rem) {
+		.rm-block {
+			padding-left: 1.75rem;
+		}
+	}
+</style>

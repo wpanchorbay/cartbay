@@ -19,6 +19,22 @@ const shouldExposeMarkdownAlternate = entry.id !== '404';
 		/>
 	)
 }
+{
+	(entry.id === 'index' || entry.id === '') && (
+		<script is:inline>
+			// Over the hero the header has no background or border; both appear once the page scrolls.
+			(function () {
+				var root = document.documentElement;
+				var update = function () {
+					if (window.scrollY > 8) root.removeAttribute('data-at-top');
+					else root.setAttribute('data-at-top', '');
+				};
+				update();
+				window.addEventListener('scroll', update, { passive: true });
+			})();
+		</script>
+	)
+}
 <script>
 	/**
 	 * Lightbox for content images with data-lightbox="true".

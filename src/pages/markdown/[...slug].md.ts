@@ -1,6 +1,9 @@
 import { readFile } from "node:fs/promises";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import { expandGuideList } from "../../lib/guides";
+import { expandRoadmap } from "../../lib/roadmap";
+import { expandHowItWorks } from "../../lib/how-it-works";
 
 export const prerender = true;
 
@@ -55,7 +58,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const GET: APIRoute = async ({ props }) => {
   const entry = props.entry as DocsEntryWithFilePath;
-  const source = await renderEntrySource(entry);
+  const source = expandHowItWorks(expandRoadmap(await expandGuideList(await renderEntrySource(entry))));
 
   return new Response(`${source}\n`, {
     headers: {

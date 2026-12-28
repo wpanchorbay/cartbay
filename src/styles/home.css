@@ -1,450 +1,707 @@
+/*
+ * The CartBay docs look: header, landing hero, sidebar, buttons, pagination and scrollbars. Colours are the
+ * design tokens (theme.css maps them to Starlight), so every rule here works in the light and the dark theme.
+ */
+
+:root {
+	--cb-hero-gradient: linear-gradient(176deg, var(--wpa-bg-accent-soft) 0%, var(--sl-color-bg) 55%, var(--sl-color-bg) 100%);
+	--cb-nav-bg: var(--sl-color-bg-nav);
+	--cb-scroll-thumb: var(--wpa-line-control);
+}
+
+:root[data-theme='dark'] {
+	--cb-hero-gradient: linear-gradient(176deg, color-mix(in srgb, var(--wpa-primary) 28%, var(--sl-color-bg) 72%) 0%, var(--sl-color-bg) 56%, var(--sl-color-bg) 100%);
+}
+
+/* Links: underline on hover, not at rest, in prose. */
 a {
-    text-decoration: none;
+	text-decoration: none;
 }
 
 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
+	text-decoration: underline;
+	text-underline-offset: 5px;
 }
 
 .site-title:hover,
-.site-title:focus-visible {
-    text-decoration: none;
+.license-card-link:hover,
+.sl-link-button:hover {
+	text-decoration: none;
 }
 
-.license-card-link:where(:hover, :focus-visible) {
-    text-decoration: none !important;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--wpa-line-focus);
+	outline-offset: 2px;
 }
 
-.actions {
-    gap: 1rem;
+/* Header: a solid bar on every page and at every scroll position. */
+.page > header.header {
+	background-color: var(--cb-nav-bg);
+	border-bottom-color: var(--sl-color-hairline);
 }
 
-.actions a {
-    text-decoration: none;
-    font-weight: 600;
-    border: none;
+/* The one exception: the home page hero at the top (Head.astro sets data-at-top), where the bar is bare over the hero. */
+html[data-has-hero] .page > header.header {
+	transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.actions .minimal {
-    border-radius: 9999px;
-    padding-left: 18px;
-    padding-right: 18px;
-}
-
-.actions .minimal:hover {
-    background: #afdbf5;
-}
-
-.actions .primary {
-    background: #851aff;
-}
-
-.actions .primary:hover {
-    background: #6610cc;
-}
-
-:root[data-theme="dark"] .actions .minimal {
-    background: color-mix(in srgb, #0f172a 72%, #1f2b4d 28%);
-    border-color: color-mix(in srgb, #a152ff 28%, transparent);
-    color: #dbe5ff;
-}
-
-:root[data-theme="dark"] .actions .minimal:hover {
-    background: color-mix(in srgb, #1d2b57 70%, #c592ff 30%);
-    color: #ffffff;
-}
-
-:root[data-theme="dark"] .actions .primary {
-    background: #a152ff;
-    border-color: #b87aff;
-    color: #ffffff;
-}
-
-:root[data-theme="dark"] .actions .primary:hover {
-    background: #c592ff;
-    border-color: #d7b3ff;
-}
-
-/* Scrollbar Dimensions - Chrome, Edge, Safari */
-::-webkit-scrollbar {
-    width: 6px;
-    /* Slimmer for modern look */
-    height: 6px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-    /* solid black background */
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1;
-    /* Slate 300 - Subtle grey */
-    border-radius: 99px;
-    /* Pill shape */
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background-color: #94a3b8;
-    /* Slate 400 - Darker on hover */
-}
-
-/* Firefox */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: #cbd5e1;
-}
-
-/* Optional: Add a subtle track background for Firefox */
-::-webkit-scrollbar-track {
-    background: #000;
-    backdrop-filter: blur(4px);
-}
-
-@keyframes license-hero-floating {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-2.2rem);
-    }
-}
-
-[data-has-hero] .sl-container {
-    max-width: 1180px;
-}
-
-[data-has-hero] .hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(2rem, 6vw, 5rem);
-    position: relative;
-    isolation: isolate;
-    align-items: center;
-}
-
-html[data-has-hero] body {
-    overflow-x: hidden;
-}
-
-[data-has-hero] .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: calc(-1 * var(--sl-nav-height)) calc(50% - 50vw) -2rem;
-    background: #dee0ff;
-    background: var(--license-hero-gradient);
-    pointer-events: none;
-}
-
-[data-has-hero] .hero img {
-    margin-top: clamp(1.5rem, 5vw, 3rem);
-    animation-name: license-hero-floating !important;
-    animation-duration: 4s !important;
-    animation-timing-function: ease-in-out !important;
-    animation-iteration-count: infinite !important;
-    filter: drop-shadow(0 28px 60px rgba(87, 101, 242, 0.28));
-    transition:
-        filter 0.4s ease,
-        transform 0.4s ease;
-    will-change: transform, filter;
-}
-
-@media (min-width: 50rem) {
-    [data-has-hero] .hero img {
-        margin-top: 0;
-    }
-}
-
-/* ── Light mode hover ── */
-[data-has-hero] .hero img:hover {
-    filter: drop-shadow(0 8px 24px rgba(87, 101, 242, 0.34)) drop-shadow(0 32px 76px rgba(87, 101, 242, 0.46));
-    transform: translateY(-0.5rem) !important;
-}
-
-/* ── Dark mode base: 4-layer opacity ramp ── */
-:root[data-theme="dark"] [data-has-hero] .hero img {
-    filter: drop-shadow(0 4px 16px rgba(88, 101, 242, 0.08)) drop-shadow(0 8px 32px rgba(88, 101, 242, 0.1)) drop-shadow(0 16px 56px rgba(88, 101, 242, 0.1)) drop-shadow(0 24px 80px rgba(88, 101, 242, 0.07));
-}
-
-/* ── Dark mode hover: same layer count, stepped up evenly ── */
-:root[data-theme="dark"] [data-has-hero] .hero img:hover {
-    filter: drop-shadow(0 4px 16px rgba(88, 101, 242, 0.14)) drop-shadow(0 8px 36px rgba(88, 101, 242, 0.2)) drop-shadow(0 18px 64px rgba(88, 101, 242, 0.24)) drop-shadow(0 28px 100px rgba(88, 101, 242, 0.16));
-    transform: translateY(-0.5rem) !important;
-}
-
-[data-has-hero] [data-page-title] {
-    min-width: 0;
-    white-space: normal;
-    word-break: break-word;
-}
-
-:root {
-    --sl-hue-accent: 268;
-    --sl-color-accent: #851aff;
-    --license-nav-bg: color-mix(in srgb,
-            var(--sl-color-bg-nav) 76%,
-            transparent);
-    --license-nav-border: color-mix(in srgb,
-            var(--sl-color-hairline-shade) 72%,
-            transparent);
-    --license-hero-gradient: linear-gradient(176deg,
-            rgba(222, 224, 255, 1) 0%,
-            rgba(255, 255, 255, 1) 50%,
-            rgba(255, 255, 255, 1) 100%);
-    --license-hero-shadow: drop-shadow(0 28px 60px color-mix(in srgb, #851aff 28%, transparent));
-    --license-hero-shadow-hover: drop-shadow(0 32px 76px color-mix(in srgb, #851aff 46%, transparent)) drop-shadow(0 10px 24px color-mix(in srgb, #851aff 34%, transparent));
-}
-
-:root[data-theme="light"] {
-    --license-nav-bg: color-mix(in srgb, #fff 70%, transparent);
-    --license-nav-border: color-mix(in srgb, #0f172a 12%, transparent);
-}
-
-:root[data-theme="dark"] {
-    --license-nav-bg: color-mix(in srgb, #0f111a 64%, transparent);
-    --license-nav-border: color-mix(in srgb, #fff 10%, transparent);
-    --license-hero-gradient: linear-gradient(176deg,
-            color-mix(in srgb, #851aff 28%, var(--sl-color-bg) 72%) 0%,
-            var(--sl-color-bg) 56%,
-            var(--sl-color-bg) 100%);
-    --license-hero-shadow: drop-shadow(0 24px 48px rgba(88, 101, 242, 0.18));
-    --license-hero-shadow-hover: drop-shadow(0 28px 64px rgba(88, 101, 242, 0.32)) drop-shadow(0 8px 20px rgba(88, 101, 242, 0.22));
-}
-
-/* ── Standard Docs Page Layout (Non-Index) ── */
-:root:not([data-has-hero]) {
-    --sl-content-width: 62rem;
-    /* ~992px */
-}
-
-@media (min-width: 72rem) {
-    :root:not([data-has-hero]) .right-sidebar {
-        --sl-sidebar-width: 15rem;
-        /* Reduced from 18.75rem to give more room to content */
-    }
-}
-
-.page>header.header {
-    background-color: var(--license-nav-bg);
-    border-bottom-color: var(--license-nav-border);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+html[data-has-hero][data-at-top] .page > header.header {
+	background-color: transparent;
+	border-bottom-color: transparent;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-    .page>header.header {
-        background-color: var(--sl-color-bg-nav);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
+	html:not([data-has-hero][data-at-top]) .page > header.header {
+		background-color: var(--sl-color-bg-nav);
+	}
 }
 
-.license-footer {
-    display: grid;
-    gap: 1.5rem;
-    justify-items: center;
-    margin-top: clamp(3rem, 8vw, 6rem);
-    padding: clamp(3rem, 8vw, 5rem) 1.5rem;
-    border-top: 1px solid var(--sl-color-gray-6);
-    text-align: center;
+/* The open mobile menu covers the page; the Page tools button must not sit on top of it. */
+body[data-mobile-menu-expanded] .page-tools-m {
+	display: none;
 }
 
-:root[data-theme="dark"] .license-footer {
-    border-top-color: color-mix(in srgb,
-            var(--sl-color-gray-6) 60%,
-            transparent);
+/* Mobile "On this page" row: leave room on the right for the Markdown control (PageTools.astro, mobile variant). */
+@media (max-width: 71.99rem) {
+	#starlight__mobile-toc > summary {
+		padding-inline-end: 10.5rem;
+	}
+}
+/* The control is icon only under 375px, so it needs less room. */
+@media (max-width: 23.4374rem) {
+	#starlight__mobile-toc > summary {
+		padding-inline-end: 6rem;
+	}
 }
 
-.license-footer-inner {
-    display: grid;
-    gap: 1.25rem;
-    width: 100%;
-    max-width: 64rem;
+/* Mobile "On this page" toggle: hover, open and keyboard focus change the fill only; the border never changes
+   (matches the Page tools button in PageTools.astro). */
+#starlight__mobile-toc > summary:focus-visible {
+	outline: none;
+}
+#starlight__mobile-toc .toggle:hover {
+	border-color: var(--sl-color-gray-5);
+	background-color: var(--sl-color-gray-6);
+}
+#starlight__mobile-toc[open] .toggle,
+#starlight__mobile-toc > summary:focus-visible .toggle {
+	border-color: var(--sl-color-gray-5);
+	background-color: var(--sl-color-gray-5);
 }
 
-.license-footer-brand {
-    display: grid;
-    gap: 0.75rem;
-    justify-items: center;
+/* Standard pages: a slightly wider column and a narrower right rail. */
+:root:not([data-has-hero]) {
+	--sl-content-width: 62rem;
 }
 
-.license-footer-kicker {
-    margin: 0;
-    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 0.875rem);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sl-color-text-accent);
-    opacity: 0.8;
+@media (min-width: 72rem) {
+	:root:not([data-has-hero]) .right-sidebar {
+		--sl-sidebar-width: 15rem;
+	}
 }
 
-.license-footer-logo {
-    display: inline-block;
-    transition:
-        transform 0.3s ease,
-        opacity 0.3s ease;
+/* No rule under the page title. */
+.content-panel + .content-panel {
+	border-top: 0;
 }
 
-.license-footer-logo:hover {
-    transform: scale(1.02);
-    opacity: 0.9;
-    text-decoration: none;
+/* The right sidebar (on this page): no divider, and some room on its left, between the content and the list. */
+.right-sidebar {
+	border-inline-start: 0;
 }
 
-.license-footer-logo img {
-    width: min(280px, 78vw);
-    height: auto;
-    filter: drop-shadow(0 4px 12px rgba(88, 101, 242, 0.15));
+.right-sidebar-panel {
+	padding-inline-start: 2.5rem;
 }
 
-:root[data-theme="dark"] .license-footer-logo img {
-    filter: drop-shadow(0 4px 16px rgba(127, 140, 255, 0.25));
+/* Starlight 0.38 can size the rail narrower than its content, which pushes it off the screen. */
+@media (min-width: 72rem) {
+	.right-sidebar .page-tools {
+		padding-inline-start: 2.5rem;
+	}
+
+	:root:not([data-has-hero]) .right-sidebar-container {
+		min-width: 17rem;
+	}
+
+	:root:not([data-has-hero]) .main-pane {
+		min-width: 0;
+	}
+
+	.right-sidebar .page-tools {
+		max-width: 17rem;
+	}
+
+	:root:not([data-has-hero]) .right-sidebar-panel .sl-container {
+		width: 13rem;
+	}
 }
 
-.license-footer-tagline {
-    margin: 0;
-    max-width: 52rem;
-    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-    line-height: 1.7;
-    color: var(--sl-color-gray-1);
-    font-weight: 400;
+/* Sidebar: flat on the page, the current page a soft accent chip. */
+.sidebar-pane {
+	background-color: var(--sl-color-bg);
+	border-inline-end: 0;
+	scrollbar-width: thin;
+	scrollbar-color: transparent transparent;
 }
 
-:root[data-theme="dark"] .license-footer-tagline {
-    color: color-mix(in srgb,
-            var(--sl-color-white) 85%,
-            var(--sl-color-gray-3));
+.sidebar-pane:hover {
+	scrollbar-color: var(--cb-scroll-thumb) transparent;
 }
 
-.license-footer-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.85rem;
-    width: 100%;
+.sidebar-content a {
+	border-radius: var(--wpa-r-md, 8px);
+}
+
+.sidebar-content a:hover {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+
+/* Landing hero */
+@keyframes cb-hero-floating {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-1.5rem);
+	}
+}
+
+[data-has-hero] .sl-container {
+	max-width: 1180px;
+}
+
+html[data-has-hero] body {
+	overflow-x: hidden;
+}
+
+[data-has-hero] .hero {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: clamp(2rem, 6vw, 5rem);
+	position: relative;
+	isolation: isolate;
+	align-items: center;
+}
+
+[data-has-hero] .hero::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	/* Reaches past the nav height so the page's top padding never leaves a bare strip behind the transparent header. */
+	inset: calc(-1 * (var(--sl-nav-height) + 4rem)) calc(50% - 50vw) -2rem;
+	background: var(--cb-hero-gradient);
+	pointer-events: none;
+}
+
+/* The hero's gradient reaches 2rem past the hero; lift the page content above it so it never covers the first line. */
+[data-has-hero] .sl-markdown-content {
+	position: relative;
+}
+
+[data-has-hero] .hero img {
+	/* A compact mark on phones so the headline and buttons show on the first screen. */
+	width: min(100%, 8rem);
+	margin-inline: auto;
+	margin-top: 1rem;
+	animation: cb-hero-floating 4s ease-in-out infinite;
+	filter: drop-shadow(0 28px 60px rgb(133 26 255 / 0.3)); /* the brand purple of the mark */
+	transition: filter 0.4s ease;
+}
+
+[data-has-hero] .hero img:hover {
+	filter: drop-shadow(0 32px 76px rgb(133 26 255 / 0.48));
 }
 
 @media (min-width: 50rem) {
-    .license-footer-meta {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
+	[data-has-hero] .hero {
+		grid-template-columns: 7fr 4fr;
+	}
+	[data-has-hero] .hero img {
+		width: min(100%, 16rem);
+		margin-top: 0;
+	}
 }
 
-.license-footer-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--sl-color-text-accent);
-    text-decoration: none;
-    background: color-mix(in srgb, var(--sl-color-bg-nav) 80%, transparent);
-    border: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 60%, transparent);
-    transition: all 0.2s ease;
+[data-has-hero] [data-page-title] {
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
-.license-footer-link:hover {
-    color: #fff;
-    background: var(--sl-color-accent);
-    border-color: var(--sl-color-accent);
-    text-decoration: none;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
+/* Hero buttons */
+.actions {
+	gap: 1rem;
 }
 
-:root[data-theme="dark"] .license-footer-link {
-    background: color-mix(in srgb, var(--sl-color-bg-nav) 70%, #1f2b4d);
-    border-color: color-mix(in srgb, var(--sl-color-gray-4) 40%, transparent);
-    color: color-mix(in srgb,
-            var(--sl-color-white) 80%,
-            var(--sl-color-gray-2));
+.actions .sl-link-button {
+	font-weight: 600;
+	border-radius: var(--wpa-r-pill, 9999px);
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-:root[data-theme="dark"] .license-footer-link:hover {
-    background: var(--sl-color-accent);
-    border-color: var(--sl-color-accent);
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--sl-color-accent) 40%, transparent);
+.actions .sl-link-button.primary {
+	background: var(--wpa-primary);
+	border-color: var(--wpa-primary);
+	color: var(--wpa-fg-on-primary);
 }
 
-.license-footer-divider {
-    width: 1px;
-    height: 1.25rem;
-    background: var(--sl-color-gray-5);
+.actions .sl-link-button.primary:hover {
+	background: var(--wpa-primary-hover);
+	border-color: var(--wpa-primary-hover);
+	box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--wpa-primary) 55%, transparent);
 }
 
-:root[data-theme="dark"] .license-footer-divider {
-    background: color-mix(in srgb, var(--sl-color-gray-4) 50%, transparent);
+.actions .sl-link-button.minimal {
+	background: var(--cb-soft-bg);
+	border-color: transparent;
+	color: var(--sl-color-text-accent);
+	padding-inline: 18px;
 }
 
-.license-footer-copyright {
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--sl-color-gray-2);
-    opacity: 0.7;
+.actions .sl-link-button.minimal:hover {
+	background: var(--cb-soft-bg-hover);
 }
 
-:root[data-theme="dark"] .license-footer-copyright {
-    color: color-mix(in srgb,
-            var(--sl-color-gray-2) 70%,
-            var(--sl-color-gray-3));
+/* Landing page sections: one rhythm, left-aligned large H2s. */
+[data-has-hero] .sl-markdown-content .sl-heading-wrapper:is(.level-h2) {
+	margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+[data-has-hero] .sl-markdown-content h2 {
+	font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+/* "What It Does" beside the playlist card; stacked below 64rem. */
+.sl-markdown-content .intro-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2rem;
+}
+
+.sl-markdown-content .intro-grid > * {
+	margin-top: 0;
+}
+
+@media (min-width: 64rem) {
+	.sl-markdown-content .intro-grid {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 3rem;
+		align-items: start;
+	}
+
+	/* The grid carries the section gap, so the card lines up with the heading. */
+	[data-has-hero] .sl-markdown-content .intro-grid {
+		margin-top: clamp(3.5rem, 7vw, 5.5rem);
+	}
+
+	[data-has-hero] .sl-markdown-content .intro-grid .sl-heading-wrapper.level-h2 {
+		margin-top: 0;
+	}
+}
+
+/* "How-to Guides": heading and "All guides" on the left, the rows on the right; stacked below 64rem. */
+.sl-markdown-content .guide-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+}
+
+.sl-markdown-content .guide-split > * {
+	margin-top: 0;
+}
+
+.sl-markdown-content .guide-split > .guide-all {
+	justify-self: center;
+}
+
+/* A full-width tinted band behind the section; the content stays in the page column. */
+[data-has-hero] .sl-markdown-content .guide-split {
+	position: relative;
+	isolation: isolate;
+	margin-top: clamp(3.5rem, 7vw, 5.5rem);
+	padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.sl-markdown-content .guide-split::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: 0 calc(50% - 50vw);
+	background: color-mix(in srgb, var(--cb-soft-bg) 45%, var(--sl-color-bg));
+	pointer-events: none;
+}
+
+[data-has-hero] .sl-markdown-content .guide-split .sl-heading-wrapper.level-h2 {
+	margin-top: 0;
+}
+
+/* The button and row hover use the band's own tint elsewhere, so they step off it here. */
+.sl-markdown-content .guide-split > .guide-all {
+	background: var(--sl-color-bg);
+}
+
+.sl-markdown-content .guide-split .guide-row:hover {
+	background: var(--cb-soft-bg);
+}
+
+@media (min-width: 64rem) {
+	.sl-markdown-content .guide-split {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		grid-template-rows: auto 1fr;
+		grid-template-areas: 'intro list' 'all list';
+		column-gap: 3rem;
+	}
+
+	.sl-markdown-content .guide-split > div {
+		grid-area: intro;
+	}
+
+	.sl-markdown-content .guide-split > .guide-list {
+		grid-area: list;
+	}
+
+	.sl-markdown-content .guide-split > .guide-all {
+		grid-area: all;
+		justify-self: start;
+		align-self: start;
+	}
+}
+
+/* "What It Does": a large lead, then normal text. */
+.sl-markdown-content .about p {
+	max-width: 46rem;
+}
+
+.sl-markdown-content .about p:first-of-type {
+	font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+	line-height: 1.5;
+	letter-spacing: -0.01em;
+	color: var(--sl-color-white);
+}
+
+/* How does it work: numbered step cards. */
+.sl-markdown-content .steps > ol {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.25rem;
+	list-style: none;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	counter-reset: step;
 }
 
 @media (min-width: 50rem) {
-    [data-has-hero] .hero {
-        grid-template-columns: 7fr 4fr;
-    }
+	.sl-markdown-content .steps > ol {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
-.license-center-cta {
-    display: flex;
-    justify-content: center;
-    margin-top: clamp(2rem, 6vw, 4rem);
+@media (min-width: 64rem) {
+	.sl-markdown-content .steps > ol {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
 }
 
-.license-center-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.65rem 1.1rem;
-    border-radius: 0.5rem;
-    background: #851aff;
-    color: #fff;
-    font-weight: 700;
-    text-decoration: none;
+.sl-markdown-content .steps > ol > li {
+	counter-increment: step;
+	position: relative;
+	margin: 0;
+	padding: 1.75rem;
+	border-radius: var(--wpa-r-xl, 18px);
+	background: var(--cb-soft-bg);
+	color: var(--sl-color-gray-2);
+	line-height: 1.55;
+	transition: transform 350ms ease-out, background-color 350ms ease-out, box-shadow 350ms ease-out;
 }
 
-.license-center-button:hover {
-    background: color-mix(in srgb, #851aff 88%, #000);
-    color: #fff;
+.sl-markdown-content .steps > ol > li::before {
+	content: counter(step);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	margin-bottom: 1rem;
+	border-radius: 50%;
+	background: var(--wpa-primary);
+	color: var(--wpa-fg-on-primary);
+	font-size: 1.125rem;
+	font-weight: 700;
+	transition: box-shadow 350ms ease-out;
 }
 
-.license-center-button-outlined {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.65rem 1.1rem;
-    border-radius: 0.5rem;
-    border: 1px solid #851aff;
-    font-weight: 700;
-    text-decoration: none;
+.sl-markdown-content .steps > ol > li strong {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: 1.1875rem;
+	color: var(--sl-color-white);
 }
 
-.license-center-button-outlined:hover {
-    background: color-mix(in srgb, #851aff 88%, #000);
-    color: #fff;
+@keyframes cb-step-pulse {
+	0% {
+		transform: scale(1);
+	}
+	45% {
+		transform: scale(1.18);
+	}
+	100% {
+		transform: scale(1.08);
+	}
 }
 
+@media (hover: hover) {
+	.sl-markdown-content .steps > ol > li:hover {
+		transform: translateY(-4px);
+		background: var(--cb-soft-bg-hover);
+		box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--wpa-primary) 38%, transparent);
+	}
+
+	.sl-markdown-content .steps > ol > li:hover::before {
+		animation: cb-step-pulse 500ms ease-out forwards;
+		box-shadow: 0 0 0 6px color-mix(in srgb, var(--wpa-primary) 20%, transparent);
+	}
+}
+
+/* Questions: a soft accordion. */
+.sl-markdown-content details {
+	margin-top: 0.6rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--wpa-r-lg, 14px);
+	background: transparent;
+	transition: background-color 0.15s ease;
+}
+
+.sl-markdown-content details:hover,
+.sl-markdown-content details[open] {
+	background: var(--cb-soft-bg);
+}
+
+.sl-markdown-content details > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--wpa-r-lg, 14px);
+	cursor: pointer;
+	list-style: none;
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.sl-markdown-content details > summary::marker {
+	content: '';
+}
+
+/* Starlight draws its own leading chevron; this page uses the trailing one below. */
+.sl-markdown-content details > summary::before {
+	display: none;
+}
+
+.sl-markdown-content details > summary::after {
+	content: '';
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	background-color: var(--sl-color-text-accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform 0.2s ease;
+}
+
+.sl-markdown-content details[open] > summary::after {
+	transform: rotate(90deg);
+}
+
+.sl-markdown-content details > :not(summary) {
+	margin: 0;
+	padding: 0 1.25rem 1.1rem;
+	max-width: 46rem;
+	color: var(--sl-color-gray-2);
+}
+
+/* Closing call-to-action band. */
+.cta-band {
+	display: flex;
+	justify-content: center;
+	margin-top: clamp(3.5rem, 7vw, 5.5rem);
+	padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+	border-radius: var(--wpa-r-xl, 18px);
+	background: var(--cb-soft-bg);
+}
+
+.cta-band .actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.cta-band .actions .sl-link-button.minimal {
+	background: var(--sl-color-bg);
+}
+
+.cta-band .actions .sl-link-button.minimal:hover {
+	background: var(--sl-color-gray-6);
+}
+
+/* Landing cards: a plain responsive grid. */
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+	gap: 1.25rem;
+	margin-top: 1.5rem;
+}
+
+/* Four cards sit four, two or one to a row, never three and one. */
+.card-grid:has(> :nth-child(4):last-child) {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+	.card-grid:has(> :nth-child(4):last-child) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 68rem) {
+	.card-grid:has(> :nth-child(4):last-child) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* Pagination: borderless chevron cards on a light accent fill, a little deeper on hover. */
+.pagination-links a:hover {
+	background: var(--cb-soft-bg-hover);
+	text-decoration: none;
+}
+
+/* Slim scrollbars. */
+* {
+	scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--cb-scroll-thumb);
+	border-radius: 99px;
+}
+
+/* Phones: larger buttons and more air between blocks. */
+@media (max-width: 39.99rem) {
+	:root {
+		--sl-content-pad-x: 1.5rem;
+	}
+
+	.actions {
+		gap: 1.25rem;
+	}
+
+	.actions .sl-link-button {
+		min-height: 3.25rem;
+		padding: 0.85rem 1.75rem;
+		font-size: 1.0625rem;
+	}
+
+	.actions .sl-link-button.minimal {
+		padding-inline: 1.75rem;
+	}
+
+	[data-has-hero] .hero {
+		gap: 2.5rem;
+	}
+
+	[data-has-hero] .sl-markdown-content .sl-heading-wrapper:is(.level-h2) {
+		margin-top: 4.5rem;
+	}
+
+	.card-grid {
+		gap: 1.75rem;
+		margin-top: 2rem;
+	}
+
+	.sl-markdown-content .steps > ol {
+		gap: 1.75rem;
+		margin-top: 2rem;
+	}
+
+	.sl-markdown-content .steps > ol > li {
+		padding: 2rem 1.75rem;
+	}
+
+	.sl-markdown-content details {
+		margin-top: 0.85rem;
+	}
+
+	.sl-markdown-content details > summary {
+		padding: 1.15rem 1.25rem;
+	}
+
+	[data-has-hero] .sl-markdown-content .guide-split {
+		margin-top: 4.5rem;
+	}
+
+	.cta-band {
+		margin-top: 4.5rem;
+		padding: 3rem 1.5rem;
+	}
+
+	/* Hero and closing band: buttons stacked, each the full width. */
+	.hero .actions,
+	.cta-band .actions {
+		flex-direction: column;
+		align-items: stretch;
+		align-self: stretch;
+		gap: 1rem;
+		width: 100%;
+	}
+
+	.hero .actions > *,
+	.cta-band .actions > * {
+		margin: 0;
+	}
+
+	.hero .actions .sl-link-button,
+	.cta-band .actions .sl-link-button {
+		justify-content: center;
+	}
+
+	.cta-band .actions .sl-link-button {
+		min-height: 3.75rem;
+		font-size: 1.125rem;
+	}
+
+	.pagination-links {
+		gap: 1.25rem;
+	}
+}
+
+/* 404 page (src/content/docs/404.mdx). */
 .license-404-mark-wrap {
     position: relative;
     display: grid;
@@ -563,29 +820,27 @@ html[data-has-hero] body {
     box-shadow: 0 16px 28px rgba(88, 101, 242, 0.14);
 }
 
-:root[data-theme="dark"] .wpanchor-bay-logo {
-    filter: invert(100%) hue-rotate(180deg);
+/* The home page has no sidebar, so phones get no menu: keep the header icons and theme switch visible there. */
+@media (max-width: 49.999rem) {
+	html:not([data-has-sidebar]) header .right-group {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		justify-content: flex-end;
+	}
 }
 
-.pagination-links a {
-    background-color: #e0ffff;
-    border: 1px solid #afdbf5;
-    box-shadow: none;
-    text-decoration: none;
+/* Narrow phones: make room so the logo is not clipped. */
+@media (max-width: 25rem) {
+	html:not([data-has-sidebar]) header .docs-badge {
+		display: none;
+	}
 }
-
-.pagination-links a:hover {
-    background-color: #b2ffff;
-    box-shadow: var(--sl-shadow-md);
-}
-
-:root[data-theme="dark"] .pagination-links a {
-    background-color: color-mix(in srgb, #0f172a 70%, #1f2b4d 30%);
-    border-color: color-mix(in srgb, #a152ff 20%, transparent);
-    color: var(--sl-color-white);
-}
-
-:root[data-theme="dark"] .pagination-links a:hover {
-    background-color: color-mix(in srgb, #1d2b57 70%, #c592ff 30%);
-    border-color: color-mix(in srgb, #c592ff 40%, transparent);
+@media (max-width: 22.5rem) {
+	html:not([data-has-sidebar]) header .right-group {
+		gap: 0.25rem;
+	}
+	html:not([data-has-sidebar]) header a.custom-social-link {
+		display: none;
+	}
 }

@@ -33,6 +33,23 @@ description: A concise SEO-friendly description of this page.
 
 For the homepage, include complete OpenGraph and Twitter metadata in the `head:` frontmatter block.
 
+### How-to guides
+
+A page in `src/content/docs/how-to/` also needs a `guide` block. The home page shows the four newest guides by `added`, and `/cartbay/how-to/` lists them all. The build fails without the block.
+
+````yaml
+guide:
+  added: 2026-12-28T15:00:00+06:00
+  label: Send only the first reminder
+  summary: Send one cart reminder instead of three.
+````
+
+Also add the new page to the How-to guides group in the `astro.config.mjs` sidebar.
+
+### Roadmap
+
+The page at `/cartbay/roadmap/` is a timeline by stage (`RoadmapStage`), and its cards come from `src/lib/roadmap.ts`. When something ships, set its row to `shipped` there; it then moves under Latest. Keep the list in step with the public roadmap on wpanchorbay.com, and tag `pro` only what needs CartBay Pro.
+
 ---
 
 ## 3. Markdown vs MDX
@@ -215,3 +232,13 @@ Placement:
 Do **not** badge free features. When in doubt about whether something is Free or Pro, check the plugin code —
 never guess.
 
+
+---
+
+## Share image (Open Graph)
+
+Every documentation site shows its own share image, never the general WPAnchorBay one.
+
+- One 1200x630 PNG in `public/assets/`, with the product icon, the product name, "Documentation" and a one line description.
+- Every page sets `og:image` (absolute URL), `og:image:alt`, `og:image:width`, `og:image:height`, `twitter:card` (`summary_large_image`) and `twitter:image`, from one shared source, not page by page.
+- After a build, check that each HTML page in `dist/` has exactly one `og:image` and that it points to the product image.

@@ -1,0 +1,152 @@
+/*
+ * Starlight's colours, fonts and shadows point at the roles in tokens.css, which switch with the theme.
+ * Unlayered, so it wins over Starlight's layered defaults.
+ */
+:root {
+	/* Text and surfaces. Starlight's scale runs from "white" (strongest text) to "black" (page background). */
+	--sl-color-white: var(--wpa-fg);
+	--sl-color-gray-1: var(--wpa-fg);
+	--sl-color-gray-2: var(--wpa-fg);
+	--sl-color-gray-3: var(--wpa-fg-muted);
+	--sl-color-gray-4: var(--wpa-line-control);
+	--sl-color-gray-5: var(--wpa-line-strong);
+	--sl-color-gray-6: var(--wpa-bg-muted);
+	--sl-color-gray-7: var(--wpa-bg-subtle);
+	--sl-color-black: var(--wpa-bg-surface);
+
+	--sl-color-text: var(--wpa-fg);
+	--sl-color-text-accent: var(--wpa-fg-link);
+	--sl-color-text-invert: var(--wpa-fg-inverse);
+	--sl-color-bg: var(--wpa-bg-surface);
+	--sl-color-bg-nav: var(--wpa-bg-subtle);
+	--sl-color-bg-sidebar: var(--wpa-bg-subtle);
+	--sl-color-bg-inline-code: var(--wpa-bg-muted);
+	--sl-color-bg-accent: var(--wpa-primary);
+	--sl-color-hairline-light: var(--wpa-line);
+	--sl-color-hairline: var(--wpa-line);
+	--sl-color-hairline-shade: var(--wpa-line-strong);
+	--sl-color-backdrop-overlay: var(--wpa-bg-backdrop);
+
+	/* The brand: CartBay purple. */
+	--sl-color-accent-low: var(--wpa-bg-accent-soft);
+	/* Soft fill for the secondary buttons, pager links and footer controls: the accent tint with a touch of the accent, and a
+	   little more on hover. Follows the theme, so it is readable in both. */
+	--cb-soft-bg: color-mix(in srgb, var(--wpa-bg-accent-soft) 94%, var(--wpa-primary) 6%);
+	--cb-soft-bg-hover: color-mix(in srgb, var(--wpa-bg-accent-soft) 88%, var(--wpa-primary) 12%);
+	--sl-color-accent: var(--wpa-primary);
+	--sl-color-accent-high: var(--wpa-fg-accent);
+
+	/* Asides and badges use Starlight's named hues: note (blue), tip (purple), caution (orange), danger (red). */
+	--sl-color-blue-low: var(--wpa-tone-info-bg);
+	--sl-color-blue: var(--wpa-tone-info-icon);
+	--sl-color-blue-high: var(--wpa-tone-info-fg);
+	--sl-color-purple-low: var(--wpa-bg-accent-soft);
+	--sl-color-purple: var(--wpa-accent);
+	--sl-color-purple-high: var(--wpa-fg-accent);
+	--sl-color-green-low: var(--wpa-tone-success-bg);
+	--sl-color-green: var(--wpa-tone-success-icon);
+	--sl-color-green-high: var(--wpa-tone-success-fg);
+	--sl-color-orange-low: var(--wpa-tone-warning-bg);
+	--sl-color-orange: var(--wpa-tone-warning-icon);
+	--sl-color-orange-high: var(--wpa-tone-warning-fg);
+	--sl-color-red-low: var(--wpa-tone-danger-bg);
+	--sl-color-red: var(--wpa-tone-danger-icon);
+	--sl-color-red-high: var(--wpa-tone-danger-fg);
+
+	--sl-shadow-sm: var(--wpa-elev-1);
+	--sl-shadow-md: var(--wpa-elev-1);
+	--sl-shadow-lg: var(--wpa-elev-2);
+
+	/* Type: Inter and JetBrains Mono. Reading sizes stay Starlight's (16px body): this is long-form text, not an
+	   admin table. */
+	--sl-font: var(--wpa-type-family);
+	--sl-font-mono: var(--wpa-type-family-mono);
+}
+
+body {
+	font-feature-settings: var(--wpa-type-features);
+	font-optical-sizing: auto;
+}
+
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top {
+	font-weight: var(--wpa-type-w-semibold);
+	letter-spacing: var(--wpa-type-title-track);
+}
+
+.sl-markdown-content :is(table, pre, .expressive-code .frame) {
+	border-radius: var(--wpa-r-md);
+}
+
+.sl-markdown-content code:not(pre code) {
+	border-radius: var(--wpa-r-xs);
+}
+
+:focus-visible {
+	outline-color: var(--wpa-line-focus);
+}
+
+/* Phone menu button: a plain, larger hamburger (and close) icon with no circle, fill or shadow. The search button beside it
+   gets the same box and icon size, and both are centred on the navbar. */
+@media (max-width: 49.99rem) {
+	starlight-menu-button button {
+		top: calc((var(--sl-nav-height) - 2.75rem) / 2 - 0.5px); /* the header content sits 1px short of the nav height (its border) */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		font-size: 1.75rem;
+		color: var(--sl-color-white);
+		background: none;
+		box-shadow: none;
+		border-radius: var(--wpa-r-md);
+	}
+	starlight-menu-button button:focus-visible {
+		outline: none;
+		background-color: var(--sl-color-gray-6);
+	}
+	site-search button[data-open-modal] {
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		font-size: 1.75rem;
+		border-radius: var(--wpa-r-md);
+	}
+	site-search button[data-open-modal]:hover {
+		background-color: var(--sl-color-gray-6);
+	}
+	site-search button[data-open-modal]:focus-visible {
+		outline: none;
+		background-color: var(--sl-color-gray-6);
+	}
+}
+
+/* The search box sits in the middle of the header, wider than Starlight's 22rem. Equal side columns keep it centred. */
+@media (min-width: 50rem) {
+	header.header .header {
+		grid-template-columns: minmax(14rem, 1fr) minmax(0, 34rem) minmax(14rem, 1fr);
+	}
+	header.header .header > .right-group {
+		justify-self: end;
+	}
+	site-search button[data-open-modal] {
+		max-width: 34rem;
+	}
+}
+
+/* The search dialog's scrim is a flat tint, never a blur. */
+dialog::backdrop {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* Form fields show focus with their border, not a ring. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+	outline: none;
+	border-color: var(--wpa-line-focus);
+}

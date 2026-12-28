@@ -1,0 +1,447 @@
+/*
+ * WPAnchorBay design tokens (v2) for Starlight: colour, type, space, radius, elevation and motion.
+ * The "indigo" primitives hold CartBay purple (#851aff); the roles point at them.
+ */
+
+:root {
+
+	--wpa-slate-0: #ffffff;
+	--wpa-slate-25: #fafbfd;
+	--wpa-slate-50: #f3f6fb;
+	--wpa-slate-100: #ebeff6;
+	--wpa-slate-150: #e1e6ef;
+	--wpa-slate-200: #d3d9e5;
+	--wpa-slate-300: #b5bece;
+	--wpa-slate-350: #a6b0c2;
+	--wpa-slate-400: #8e99ad;
+	--wpa-slate-450: #7a879c;
+	--wpa-slate-500: #69758a;
+	--wpa-slate-550: #57657e;
+	--wpa-slate-600: #475670;
+	--wpa-slate-700: #31405b;
+	--wpa-slate-750: #323c4f;
+	--wpa-slate-800: #232d3e;
+	--wpa-slate-850: #1c2536;
+	--wpa-slate-875: #151d2d;
+	--wpa-slate-900: #121a29;
+	--wpa-slate-925: #0e1624;
+	--wpa-slate-950: #080e1a;
+
+	--wpa-navy-800: #1d2d4b;
+	--wpa-navy-900: #0f1f3e;
+
+	--wpa-indigo-50: #f7f2ff;
+	--wpa-indigo-100: #eee3ff;
+	--wpa-indigo-200: #ddc6ff;
+	--wpa-indigo-300: #c592ff;
+	--wpa-indigo-400: #a152ff;
+	--wpa-indigo-500: #9538ff;
+	--wpa-indigo-550: #8a24ff;
+	--wpa-indigo-600: #851aff;
+	--wpa-indigo-700: #6610cc;
+	--wpa-indigo-800: #500da0;
+	--wpa-indigo-d-selected: #271449;
+	--wpa-indigo-d-soft: #2b1757;
+	--wpa-indigo-d-focus: #3a2070;
+
+	--wpa-blue-50: #ecf6fe;
+	--wpa-blue-200: #aadbff;
+	--wpa-blue-300: #81c6f7;
+	--wpa-blue-500: #0a8fd1;
+	--wpa-blue-600: #0173aa;
+	--wpa-blue-700: #005b88;
+
+	--wpa-teal-50: #e8faef;
+	--wpa-teal-200: #ace3c4;
+	--wpa-teal-300: #88d0aa;
+	--wpa-teal-500: #239d6a;
+	--wpa-teal-600: #028053;
+	--wpa-teal-700: #046641;
+
+	--wpa-amber-50: #fef2e8;
+	--wpa-amber-200: #fcc99c;
+	--wpa-amber-300: #efae75;
+	--wpa-amber-500: #c16f03;
+	--wpa-amber-600: #9c5904;
+	--wpa-amber-700: #7d4600;
+
+	--wpa-red-50: #fef1f0;
+	--wpa-red-100: #fddcd9;
+	--wpa-red-200: #fec4be;
+	--wpa-red-300: #ffa098;
+	--wpa-red-500: #e64343;
+	--wpa-red-600: #c2272d;
+	--wpa-red-700: #9e141e;
+
+	--wpa-blue-d-fill: #0d2940;
+	--wpa-blue-d-line: #0c4669;
+	--wpa-teal-d-fill: #112c2f;
+	--wpa-teal-d-line: #164c40;
+	--wpa-amber-d-fill: #2b241f;
+	--wpa-amber-d-line: #563a17;
+	--wpa-red-d-fill: #311d29;
+	--wpa-red-d-line: #642830;
+	--wpa-red-d-field: #4a2430;
+	--wpa-red-d-field-focus: #5c2c3a;
+
+	--wpa-viz-l-1: #5752f1;
+	--wpa-viz-l-2: #0d98a4;
+	--wpa-viz-l-3: #c06f0a;
+	--wpa-viz-l-4: #be409d;
+	--wpa-viz-l-5: #7f8002;
+	--wpa-viz-d-1: #737afc;
+	--wpa-viz-d-2: #13a5b2;
+	--wpa-viz-d-3: #ce7c22;
+	--wpa-viz-d-4: #cd5cac;
+	--wpa-viz-d-5: #979828;
+}
+
+:root {
+
+	--wpa-type-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+		'Noto Sans Arabic', 'Noto Sans Hebrew', 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+	--wpa-type-family-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+	--wpa-type-features: 'cv05' 1, 'cv08' 1;
+	--wpa-type-features-num: 'tnum' 1;
+
+	--wpa-type-family-figures: var(--wpa-type-family-mono);
+
+	--wpa-type-w-regular: 400;
+	--wpa-type-w-medium: 500;
+	--wpa-type-w-semibold: 600;
+	--wpa-type-w-heading: 650;
+
+	--wpa-type-caption-size: 12px;  --wpa-type-caption-lh: 16px;  --wpa-type-caption-track: 0;
+	--wpa-type-sm-size: 13px;       --wpa-type-sm-lh: 20px;       --wpa-type-sm-track: 0;
+	--wpa-type-body-size: 14px;     --wpa-type-body-lh: 22px;     --wpa-type-body-track: 0;
+	--wpa-type-lg-size: 15px;       --wpa-type-lg-lh: 22px;       --wpa-type-lg-track: -0.01em;
+	--wpa-type-title-size: 19px;    --wpa-type-title-lh: 26px;    --wpa-type-title-track: -0.015em;
+	--wpa-type-heading-size: 30px;  --wpa-type-heading-lh: 38px;  --wpa-type-heading-track: -0.024em;
+	--wpa-type-display-size: 28px;  --wpa-type-display-lh: 34px;  --wpa-type-display-track: -0.025em;
+	--wpa-type-mono-size: 13px;     --wpa-type-mono-lh: 20px;
+
+	--wpa-type-heading-size-phone: 24px; --wpa-type-heading-lh-phone: 30px;
+	--wpa-type-display-size-phone: 22px; --wpa-type-display-lh-phone: 28px;
+	--wpa-type-measure: 68ch;
+
+	--wpa-sp-0: 0;
+	--wpa-sp-2: 2px;
+	--wpa-sp-4: 4px;
+	--wpa-sp-6: 6px;
+	--wpa-sp-8: 8px;
+	--wpa-sp-12: 12px;
+	--wpa-sp-16: 16px;
+	--wpa-sp-20: 20px;
+	--wpa-sp-24: 24px;
+	--wpa-sp-32: 32px;
+	--wpa-sp-40: 40px;
+	--wpa-sp-48: 48px;
+	--wpa-sp-64: 64px;
+
+	--wpa-r-xs: 4px;
+	--wpa-r-sm: 6px;
+	--wpa-r-md: 8px;
+	--wpa-r-lg: 14px;
+	--wpa-r-xl: 18px;
+	--wpa-r-status: 6px;
+	--wpa-r-pill: 9999px;
+
+	--wpa-ctl-h-sm: 32px;
+	--wpa-ctl-h-md: 36px;
+	--wpa-ctl-h-lg: 40px;
+	--wpa-ctl-h-touch: 44px;
+	--wpa-ctl-px-sm: 10px;
+	--wpa-ctl-px-md: 14px;
+	--wpa-ctl-px-lg: 16px;
+	--wpa-icon-sm: 14px;
+	--wpa-icon-md: 16px;
+	--wpa-icon-lg: 20px;
+	--wpa-icon-xl: 32px;
+	--wpa-icon-stroke: 1.75;
+	--wpa-target-min: 24px;
+	--wpa-row-h: 58px;
+	--wpa-row-h-single: 48px;
+	--wpa-row-h-compact: 36px;
+
+	--wpa-dock-h: 60px;
+	--wpa-dock-filter: saturate(1.4) blur(12px);
+	--wpa-gutter: 32px;
+	--wpa-gap-section: 24px;
+	--wpa-gap-header: 36px;
+	--wpa-card-pad: 24px;
+	--wpa-card-pad-sm: 16px;
+	--wpa-page-max: 1600px;
+	--wpa-form-max: 880px;
+	--wpa-rail-w: 360px;
+	--wpa-subnav-w: 232px;
+	--wpa-drawer-w: 480px;
+	--wpa-drawer-w-wide: 640px;
+	--wpa-dialog-w-sm: 420px;
+	--wpa-dialog-w-md: 560px;
+	--wpa-dialog-w-lg: 760px;
+	--wpa-popover-w: 320px;
+	--wpa-menu-min-w: 200px;
+	--wpa-toast-w: 380px;
+	--wpa-search-w: 640px;
+
+	--wpa-wp-adminbar-h: 32px;
+	--wpa-wp-menu-w: 160px;
+
+	--wpa-bp-tablet: 600px;
+	--wpa-bp-laptop: 864px;
+	--wpa-bp-desktop: 1120px;
+	--wpa-bp-wide: 1280px;
+
+	--wpa-motion-dur-fast: 120ms;
+	--wpa-motion-dur-base: 180ms;
+	--wpa-motion-dur-slow: 260ms;
+	--wpa-motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--wpa-motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+	--wpa-motion-ease-std: cubic-bezier(0.2, 0, 0, 1);
+	--wpa-motion-shift: 6px;
+	--wpa-motion-shift-panel: 16px;
+
+	--wpa-z-raised: 1;
+	--wpa-z-sticky: 10;
+	--wpa-z-dock: 20;
+	--wpa-z-overlay: 100000;
+	--wpa-z-toast: 100100;
+	--wpa-z-tooltip: 100200;
+}
+
+:root,
+:root[data-theme='light'] {
+	color-scheme: light;
+
+	--wpa-bg-canvas: var(--wpa-slate-50);
+	--wpa-bg-surface: var(--wpa-slate-0);
+	--wpa-bg-subtle: var(--wpa-slate-25);
+	--wpa-bg-muted: var(--wpa-slate-100);
+	--wpa-bg-raised: var(--wpa-slate-0);
+	--wpa-bg-inverse: var(--wpa-navy-900);
+	--wpa-bg-selected: var(--wpa-indigo-50);
+	--wpa-bg-accent-soft: var(--wpa-indigo-50);
+	--wpa-bg-backdrop: rgb(15 31 62 / 0.42);
+	--wpa-bg-dialog-footer: var(--wpa-bg-subtle);
+	--wpa-bg-dock: color-mix(in srgb, var(--wpa-slate-0) 86%, transparent);
+
+	--wpa-bg-canvas-wash: linear-gradient(180deg, color-mix(in srgb, var(--wpa-indigo-100) 55%, var(--wpa-slate-50)) 0, var(--wpa-slate-50) 340px);
+	--wpa-bg-skeleton: var(--wpa-slate-100);
+	--wpa-bg-skeleton-shine: var(--wpa-slate-25);
+
+	--wpa-fg: var(--wpa-navy-900);
+	--wpa-fg-muted: var(--wpa-slate-550);
+	--wpa-fg-disabled: var(--wpa-slate-400);
+	--wpa-fg-inverse: var(--wpa-slate-50);
+	--wpa-fg-on-primary: var(--wpa-slate-0);
+	--wpa-fg-on-accent: var(--wpa-slate-0);
+	--wpa-fg-on-danger: var(--wpa-slate-0);
+	--wpa-fg-link: var(--wpa-indigo-600);
+	--wpa-fg-link-hover: var(--wpa-indigo-700);
+	--wpa-fg-accent: var(--wpa-indigo-700);
+
+	--wpa-line: var(--wpa-slate-150);
+	--wpa-line-strong: var(--wpa-slate-200);
+	--wpa-line-control: var(--wpa-slate-450);
+	--wpa-line-control-hover: var(--wpa-slate-550);
+	--wpa-line-selected: var(--wpa-indigo-500);
+	--wpa-line-focus: var(--wpa-indigo-500);
+
+	--wpa-bg-control: var(--wpa-slate-100);
+	--wpa-bg-control-hover: var(--wpa-slate-150);
+	--wpa-bg-control-active: var(--wpa-slate-200);
+	--wpa-bg-control-focus: var(--wpa-indigo-200);
+	--wpa-bg-control-disabled: var(--wpa-slate-50);
+	--wpa-bg-control-error: var(--wpa-red-100);
+	--wpa-bg-control-error-focus: var(--wpa-red-200);
+	--wpa-fg-placeholder: var(--wpa-slate-600);
+
+	--wpa-primary: var(--wpa-indigo-600);
+	--wpa-primary-hover: var(--wpa-indigo-700);
+	--wpa-primary-active: var(--wpa-indigo-800);
+
+	--wpa-primary-paint: linear-gradient(180deg, var(--wpa-indigo-550), var(--wpa-indigo-600));
+	--wpa-primary-paint-hover: linear-gradient(180deg, var(--wpa-indigo-600), var(--wpa-indigo-700));
+	--wpa-elev-primary: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(15 31 62 / 0.2), 0 4px 10px -4px rgb(133 26 255 / 0.55);
+	--wpa-elev-danger: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(15 31 62 / 0.2);
+	--wpa-elev-control: 0 1px 2px rgb(15 31 62 / 0.08);
+	--wpa-accent: var(--wpa-indigo-600);
+	--wpa-accent-hover: var(--wpa-indigo-700);
+	--wpa-danger-solid: var(--wpa-red-600);
+	--wpa-danger-solid-hover: var(--wpa-red-700);
+	--wpa-field-error-line: var(--wpa-red-600);
+
+	--wpa-tone-neutral-bg: var(--wpa-slate-100);
+	--wpa-tone-neutral-fg: var(--wpa-slate-700);
+	--wpa-tone-neutral-line: var(--wpa-slate-200);
+	--wpa-tone-neutral-icon: var(--wpa-slate-550);
+	--wpa-tone-info-bg: var(--wpa-blue-50);
+	--wpa-tone-info-fg: var(--wpa-blue-700);
+	--wpa-tone-info-line: var(--wpa-blue-200);
+	--wpa-tone-info-icon: var(--wpa-blue-600);
+	--wpa-tone-success-bg: var(--wpa-teal-50);
+	--wpa-tone-success-fg: var(--wpa-teal-700);
+	--wpa-tone-success-line: var(--wpa-teal-200);
+	--wpa-tone-success-icon: var(--wpa-teal-600);
+	--wpa-tone-warning-bg: var(--wpa-amber-50);
+	--wpa-tone-warning-fg: var(--wpa-amber-700);
+	--wpa-tone-warning-line: var(--wpa-amber-200);
+	--wpa-tone-warning-icon: var(--wpa-amber-600);
+	--wpa-tone-danger-bg: var(--wpa-red-50);
+	--wpa-tone-danger-fg: var(--wpa-red-700);
+	--wpa-tone-danger-line: var(--wpa-red-200);
+	--wpa-tone-danger-icon: var(--wpa-red-600);
+
+	--wpa-viz-1: var(--wpa-viz-l-1);
+	--wpa-viz-2: var(--wpa-viz-l-2);
+	--wpa-viz-3: var(--wpa-viz-l-3);
+	--wpa-viz-4: var(--wpa-viz-l-4);
+	--wpa-viz-5: var(--wpa-viz-l-5);
+	--wpa-viz-grid: var(--wpa-slate-150);
+	--wpa-viz-axis: var(--wpa-slate-200);
+	--wpa-viz-wash: 0.28;
+
+	--wpa-elev-0: none;
+	--wpa-elev-1: 0 0 0 1px rgb(15 31 62 / 0.06), 0 1px 2px rgb(15 31 62 / 0.05), 0 4px 12px -4px rgb(15 31 62 / 0.07);
+	--wpa-elev-1-hover: 0 0 0 1px rgb(15 31 62 / 0.08), 0 2px 4px rgb(15 31 62 / 0.06), 0 12px 28px -8px rgb(15 31 62 / 0.16);
+	--wpa-elev-dock: 0 0 0 1px rgb(15 31 62 / 0.07), 0 1px 2px rgb(15 31 62 / 0.04), 0 10px 30px -12px rgb(15 31 62 / 0.18);
+	--wpa-elev-2: 0 0 0 1px rgb(15 31 62 / 0.07), 0 6px 12px -4px rgb(15 31 62 / 0.10), 0 20px 40px -12px rgb(15 31 62 / 0.20);
+	--wpa-elev-3: 0 0 0 1px rgb(15 31 62 / 0.07), 0 12px 24px -8px rgb(15 31 62 / 0.18), 0 48px 96px -24px rgb(15 31 62 / 0.38);
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	--wpa-bg-canvas: var(--wpa-slate-950);
+	--wpa-bg-surface: var(--wpa-slate-925);
+	--wpa-bg-subtle: var(--wpa-slate-900);
+	--wpa-bg-muted: var(--wpa-slate-850);
+	--wpa-bg-raised: var(--wpa-slate-875);
+	--wpa-bg-inverse: var(--wpa-slate-50);
+	--wpa-bg-selected: var(--wpa-indigo-d-selected);
+	--wpa-bg-accent-soft: var(--wpa-indigo-d-soft);
+	--wpa-bg-backdrop: rgb(2 6 16 / 0.62);
+	--wpa-bg-dialog-footer: var(--wpa-bg-surface);
+	--wpa-bg-dock: color-mix(in srgb, var(--wpa-slate-925) 82%, transparent);
+
+	--wpa-bg-canvas-wash: radial-gradient(900px 320px at 18% -40px, color-mix(in srgb, var(--wpa-indigo-600) 22%, transparent), transparent 70%);
+	--wpa-bg-skeleton: var(--wpa-slate-850);
+	--wpa-bg-skeleton-shine: var(--wpa-slate-800);
+
+	--wpa-fg: var(--wpa-slate-50);
+	--wpa-fg-muted: var(--wpa-slate-350);
+	--wpa-fg-disabled: var(--wpa-slate-550);
+	--wpa-fg-inverse: var(--wpa-navy-900);
+	--wpa-fg-on-primary: var(--wpa-slate-0);
+	--wpa-fg-on-accent: var(--wpa-slate-950);
+	--wpa-fg-on-danger: var(--wpa-slate-0);
+	--wpa-fg-link: var(--wpa-indigo-300);
+	--wpa-fg-link-hover: var(--wpa-indigo-200);
+	--wpa-fg-accent: var(--wpa-indigo-300);
+
+	--wpa-line: var(--wpa-slate-800);
+	--wpa-line-strong: var(--wpa-slate-750);
+	--wpa-line-control: var(--wpa-slate-500);
+	--wpa-line-control-hover: var(--wpa-slate-400);
+	--wpa-line-selected: var(--wpa-indigo-400);
+	--wpa-line-focus: var(--wpa-indigo-300);
+
+	--wpa-bg-control: var(--wpa-slate-850);
+	--wpa-bg-control-hover: var(--wpa-slate-800);
+	--wpa-bg-control-active: var(--wpa-slate-750);
+	--wpa-bg-control-focus: var(--wpa-indigo-d-focus);
+	--wpa-bg-control-disabled: var(--wpa-slate-900);
+	--wpa-bg-control-error: var(--wpa-red-d-field);
+	--wpa-bg-control-error-focus: var(--wpa-red-d-field-focus);
+	--wpa-fg-placeholder: var(--wpa-slate-350);
+
+	--wpa-primary: var(--wpa-indigo-550);
+	--wpa-primary-hover: var(--wpa-indigo-600);
+	--wpa-primary-active: var(--wpa-indigo-700);
+	--wpa-primary-paint: linear-gradient(180deg, var(--wpa-indigo-550), var(--wpa-indigo-600));
+	--wpa-primary-paint-hover: linear-gradient(180deg, var(--wpa-indigo-600), var(--wpa-indigo-700));
+	--wpa-elev-primary: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 6px 18px -6px rgb(138 36 255 / 0.7);
+	--wpa-elev-danger: inset 0 1px 0 rgb(255 255 255 / 0.16);
+	--wpa-elev-control: inset 0 1px 0 rgb(255 255 255 / 0.04);
+	--wpa-accent: var(--wpa-indigo-400);
+	--wpa-accent-hover: var(--wpa-indigo-300);
+	--wpa-danger-solid: var(--wpa-red-600);
+	--wpa-danger-solid-hover: var(--wpa-red-700);
+	--wpa-field-error-line: var(--wpa-red-500);
+
+	--wpa-tone-neutral-bg: var(--wpa-slate-850);
+	--wpa-tone-neutral-fg: var(--wpa-slate-350);
+	--wpa-tone-neutral-line: var(--wpa-slate-750);
+	--wpa-tone-neutral-icon: var(--wpa-slate-350);
+	--wpa-tone-info-bg: var(--wpa-blue-d-fill);
+	--wpa-tone-info-fg: var(--wpa-blue-300);
+	--wpa-tone-info-line: var(--wpa-blue-d-line);
+	--wpa-tone-info-icon: var(--wpa-blue-300);
+	--wpa-tone-success-bg: var(--wpa-teal-d-fill);
+	--wpa-tone-success-fg: var(--wpa-teal-300);
+	--wpa-tone-success-line: var(--wpa-teal-d-line);
+	--wpa-tone-success-icon: var(--wpa-teal-300);
+	--wpa-tone-warning-bg: var(--wpa-amber-d-fill);
+	--wpa-tone-warning-fg: var(--wpa-amber-300);
+	--wpa-tone-warning-line: var(--wpa-amber-d-line);
+	--wpa-tone-warning-icon: var(--wpa-amber-300);
+	--wpa-tone-danger-bg: var(--wpa-red-d-fill);
+	--wpa-tone-danger-fg: var(--wpa-red-300);
+	--wpa-tone-danger-line: var(--wpa-red-d-line);
+	--wpa-tone-danger-icon: var(--wpa-red-300);
+
+	--wpa-viz-1: var(--wpa-viz-d-1);
+	--wpa-viz-2: var(--wpa-viz-d-2);
+	--wpa-viz-3: var(--wpa-viz-d-3);
+	--wpa-viz-4: var(--wpa-viz-d-4);
+	--wpa-viz-5: var(--wpa-viz-d-5);
+	--wpa-viz-grid: var(--wpa-slate-800);
+	--wpa-viz-axis: var(--wpa-slate-750);
+	--wpa-viz-wash: 0.32;
+
+	--wpa-elev-0: none;
+	--wpa-elev-1: 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 4px 16px -4px rgb(0 0 0 / 0.5);
+	--wpa-elev-1-hover: 0 0 0 1px rgb(255 255 255 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 10px 28px -6px rgb(0 0 0 / 0.6);
+	--wpa-elev-dock: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 30px -10px rgb(0 0 0 / 0.7);
+	--wpa-elev-2: 0 0 0 1px rgb(255 255 255 / 0.09), 0 16px 40px -8px rgb(0 0 0 / 0.7);
+	--wpa-elev-3: 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 40px 90px -20px rgb(0 0 0 / 0.85);
+}
+
+@media (pointer: coarse) {
+	:root {
+		--wpa-ctl-h-sm: 44px;
+		--wpa-ctl-h-md: 44px;
+		--wpa-ctl-h-lg: 48px;
+		--wpa-target-min: 44px;
+		--wpa-row-h-compact: 44px;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:root,
+	:root[data-theme] {
+		--wpa-bg-dock: var(--wpa-bg-surface);
+		--wpa-dock-filter: none;
+	}
+}
+
+@media (forced-colors: active) {
+	:root,
+	:root[data-theme] {
+		--wpa-bg-dock: Canvas;
+		--wpa-line-focus: Highlight;
+		--wpa-elev-1: none;
+		--wpa-elev-dock: none;
+		--wpa-elev-2: none;
+		--wpa-elev-3: none;
+		--wpa-elev-1-hover: none;
+		--wpa-elev-primary: none;
+		--wpa-elev-danger: none;
+		--wpa-elev-control: none;
+		--wpa-primary-paint: none;
+		--wpa-primary-paint-hover: none;
+		--wpa-bg-canvas-wash: none;
+		--wpa-dock-filter: none;
+	}
+}
+

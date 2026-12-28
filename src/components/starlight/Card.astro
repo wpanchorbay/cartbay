@@ -14,23 +14,27 @@ const customIcons: Record<string, string> = {
 	sprout: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout-icon lucide-sprout"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></svg>',
 	'book-user': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-user-icon lucide-book-user"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></svg>',
 	'file-braces-corner': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-braces-corner-icon lucide-file-braces-corner"><path d="M14 22h4a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M5 14a1 1 0 0 0-1 1v2a1 1 0 0 1-1 1 1 1 0 0 1 1 1v2a1 1 0 0 0 1 1"/><path d="M9 22a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-2a1 1 0 0 0-1-1"/></svg>',
+	map: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-icon lucide-map"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
 	astroid: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-astroid-icon lucide-astroid"><path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203"/></svg>',
 };
 const customIcon = icon ? customIcons[icon] : undefined;
 ---
 
-<Tag 
-	class:list={['license-card-link', href && 'is-link']} 
+<Tag
+	class:list={['license-card-link', href && 'is-link']}
 	href={href}
 	target={isExternal ? '_blank' : undefined}
 	rel={isExternal ? 'noopener noreferrer' : undefined}
 >
-
-	<article class="license-card sl-flex">
-		<p class="title sl-flex">
-			{icon && <span class="icon-shell">{customIcon ? <span set:html={customIcon} /> : <Icon name={icon} class="icon" size="1.1em" />}</span>}
-			<span set:html={title} />
-		</p>
+	<article class="license-card">
+		{
+			icon && (
+				<span class="icon-shell" aria-hidden="true">
+					{customIcon ? <span set:html={customIcon} /> : <Icon name={icon} size="1.5rem" />}
+				</span>
+			)
+		}
+		<p class="title" set:html={title} />
 		<div class="body"><slot /></div>
 	</article>
 </Tag>
@@ -49,95 +53,113 @@ const customIcon = icon ? customIcons[icon] : undefined;
 		}
 
 		.license-card {
-			--license-card-accent: #5865f2;
-			--license-card-title: var(--sl-color-white);
-			--license-card-body: var(--sl-color-gray-2);
-			--license-card-icon-bg: color-mix(in srgb, var(--license-card-accent) 14%, white);
-			--license-card-icon-border: color-mix(in srgb, var(--license-card-accent) 30%, transparent);
+			--accent: var(--wpa-primary);
 			position: relative;
-			overflow: hidden;
-			height: 100%;
-			border: 1px solid color-mix(in srgb, var(--license-card-accent) 20%, var(--sl-color-hairline));
-			border-radius: 1.1rem;
-			background:
-				radial-gradient(circle at top right,
-					color-mix(in srgb, var(--license-card-accent) 18%, transparent) 0%,
-					transparent 34%),
-				linear-gradient(180deg,
-					color-mix(in srgb, var(--sl-color-bg-nav) 72%, white 28%) 0%,
-					var(--sl-color-bg) 100%);
-			padding: clamp(1.1rem, calc(0.7rem + 1.8vw), 1.75rem);
+			display: flex;
 			flex-direction: column;
-			gap: 0.85rem;
-			box-shadow:
-				0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset,
-				0 16px 36px color-mix(in srgb, var(--license-card-accent) 10%, transparent);
-			transition:
-				transform 180ms ease,
-				border-color 180ms ease,
-				box-shadow 180ms ease,
-				background 180ms ease;
-			will-change: transform;
-		}
-
-		.license-card::before {
-			content: '';
-			position: absolute;
-			inset: 0 auto 0 0;
-			width: 0.3rem;
-			background: linear-gradient(180deg, var(--license-card-accent) 0%, color-mix(in srgb, var(--license-card-accent) 38%, white) 100%);
-		}
-
-		.license-card:nth-child(4n + 2) {
-			--license-card-accent: #0f9d8a;
-		}
-
-		.license-card:nth-child(4n + 3) {
-			--license-card-accent: #d97706;
-		}
-
-		.license-card:nth-child(4n + 4) {
-			--license-card-accent: #d9485f;
+			align-items: flex-start;
+			gap: 0.65rem;
+			height: 100%;
+			overflow: hidden;
+			padding: 1.6rem;
+			border: 1px solid var(--sl-color-hairline);
+			border-radius: var(--wpa-r-xl, 18px);
+			background:
+				radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 60%),
+				var(--sl-color-bg);
+			box-shadow: var(--wpa-elev-1);
+			transition: transform 350ms ease-out, box-shadow 350ms ease-out;
 		}
 
 		:root[data-theme='dark'] .license-card {
-			--license-card-title: #f7f9ff;
-			--license-card-body: #c7d2ea;
-			--license-card-icon-bg: color-mix(in srgb, var(--license-card-accent) 16%, #16203d 84%);
-			--license-card-icon-border: color-mix(in srgb, var(--license-card-accent) 42%, transparent);
-			border-color: color-mix(in srgb, var(--license-card-accent) 24%, #dbe5ff 6%);
 			background:
-				radial-gradient(circle at top right,
-					color-mix(in srgb, var(--license-card-accent) 26%, transparent) 0%,
-					transparent 38%),
-				linear-gradient(180deg,
-					color-mix(in srgb, #18223d 88%, var(--license-card-accent) 12%) 0%,
-					#0d1428 100%);
-			box-shadow:
-				0 1px 0 rgba(255, 255, 255, 0.06) inset,
-				0 20px 44px color-mix(in srgb, var(--license-card-accent) 16%, transparent);
+				radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 60%),
+				var(--sl-color-bg);
 		}
 
-		.license-card-link.is-link:where(:hover, :focus-visible) .license-card {
+		/* Colour-flow layer: an oversized brand wash under the content that drifts while hovered. */
+		.license-card::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+			pointer-events: none;
+			opacity: 0;
+			background: linear-gradient(
+				115deg,
+				transparent 0%,
+				color-mix(in srgb, var(--accent) 14%, transparent) 30%,
+				color-mix(in srgb, var(--accent) 4%, transparent) 50%,
+				color-mix(in srgb, var(--accent) 14%, transparent) 70%,
+				transparent 100%
+			);
+			background-size: 220% 220%;
+			background-position: 0% 50%;
+			transition: opacity 450ms ease-out;
+		}
+
+		:root[data-theme='dark'] .license-card::before {
+			background-image: linear-gradient(
+				115deg,
+				transparent 0%,
+				color-mix(in srgb, var(--accent) 26%, transparent) 30%,
+				color-mix(in srgb, var(--accent) 8%, transparent) 50%,
+				color-mix(in srgb, var(--accent) 26%, transparent) 70%,
+				transparent 100%
+			);
+		}
+
+		.license-card > * {
+			position: relative;
+			z-index: 1;
+		}
+
+		@keyframes license-card-flow {
+			0% {
+				background-position: 0% 50%;
+			}
+			100% {
+				background-position: 100% 50%;
+			}
+		}
+
+		@keyframes cb-icon-pop {
+			0% {
+				transform: translateY(0) scale(1) rotate(0);
+			}
+			40% {
+				transform: translateY(-6px) scale(1.12) rotate(-8deg);
+			}
+			70% {
+				transform: translateY(1px) scale(1.04) rotate(3deg);
+			}
+			100% {
+				transform: translateY(-3px) scale(1.08) rotate(-4deg);
+			}
+		}
+
+		@media (hover: hover) {
+			.license-card-link:hover .license-card {
+				transform: translateY(-5px);
+				box-shadow:
+					0 14px 32px -10px color-mix(in srgb, var(--accent) 38%, transparent),
+					0 4px 10px -4px color-mix(in srgb, var(--accent) 22%, transparent);
+			}
+
+			.license-card-link:hover .license-card::before {
+				opacity: 1;
+				animation: license-card-flow 3.5s ease-in-out infinite alternate;
+			}
+
+			.license-card-link:hover .icon-shell {
+				animation: cb-icon-pop 550ms ease-out forwards;
+				background: color-mix(in srgb, var(--accent) 24%, var(--sl-color-bg));
+				box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+			}
+		}
+
+		.license-card-link.is-link:focus-visible .license-card {
 			transform: translateY(-3px);
-			border-color: color-mix(in srgb, var(--license-card-accent) 38%, var(--sl-color-hairline));
-			box-shadow:
-				0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset,
-				0 20px 40px color-mix(in srgb, var(--license-card-accent) 14%, transparent);
-		}
-
-		:root[data-theme='dark'] .license-card-link.is-link:where(:hover, :focus-visible) .license-card {
-			border-color: color-mix(in srgb, var(--license-card-accent) 48%, #dbe5ff 10%);
-			background:
-				radial-gradient(circle at top right,
-					color-mix(in srgb, var(--license-card-accent) 34%, transparent) 0%,
-					transparent 42%),
-				linear-gradient(180deg,
-					color-mix(in srgb, #1a2746 82%, var(--license-card-accent) 18%) 0%,
-					#101a33 100%);
-			box-shadow:
-				0 1px 0 rgba(255, 255, 255, 0.08) inset,
-				0 24px 48px color-mix(in srgb, var(--license-card-accent) 22%, transparent);
 		}
 
 		.license-card-link.is-link:focus-visible {
@@ -145,40 +167,50 @@ const customIcon = icon ? customIcons[icon] : undefined;
 		}
 
 		.license-card-link.is-link:focus-visible .license-card {
-			box-shadow:
-				0 0 0 3px color-mix(in srgb, var(--license-card-accent) 22%, transparent),
-				0 0 0 1px color-mix(in srgb, var(--license-card-accent) 48%, transparent),
-				0 20px 40px color-mix(in srgb, var(--license-card-accent) 14%, transparent);
-		}
-
-		.title {
-			margin: 0;
-			gap: 0.85rem;
-			align-items: center;
-			font-size: clamp(1.08rem, 0.98rem + 0.3vw, 1.22rem);
-			font-weight: 700;
-			line-height: 1.2;
-			color: var(--license-card-title);
+			outline: 2px solid var(--wpa-line-focus, var(--accent));
+			outline-offset: 2px;
 		}
 
 		.icon-shell {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			width: 2.25rem;
-			height: 2.25rem;
-			border-radius: 0.8rem;
-			background: var(--license-card-icon-bg);
-			border: 1px solid var(--license-card-icon-border);
-			color: var(--license-card-accent);
-			box-shadow: 0 8px 18px color-mix(in srgb, var(--license-card-accent) 18%, transparent);
+			width: 3rem;
+			height: 3rem;
+			margin-bottom: 0.5rem;
+			border-radius: var(--wpa-r-lg, 14px);
+			background: var(--cb-soft-bg-hover);
+			color: var(--sl-color-text-accent);
+			transition: background-color 400ms ease-out, box-shadow 400ms ease-out;
+		}
+
+		.icon-shell :global(svg) {
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+
+		.license-card-link:not(.is-link):not(:hover) .license-card {
+			box-shadow: none;
+		}
+
+		.title {
+			margin: 0;
+			font-size: 1.1875rem;
+			font-weight: 600;
+			line-height: 1.4;
+			letter-spacing: -0.01em;
+			color: var(--sl-color-white);
 		}
 
 		.body {
 			margin: 0;
-			color: var(--license-card-body);
-			font-size: var(--sl-text-body);
-			line-height: 1.65;
+			color: var(--sl-color-gray-2);
+			font-size: 0.9375rem;
+			line-height: 1.55;
+		}
+
+		.body :global(p) {
+			margin: 0;
 		}
 	}
 </style>

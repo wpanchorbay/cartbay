@@ -1,0 +1,82 @@
+/*
+ * Typography: Inter Variable and JetBrains Mono, self-hosted (no request to a font host). The families come from the
+ * design tokens (theme.css); this file sets the scale.
+ * Page title 52px, section titles 26px and 19px, card titles 19px, body 16px, sidebar 15px.
+ */
+
+:root {
+	--sl-text-body: 1rem;
+	--sl-line-height: 1.55;
+	--sl-line-height-headings: 1.15;
+
+	--sl-text-h1: 3.25rem;
+	--sl-text-h2: 1.625rem;
+	--sl-text-h3: 1.1875rem;
+	--sl-text-h4: 1.0625rem;
+	--sl-text-h5: 1rem;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-weight: 400;
+}
+
+/* Main heading: page title and the landing page's hero title. */
+[data-page-title],
+#_top,
+.sl-markdown-content h1 {
+	font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3.25rem);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.sl-markdown-content :is(h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.sl-markdown-content h2 {
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+}
+
+.sl-markdown-content :is(h3, h4, h5, h6) {
+	line-height: 1.4;
+}
+
+.sl-markdown-content {
+	font-size: 1rem;
+	line-height: 1.55;
+}
+
+/* Sidebar navigation */
+.sidebar-pane :is(a, summary, .large) {
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	letter-spacing: 0;
+	font-weight: 400;
+}
+
+.sidebar-pane :is(summary, .large),
+.sidebar-pane a[aria-current='page'] {
+	font-weight: 500;
+}
+
+/* Right-hand table of contents */
+starlight-toc a,
+mobile-starlight-toc a {
+	font-size: 0.875rem;
+}
+
+/* Landing hero: product name heavy, "Documentation" light and thin. */
+[data-has-hero] [data-page-title] .hero-name {
+	font-weight: 800;
+	color: var(--sl-color-white);
+}
+
+[data-has-hero] [data-page-title] .hero-doc {
+	font-weight: 200;
+	letter-spacing: -0.03em;
+}

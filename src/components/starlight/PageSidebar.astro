@@ -1,0 +1,25 @@
+---
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+import { getEntry } from 'astro:content';
+import PageTools from '../PageTools.astro';
+
+const { toc, entry } = Astro.locals.starlightRoute;
+// Generated pages (the API reference) have no content entry, so no markdown file to copy or open.
+const hasMarkdown = (await getEntry('docs', entry.id || 'index')) !== undefined;
+---
+
+{
+	toc && hasMarkdown && (
+		<div class="sl-hidden lg:sl-block">
+			<PageTools />
+		</div>
+	)
+}
+{
+	toc && hasMarkdown && (
+		<div class="lg:sl-hidden">
+			<PageTools variant="mobile" />
+		</div>
+	)
+}
+<Default><slot /></Default>

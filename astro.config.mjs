@@ -5,11 +5,16 @@ import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import {
   BASE_PATH,
-  ICON_HREF,
+  FAVICON_PATH,
+  OG_IMAGE_ALT,
+  OG_IMAGE_PATH,
   REPO_URL,
   SITE_ORIGIN,
   LOGO_SVG_PATH,
+  buildAbsoluteUrl,
 } from "./site-config.mjs";
+
+const ogImageUrl = buildAbsoluteUrl(OG_IMAGE_PATH);
 
 const srcDir = fileURLToPath(new URL("./src", import.meta.url));
 const customIconPath = fileURLToPath(
@@ -39,6 +44,12 @@ export default defineConfig({
       description:
         "End-user and developer documentation for CartBay abandoned cart recovery for WooCommerce.",
       customCss: [
+        "@fontsource-variable/inter/opsz.css",
+        "@fontsource/jetbrains-mono/400.css",
+        "@fontsource/jetbrains-mono/500.css",
+        "./src/styles/tokens.css",
+        "./src/styles/theme.css",
+        "./src/styles/typography.css",
         "./src/styles/home.css",
         "./src/styles/content-images.css",
         "./src/styles/badges.css",
@@ -55,16 +66,19 @@ export default defineConfig({
         ThemeSelect: "./src/components/ThemeSelect.astro",
         LanguageSelect: "./src/components/starlight/LanguageSelect.astro",
         SocialIcons: "./src/components/starlight/SocialIcons.astro",
+        Footer: "./src/components/starlight/Footer.astro",
+        Pagination: "./src/components/Pagination.astro",
+        PageSidebar: "./src/components/starlight/PageSidebar.astro",
       },
+      favicon: FAVICON_PATH,
       head: [
-        {
-          tag: "link",
-          attrs: {
-            rel: "icon",
-            type: "image/svg+xml",
-            href: ICON_HREF,
-          },
-        },
+        { tag: "meta", attrs: { property: "og:image", content: ogImageUrl } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: OG_IMAGE_ALT } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
+        { tag: "meta", attrs: { name: "twitter:image", content: ogImageUrl } },
+        { tag: "meta", attrs: { name: "twitter:image:alt", content: OG_IMAGE_ALT } },
         {
           tag: "link",
           attrs: {
@@ -103,6 +117,20 @@ export default defineConfig({
           ],
         },
         {
+          label: "How-to guides",
+          items: [
+            { label: "All guides", slug: "how-to" },
+            { label: "Set up recovery emails", slug: "how-to/set-up-recovery-emails" },
+            { label: "Ask for consent", slug: "how-to/ask-for-consent" },
+            {
+              label: "Send only the first reminder",
+              slug: "how-to/send-only-the-first-reminder",
+            },
+            { label: "Fix emails that do not arrive", slug: "how-to/fix-emails-not-arriving" },
+            { label: "Switch from another tool", slug: "how-to/switch-from-another-tool" },
+          ],
+        },
+        {
           label: "User Guide",
           items: [
             { label: "Overview", slug: "user-guide/overview" },
@@ -129,6 +157,8 @@ export default defineConfig({
         {
           label: "Others",
           items: [
+            { label: "Roadmap", slug: "roadmap" },
+            { label: "Changelog", slug: "changelog" },
             { label: "FAQ", slug: "others/faq" },
             { label: "AI & Crawler Governance", slug: "others/ai-crawler" },
           ],

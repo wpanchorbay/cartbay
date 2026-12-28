@@ -1,0 +1,148 @@
+---
+/**
+ * The home page diagram: four steps in one line, so it reads at a glance.
+ * One row when there is room, a top-to-bottom stack when there is not. The
+ * detail stays in the paragraph under it.
+ */
+import Icon from './starlight/Icon.astro';
+import { STEPS } from '../lib/how-it-works';
+
+// Lucide: mail, log-out, send, circle-check-big.
+const ICONS: Record<(typeof STEPS)[number]['id'], string> = {
+	email: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+	leaves: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+	reminders: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+	recovered: '<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>',
+};
+---
+
+<div class="hiw not-content">
+	<ol>
+		{
+			STEPS.map((step, i) => (
+				<li class:list={['hiw-step', step.id === 'recovered' && 'is-goal']}>
+					<span class="hiw-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[step.id]} />
+					</span>
+					<span class="hiw-text">
+						<strong>{step.title}</strong>
+						<span>{step.text}</span>
+					</span>
+					{i < STEPS.length - 1 && (
+						<span class="hiw-next" aria-hidden="true">
+							<Icon name="right-caret" size="1.5rem" />
+						</span>
+					)}
+				</li>
+			))
+		}
+	</ol>
+</div>
+
+<style>
+	.hiw {
+		container: cb-hiw / inline-size;
+		margin-top: 1.5rem;
+	}
+
+	.hiw ol {
+		--hiw-gap: 2rem;
+		display: grid;
+		gap: var(--hiw-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.hiw-step {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.1rem 1.25rem;
+		border-radius: var(--wpa-r-xl, 18px);
+		background: var(--cb-soft-bg);
+	}
+
+	.hiw-icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 3.25rem;
+		height: 3.25rem;
+		border-radius: 999px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text-accent);
+	}
+
+	.hiw-icon svg {
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+
+	.hiw-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+
+	.hiw-text strong {
+		font-size: 1.0625rem;
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--sl-color-white);
+		text-wrap: balance;
+	}
+
+	.hiw-text span {
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+		text-wrap: balance;
+	}
+
+	.is-goal {
+		background: var(--sl-color-green-low);
+	}
+
+	.is-goal .hiw-icon {
+		color: var(--sl-color-green-high);
+	}
+
+	/* Sits in the gap after its step: pointing down in the stack, right in the row. */
+	.hiw-next {
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--hiw-gap);
+		height: var(--hiw-gap);
+		translate: -50% 0;
+		rotate: 90deg;
+		color: var(--sl-color-gray-3);
+	}
+
+	@container cb-hiw (min-width: 48rem) {
+		.hiw ol {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.hiw-step {
+			flex-direction: column;
+			justify-content: flex-start;
+			padding: 1.5rem 1rem;
+			text-align: center;
+		}
+
+		.hiw-next {
+			top: 50%;
+			left: 100%;
+			translate: 0 -50%;
+			rotate: none;
+		}
+	}
+</style>
