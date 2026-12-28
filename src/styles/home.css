@@ -617,7 +617,7 @@ html[data-has-hero] body {
 
 .cta-cart-run {
 	position: relative;
-	animation: cb-cart-drive 19s linear infinite;
+	animation: cb-cart-drive 14s linear infinite;
 }
 
 .cta-cart svg {
