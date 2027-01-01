@@ -27,7 +27,8 @@ CartBay is event-driven. `Core/Plugin.php` registers most of its behavior, which
 | `woocommerce_get_default_value_for_cartbay/marketing-consent` | Return configured default checkbox state. |
 | `template_redirect` | Untick a consent box that WooCommerce remembered as ticked, unless the store pre-ticks it. |
 | `woocommerce_checkout_get_value` | Prefill the restored email for a guest with no saved billing email. |
-| `wp` | Display frontend notices after restore. |
+| `wp` | Queue the WooCommerce notices for an unsubscribe or a restore error. |
+| `wp_body_open`, `wp_footer` | Print those notices on the page the visitor lands on, once. Added in 1.2.1. |
 
 ## Recovery Hooks
 
