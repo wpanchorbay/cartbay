@@ -76,7 +76,7 @@ Go to `WooCommerce > Status > Logs` and open the newest `cartbay` log.
 
 <img src="/cartbay/assets/screenshots/how-to/fix-5-log.png" alt="CartBay log with the line Recovery email send failed for cart 23" data-lightbox="true" />
 
-A line with `skipped` means CartBay chose not to send. The log counts from 0, so `Step 0` is Email 1. These are normal:
+CartBay writes these lines only while **CartBay Logging** is on (see [Settings](/cartbay/user-guide/settings/#cartbay-logs)). A line with `skipped` means CartBay chose not to send. The log counts from 0, so `Step 0` is Email 1. These are normal:
 
 | In the log | Why nothing was sent |
 | --- | --- |

@@ -26,7 +26,7 @@ CartBay is event-driven. `Core/Plugin.php` registers most of its behavior, which
 | `woocommerce_init` | Register Block Checkout additional consent field. |
 | `woocommerce_get_default_value_for_cartbay/marketing-consent` | Return configured default checkbox state. |
 | `template_redirect` | Untick a consent box that WooCommerce remembered as ticked, unless the store pre-ticks it. |
-| `woocommerce_checkout_get_value` | Prefill restored checkout email. |
+| `woocommerce_checkout_get_value` | Prefill the restored email for a guest with no saved billing email. |
 | `wp` | Display frontend notices after restore. |
 
 ## Recovery Hooks
@@ -65,6 +65,9 @@ When a send is skipped, `cartbay_session_event` fires with the event `email_skip
 | `duplicate_step` | That step was already sent. |
 | `sequence_disabled` | Recovery sending is off. Test flow sessions are exempt. |
 | `email_disabled` | That reminder is off. |
+| `link_cancelled` | A store manager cancelled the restore link. Added in 1.2.0. |
+
+Cancelling a restore link also fires `cartbay_session_event` with the event `restore_link_cancelled` and the `user_id` in its data.
 
 ## Action Scheduler Jobs
 

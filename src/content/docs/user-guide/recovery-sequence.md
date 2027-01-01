@@ -124,12 +124,15 @@ Units:
 
 Rules:
 
-- Minimum delay is 15 minutes.
+- Minimum delay is 15 minutes. With the unit set to minutes, the delay field starts at 15.
 - Maximum delay is 7 days (`10080` minutes).
 - Internally, CartBay converts all timing to minutes.
-- If a step is not later than the one before it, CartBay moves it to 15 minutes after that step, up to the 7-day maximum.
+- Each email waits at least 15 minutes after the one before. If it is set sooner, CartBay moves it to 15 minutes after that step, up to the 7-day maximum.
+- When you save and CartBay raises a delay, the screen says which email it raised and to what.
 
 For example, if you set Email 2 earlier than Email 1 by mistake, CartBay saves a safe value that keeps the order. The emails do not overlap.
+
+The field minimum, the message, and the 15-minute gap when you set one email less than 15 minutes after another require CartBay 1.2.0 or later.
 
 ## Include a Recovery Coupon
 
@@ -177,8 +180,9 @@ Before it sends any recovery email, CartBay checks that:
 - That step has not been sent already.
 - Recovery email sending is on (test flow sessions are exempt).
 - That reminder is turned on.
+- The restore link for this cart has not been cancelled (added in 1.2.0).
 
-The last two cancel only the email that is due. Added in 1.1.6.
+The sending and reminder checks cancel only the email that is due. Added in 1.1.6.
 
 CartBay can retry a failed send, up to three attempts. It waits `15 * attempts` minutes before a retry. Retries cover mail failures in WordPress or WooCommerce. They do not cover bounces at your mail provider, unless an integration reports delivery or failure back to CartBay.
 
@@ -186,13 +190,15 @@ CartBay can retry a failed send, up to three attempts. It waits `15 * attempts` 
 
 Every recovery email includes a secure restore link. Restore links use the `cartbay_restore` query parameter and hashed token storage.
 
-Opening a restore link pre-fills the checkout billing email only for a guest who has no billing email yet. It never replaces the email of a logged-in customer or of a guest who already entered one, so a forwarded link cannot change another person's email.
+Opening a restore link pre-fills the checkout billing email only for a guest who has no billing email yet. It never replaces the email of a logged-in customer or of a guest whose email the store has already saved, so a forwarded link does not change another person's email. On the classic checkout, WooCommerce saves a typed email when the shopper applies a coupon or places the order. On the classic checkout, this requires CartBay 1.2.1 or later.
 
 When a shopper clicks the link, CartBay checks the token, rebuilds the cart, saves the checkout attribution in the WooCommerce session, and sends them to checkout. It **merges the saved items into the shopper's current cart** instead of replacing it, and it **limits each quantity to what is in stock**. It reports what happened to each item, so the cart is still restored even if some items are partly or fully out of stock.
 
 CartBay only adds what is missing, so items already in the cart are not added twice. If a shopper opens the same link again in the same browser and the cart still has items, they go straight to checkout. If they have emptied it, CartBay rebuilds it. This behavior requires CartBay 1.1.6 or later.
 
 In CartBay Free the shopper enters the static coupon code from the email manually; automatically applying a unique per-session coupon on restore is part of [CartBay Pro](/cartbay/getting-started/license-activation/) <span class="cb-badge cb-badge--pro">Pro</span>.
+
+You can stop one cart's links and remaining reminders with [Cancel restore link](/cartbay/user-guide/overview/#cancel-restore-link) on the Overview page. Requires CartBay 1.2.0 or later.
 
 ## Unsubscribe Links
 

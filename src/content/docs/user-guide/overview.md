@@ -13,7 +13,7 @@ Open `WooCommerce > CartBay (> Overview)` or `WooCommerce > Settings > Cart (> O
 
 ## Purpose
 
-Come here to check that capture is working, how many carts are abandoned and recovered, how much money is in abandoned carts, and which sessions need a closer look. This page only reports. You change your settings in the other CartBay sections.
+Come here to check that capture is working, how many carts are abandoned and recovered, how much money is in abandoned carts, and which sessions need a closer look. Apart from [Cancel restore link](#cancel-restore-link), this page only reports. You change your settings in the other CartBay sections.
 
 ## Filter by Days
 
@@ -118,6 +118,20 @@ The Sessions table lists the recovery sessions in the selected period. It lets y
 | Created | Local date/time when the CartBay session was created. |
 | Last Activity | Local date/time of the latest captured cart activity. |
 | Emails Sent | Count of successful recovery notifications for the session. `sent` and `delivered` notifications count here. |
+
+### Cancel restore link
+
+Use **Cancel restore link** when a shopper's link should stop working, for example if an email reached the wrong person. In the Sessions table, point at a row, or move to it with the Tab key, and the action appears under the session ID. It shows only after a reminder has issued a restore link for that session.
+
+CartBay asks you to confirm. Then:
+
+- Every link already emailed for that cart stops working.
+- The remaining reminders for that cart are cancelled.
+- You cannot undo it.
+
+A shopper who opens an old link sees this message: "This cart recovery link has expired. Please add items to your cart again." The row then shows **Restore link cancelled**. If CartBay logging is on, the cancellation is written to the log.
+
+Requires CartBay 1.2.0 or later.
 
 ### Sorting
 

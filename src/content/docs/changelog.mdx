@@ -14,6 +14,27 @@ CartBay is the free plugin and CartBay Pro is the paid add-on. Each has its own 
 
 ## CartBay (free)
 
+### CartBay 1.2.1
+
+#### Improved
+
+- **Checkout email:** opening a recovery link no longer changes the email at checkout for a shopper who is logged in or already has an email saved at checkout.
+- **Logging:** with CartBay logging off, warnings, such as a blocked flood of link requests, are written to the WooCommerce log again.
+- **Admin screens:** the Logs and Overview tables are readable on phones, and **Cancel restore link** is visible when you reach it with the keyboard.
+
+### CartBay 1.2.0
+
+#### Added
+
+- **Cancel restore link** on the Overview screen. The links already emailed for that cart stop working, and no more reminders are sent for it.
+
+#### Improved
+
+- **Timing:** delays in minutes start at 15, the setup wizard and Recovery Sequence screen say when a delay was raised, and saving keeps at least 15 minutes between emails.
+- **Logging:** with CartBay logging off, only errors are written to the WooCommerce log. Version 1.2.1 adds warnings back.
+- **Older links:** links from earlier recovery emails keep working on stores with more than 100 saved carts.
+- Tested with WooCommerce 11.4.
+
 ### CartBay 1.1.7
 
 Update before you delete the plugin.

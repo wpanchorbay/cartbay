@@ -98,7 +98,7 @@ Click **Export delivery CSV (Pro)** to download one row for each recovery email.
 | `delivered` | Reserved. CartBay does not set it in this version. |
 | `retry_queued` | A failed attempt will be retried. |
 | `failed` | CartBay could not send it. |
-| `canceled` | No longer needed, or its reminder or all recovery sending was off when it fell due. |
+| `canceled` | No longer needed, its reminder or all recovery sending was off when it fell due, or its restore link was cancelled. |
 
 :::caution
 The file includes customer email addresses. Share it only with people you trust, and delete it when you no longer need it.
@@ -113,6 +113,7 @@ The file includes customer email addresses. Share it only with people you trust,
 - Restore clicks can link back to the related notification.
 - Recovered sessions cancel future pending notifications.
 - Unsubscribed sessions cancel pending notifications.
+- [Cancel restore link](/cartbay/user-guide/overview/#cancel-restore-link) cancels the session's pending notifications (CartBay 1.2.0 or later).
 - An email that falls due while its reminder or all recovery sending is off is canceled. Other steps are left as they are.
 
 ## Troubleshooting
@@ -122,7 +123,7 @@ The file includes customer email addresses. Share it only with people you trust,
 | Many queued notifications | Action Scheduler is not running promptly. | Check WooCommerce scheduled actions and server cron. |
 | Many failed notifications | WordPress mail is failing. | Configure SMTP or transactional email and check WooCommerce logs. |
 | Sent but no inbox delivery | WordPress accepted the email, but the provider may have rejected, delayed, or spam-foldered it. | Check SMTP or ESP logs. |
-| Notifications canceled | Session recovered, shopper unsubscribed or already ordered, or the reminder or all recovery sending was off. | Check the session, the [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) switches and the CartBay logs. |
+| Notifications canceled | Session recovered, shopper unsubscribed or already ordered, restore link cancelled, or the reminder or all recovery sending was off. | Check the session, the [Recovery Sequence](/cartbay/user-guide/recovery-sequence/) switches and the CartBay logs. |
 | No notifications after abandonment | Recovery sending or every reminder may be off. | Check [Recovery Sequence](/cartbay/user-guide/recovery-sequence/). |
 
 ## Email Delivery Test

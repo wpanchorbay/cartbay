@@ -90,7 +90,7 @@ In CartBay Free, Offers is a single static coupon code, so the rows about coupon
 
 | Problem | Likely cause | Fix |
 |---|---|---|
-| Restore link expired | Restore token TTL passed. | Send a newer recovery email or use **Trigger Test Flow** during controlled QA. |
+| Restore link expired | Restore token TTL passed, or someone used **Cancel restore link** on the session. | Send a newer recovery email or use **Trigger Test Flow** during controlled QA. A session marked **Restore link cancelled** on Overview gets no more reminders, and this cannot be undone. |
 | Cart restores partially | Product is deleted, unavailable, out of stock, or not purchasable. | Review product availability. |
 | Restore fails before cart changes | Token or session validation failed. | Check CartBay Logs and WooCommerce logs with source `cartbay`. |
 | Redirect does not reach checkout | WooCommerce checkout page or session configuration issue. | Verify WooCommerce checkout page settings and session behavior. |
@@ -130,6 +130,8 @@ When you contact support, include:
 :::danger
 Do not put raw restore tokens, unsubscribe tokens, full license keys, or customer personal data that support does not need in your ticket.
 :::
+
+With **CartBay Logging** off, only warnings and errors are written, to the WooCommerce log. Information messages, such as skipped emails, are not recorded. Turn logging on before you reproduce a problem.
 
 ## Support
 

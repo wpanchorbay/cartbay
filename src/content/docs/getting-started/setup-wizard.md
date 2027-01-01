@@ -22,7 +22,7 @@ Choose when a cart counts as abandoned and how shoppers agree to recovery emails
 * Consent Text: The text beside the checkout consent checkbox. It tells shoppers that CartBay may save their email and cart to send recovery reminders.
 * Consent Checkbox Default State: Keep it on **Unchecked (recommended)**. A pre-ticked box is not valid consent under GDPR. The other choice is **Checked**, and the field stays on Unchecked until you change it. CartBay only saves a shopper's email and cart while the box is checked, so an unchecked box keeps capture opt-in.
 * Abandonment Timeout: How many minutes CartBay waits after the shopper's last action at checkout before it marks the cart as abandoned.
-* Recovery Email Schedule: Set how long after abandonment each of the three recovery emails goes out (in minutes, hours, or days, for example). A reminder that is turned off is marked `(turned off)`. Running the wizard again keeps each step's coupon setting.
+* Recovery Email Schedule: Set how long after abandonment each of the three recovery emails goes out (in minutes, hours, or days, for example). A reminder that is turned off is marked `(turned off)`. Running the wizard again keeps each step's coupon setting. Delays in minutes start at 15, and each email must be at least 15 minutes after the one before. If CartBay raises a delay when you save, the wizard tells you.
 
 <img src="/cartbay/assets/screenshots/setup-wizard/3-CartBay-setup-wizard.png" alt="Consent & Timing Step" data-lightbox="true" />
 

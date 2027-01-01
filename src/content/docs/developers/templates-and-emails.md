@@ -59,7 +59,7 @@ Lifecycle states:
 - `canceled`
 - `delivered` (reserved; not set in this version)
 
-A canceled record carries a `cancel_reason`: `status_changed`, `already_ordered`, `suppressed`, `unsubscribed`, `recovered`, `sequence_disabled`, or `email_disabled`. The last two were added in 1.1.6 and cancel only the step that is due; the others cancel every pending step of the session.
+A canceled record carries a `cancel_reason`: `status_changed`, `already_ordered`, `suppressed`, `unsubscribed`, `recovered`, `sequence_disabled`, `email_disabled`, or `link_cancelled`. `sequence_disabled` and `email_disabled` were added in 1.1.6 and cancel only the step that is due. `link_cancelled` was added in 1.2.0. The other reasons cancel every pending step of the session.
 
 Transient context keys use `cartbay_notification_ctx_{notification_id}` so mail hooks can resolve session and notification data.
 

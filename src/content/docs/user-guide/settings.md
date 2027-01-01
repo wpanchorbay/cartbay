@@ -167,6 +167,8 @@ Read it to see what CartBay logged about checkout capture, Action Scheduler, res
 
 CartBay stores its sanitized log entries in the database, in the non-autoloaded option `cartbay_log_entries`, which is bounded to roughly the most recent 500 entries. The same messages are also written to the WooCommerce logger under the `cartbay` source, viewable at `WooCommerce > Status > Logs`.
 
+The **CartBay Logging** checkbox in the Logs section is on by default. When it is off, only warnings and errors are written, and only to the WooCommerce log. Information messages are not written anywhere. This behavior requires CartBay 1.2.1 or later.
+
 In the Logs section you can filter, page through entries, open details, and copy entries to send to support.
 
 ## Miscellaneous

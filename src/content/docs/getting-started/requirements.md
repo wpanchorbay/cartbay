@@ -14,7 +14,7 @@ CartBay Pro needs newer versions than the free plugin. If you run Pro, follow th
 | WordPress, minimum | `6.6` | `6.9` |
 | WordPress, tested up to | `7.2` | `7.1` |
 | WooCommerce, minimum | `9.8` | `10.7` |
-| WooCommerce, tested up to | `11.3` | `11.2` |
+| WooCommerce, tested up to | `11.4` | `11.2` |
 | PHP, minimum | `8.0` | `8.2` |
 | CartBay (free plugin), minimum | Not needed | `1.1.1` |
 
